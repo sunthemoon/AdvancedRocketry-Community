@@ -163,14 +163,14 @@ restart or real client; those need their own evidence.
   the owner's account in attach mode, 15 a human listener, 12 two signed-in clients, 12 PresentMon and 4 the
   second GPU). No row passes yet. Four failures are product findings F-W482-01 to F-W482-04, among them
   the precision assembler's hull drawn beside its structure and a data-pack test body shown as a raw
-  identifier; round 06 shows F-W482-02 again. Round 08 adds two visual failures, long strings drawn over the labels beside them (C06 step 6) and the Station Orientation Controller's clipped button signs (I08 step 5), and C07 steps 4 and 5, where the precision assembler's second input did not arrive and no operator cause is proved (R747, R748). [W487](../work/v1.8.0-root-queue/records/W487.md) (R709) traced them and nine more product defects to
+  identifier; round 06 shows F-W482-02 again. Round 08 adds two visual failures, long strings drawn over the labels beside them (C06 step 6) and the Station Orientation Controller's clipped button signs (I08 step 5), and C07 steps 4 and 5, where the precision assembler's second input did not arrive and no operator cause is proved, though [W518](../work/v1.8.0-root-queue/records/W518.md) found a likely race between the operator's posted clicks and the real pointer (R747, R748, R751). [W487](../work/v1.8.0-root-queue/records/W487.md) (R709) traced them and nine more product defects to
   C6's code with fix sketches, and found that all six formed hulls mismatch their redesigned patterns
   (finding F-W487-01). `src/` stays frozen at C6 (R600), so the fixes wait on unmerged branches for one candidate
   decision after phase 2's first full pass (R716): W493 fixed P01 to P11 (P12 and P13 need no change, as W487
   advises), [W497](../work/v1.8.0-root-queue/records/W497.md) reviewed them and W493 applied its five corrections (R719, R721); W504 stops the
   oxygen panel calling Venus's atmosphere a vacuum (R729, R730); and W507 fixes round 07's four new defects, JEI's
   Centrifuge layout, fluid slots and Precision Assembler title and the unformed Observatory's survey buttons,
-  reviewed by [W511](../work/v1.8.0-root-queue/records/W511.md) (R732, R736 to R738). Full local builds and all 1,886 GameTests passed on each
+  reviewed by [W511](../work/v1.8.0-root-queue/records/W511.md) (R732, R736 to R738); and W517 fixes round 08's two text defects, the orientation buttons' signs and one rule for labels wider than their space, which W519 corrects after W518's review found that it also cut text that fitted (R749 to R751). Full local builds and all 1,886 GameTests passed on each
   branch's fixes. Twenty-one first-connection timeouts, six each in rounds 06 and 07 and two in round 09's first night, match KI-V180-CONNECT-01 and
   stay pending findings. W484's harness fix (R707) stops a rejected command from satisfying a check. W489 and
   [W506](../work/v1.8.0-root-queue/records/W506.md) found that the other failures of rounds 06 and 07 were the test scenes' own faults (R715,
