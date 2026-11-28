@@ -283,7 +283,7 @@ unloaded and twice under CPU load, with no failure (R676): the five items whose 
 full runs and that had no hosted recurrence after their fix are closed in the implementation log. The adapter
 component, bay deployment matrix and bay exit FIFO items are closed there too (R677): their only hosted failures
 after their fixes were the source failures of four other items that were fixed afterwards and closed by R674, and
-all their tests passed in W469's three runs. The four items below keep their conditions.
+all their tests passed in W469's three runs. The items below keep their conditions.
 
 - **Escrow proof and monitor timing.** [W94](../work/v1.8.0-root-queue/records/W94.md), [W94B's follow-up](../work/v1.8.0-root-queue/QUEUE.md),
   [W111](../work/v1.8.0-root-queue/records/W111.md) and [W209](../work/v1.8.0-root-queue/records/W209.md) corrected the supersession/fixture-generation
@@ -305,5 +305,13 @@ all their tests passed in W469's three runs. The four items below keep their con
   [W468](../work/v1.8.0-root-queue/records/W468.md) classifies it as a test timing failure (R673): the real satellite
   scheduler can complete the captured mission inside the observed window, and the fixture fix waits for v1.9 or a
   later candidate because `src/main` is frozen. It stays open until later runs show no recurrence.
+- **Escrow writer re-entry in settlement fixtures (2026-11-29).** Run 46192966330 on `codex/v1.8.0-w517`, whose
+  escrow and GameTest code equal C6, crashed shard 2's GameTest server in `rocket_settlement_idle` with `Stale or
+  foreign writer callback`. [W520](../work/v1.8.0-root-queue/records/W520.md) classifies it as a test failure (R753): the fixture's L1
+  callback requests a ledger write inside the writer's tick, which captures it twice when L1 is acknowledged ten
+  or more ticks late; two other settlement fixtures share the pattern. No ordinary C6 server builds this writer,
+  because every production admission switch is off; the writer's re-entrant capture is recorded in R-035 and must
+  be fixed before any switch is turned on. The fixture fix joins the unmerged fix branches; the item stays open
+  until later runs show no recurrence.
 
 Only the owner marks a Gate or the version as passed.
