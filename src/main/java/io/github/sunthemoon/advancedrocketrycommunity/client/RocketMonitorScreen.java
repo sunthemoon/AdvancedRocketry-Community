@@ -16,7 +16,6 @@ import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -27,7 +26,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 
 /** Drawn instrument panel; only a completely rendered current quote enables launch. */
 @Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public final class RocketMonitorScreen extends AbstractContainerScreen<RocketMonitorMenu> {
+public final class RocketMonitorScreen extends BoundedContainerScreen<RocketMonitorMenu> {
     public static final String KEY = "screen.advancedrocketrycommunity.monitor.";
     private final List<Button> buttons = new ArrayList<>();
     private final List<HoverLine> hoverLines = new ArrayList<>();
@@ -44,8 +43,8 @@ public final class RocketMonitorScreen extends AbstractContainerScreen<RocketMon
         String[] names = {"previous", "next", "quote", "arm", "disarm", "launch", "mode"};
         for (int i = 0; i < actions.length; i++) {
             int action = actions[i];
-            buttons.add(addRenderableWidget(Button.builder(Component.translatable(KEY + names[i]), ignored -> send(action))
-                    .bounds(leftPos + 10 + i % 4 * 72, topPos + 188 + i / 4 * 22, 68, 20).build()));
+            buttons.add(addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable(KEY + names[i]), ignored -> send(action))
+                    .bounds(leftPos + 10 + i % 4 * 72, topPos + 188 + i / 4 * 22, 68, 20).build(), font)));
         }
     }
     private void send(int action) {
@@ -61,7 +60,7 @@ public final class RocketMonitorScreen extends AbstractContainerScreen<RocketMon
         graphics.fill(leftPos + 8, topPos + 28, leftPos + imageWidth - 8, topPos + 184, 0xFF142F35);
     }
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, 10, 12, 0x263F43, false);
+        drawLabel(graphics, title, 10, 12, 0x263F43);
         hoverLines.clear();
         drawn = null;
         var view = ClassicControlViewCache.view(menu.containerId, menu.classicControlKind()).orElse(null);
@@ -90,9 +89,9 @@ public final class RocketMonitorScreen extends AbstractContainerScreen<RocketMon
         for (var line : lines) {
             // Names may be abbreviated, but the complete debit rows must be visible before launch.
             if (font.width(line) > imageWidth - 24) {
-                graphics.drawString(font, font.substrByWidth(line, imageWidth - 32).getString(), 12, y, 0xFFF1D18A, false);
+                labels.draw(graphics, font, line, 12, y, imageWidth - 24, 0xFFF1D18A);
                 hoverLines.add(new HoverLine(y, line));
-            } else { graphics.drawString(font, line, 12, y, 0xFFE0EFE7, false); }
+            } else { drawLabel(graphics, line, 12, y, 0xFFE0EFE7); }
             y += 12;
         }
         if (java.util.stream.IntStream.of(5, 7, 8).allMatch(index -> font.width(lines.get(index)) <= imageWidth - 24)) { drawn = view; }

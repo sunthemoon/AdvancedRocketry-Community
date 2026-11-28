@@ -13,7 +13,8 @@ import java.util.List;
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import io.github.sunthemoon.advancedrocketrycommunity.client.BoundedContainerScreen;
+import io.github.sunthemoon.advancedrocketrycommunity.client.ScreenText;
 import net.minecraft.network.chat.Component;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
@@ -25,7 +26,7 @@ import net.minecraft.world.entity.player.Inventory;
  * Warp body IDs occupy one abbreviated row each, with full hover text. Balance, cost, countdown and status own
  * fixed rows; Confirm requires the complete cost and any route warning to have been drawn for this view.
  */
-public final class StationControllerScreen extends AbstractContainerScreen<StationControllerMenu> {
+public final class StationControllerScreen extends BoundedContainerScreen<StationControllerMenu> {
     private static final int PANEL_TOP = 0xFF1B2430;
     private static final int PANEL_BOTTOM = 0xFF0D1218;
     private static final int EDGE = 0xFF8FB8D8;
@@ -51,9 +52,9 @@ public final class StationControllerScreen extends AbstractContainerScreen<Stati
         renderedQuote = Optional.empty();
         bodyTooltips.clear();
         for (StationControllerMenu.Button spec : menu.buttons()) {
-            Button widget = addRenderableWidget(Button.builder(Component.translatable(spec.key()),
+            Button widget = addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable(spec.key()),
                     ignored -> intent(spec.id(), view()).ifPresent(ClassicControlsNetwork::sendIntent))
-                    .bounds(leftPos + spec.x(), topPos + spec.y(), spec.width(), 16).build());
+                    .bounds(leftPos + spec.x(), topPos + spec.y(), spec.width(), 16).build(), font));
             controls.add(new Control(spec, widget));
         }
         updateControls();
@@ -125,7 +126,7 @@ public final class StationControllerScreen extends AbstractContainerScreen<Stati
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, TEXT);
         renderedQuote = Optional.empty();
         bodyTooltips.clear();
         Optional<ClassicControlViewPacket> view = view();
@@ -138,16 +139,16 @@ public final class StationControllerScreen extends AbstractContainerScreen<Stati
         if (menu.kind() == StationControllerKind.WARP) {
             drawWarp(graphics, shown, lines);
         } else {
-            List<FormattedCharSequence> rows = new ArrayList<>();
-            lines.forEach(line -> rows.addAll(font.split(line, StationControllerMenu.TEXT_WIDTH)));
-            draw(graphics, rows, StationControllerMenu.LINES_TOP, StationControllerMenu.LINE_HEIGHT,
-                    StationControllerMenu.LINE_ROWS, MUTED);
+            for (int index = 0; index < Math.min(lines.size(), StationControllerMenu.LINE_ROWS); index++) {
+                labels.draw(graphics, font, lines.get(index), StationControllerMenu.TEXT_LEFT,
+                        StationControllerMenu.LINES_TOP + index * StationControllerMenu.LINE_HEIGHT,
+                        StationControllerMenu.TEXT_WIDTH, MUTED);
+            }
         }
-        shown.status().ifPresent(code -> draw(graphics, font.split(Component.translatable(
+        shown.status().ifPresent(code -> labels.draw(graphics, font, Component.translatable(
                         "screen.advancedrocketrycommunity.station_controller.status",
-                        Component.translatable(code.translationKey()), code.name()), StationControllerMenu.TEXT_WIDTH),
-                StationControllerMenu.STATUS_TOP, StationControllerMenu.STATUS_LINE_HEIGHT,
-                StationControllerMenu.STATUS_ROWS, code.success() ? GOOD : WARNING));
+                        Component.translatable(code.translationKey()), code.name()), StationControllerMenu.TEXT_LEFT,
+                StationControllerMenu.STATUS_TOP, StationControllerMenu.TEXT_WIDTH, code.success() ? GOOD : WARNING));
         updateControls();
     }
 
@@ -177,15 +178,6 @@ public final class StationControllerScreen extends AbstractContainerScreen<Stati
         bodyTooltips.add(new BodyTooltip(target, WarpControllerLayout.TARGET_ROW));
         // Only a completed draw of this exact view can enable Confirm.
         renderedQuote = Optional.of(new RenderedQuote(shown, layout));
-    }
-
-    /** At most {@code limit} rows, so nothing is drawn outside the panel. */
-    private void draw(GuiGraphics graphics, List<FormattedCharSequence> rows, int top, int height, int limit,
-                      int colour) {
-        for (int index = 0; index < Math.min(limit, rows.size()); index++) {
-            graphics.drawString(font, rows.get(index), StationControllerMenu.TEXT_LEFT, top + index * height, colour,
-                    false);
-        }
     }
 
     private record Control(StationControllerMenu.Button spec, Button widget) {

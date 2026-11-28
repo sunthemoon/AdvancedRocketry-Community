@@ -5,7 +5,6 @@ import io.github.sunthemoon.advancedrocketrycommunity.registry.ModMenuTypes;
 import io.github.sunthemoon.advancedrocketrycommunity.rocket.cargo.device.RocketFluidCargoMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -21,7 +20,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
  * ID is resolved for display only, an unknown one gets a generic label, and nothing is sent back.
  */
 @Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public final class RocketFluidCargoScreen extends AbstractContainerScreen<RocketFluidCargoMenu> {
+public final class RocketFluidCargoScreen extends BoundedContainerScreen<RocketFluidCargoMenu> {
     public static final String PREFIX = "screen.advancedrocketrycommunity.rocket_fluid_cargo.";
     private static final int GAUGE_X = 12;
     private static final int GAUGE_Y = 22;
@@ -71,7 +70,7 @@ public final class RocketFluidCargoScreen extends AbstractContainerScreen<Rocket
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFFE4EDF4, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, 0xFFE4EDF4);
         RocketFluidCargoMenu.View view = menu.view();
         int width = imageWidth - 44;
         drawLine(graphics, contents(view), 36, 24, width, 0xFFD5E2EC);
@@ -83,11 +82,7 @@ public final class RocketFluidCargoScreen extends AbstractContainerScreen<Rocket
             drawLine(graphics, Component.translatable(PREFIX + "cursor", view.cursor().getX(), view.cursor().getY(), view.cursor().getZ()),
                     36, 88, width, 0xFFACC5D7);
         }
-        // Status text wraps onto at most two lines inside the panel.
-        var lines = font.split(status, width);
-        for (int index = 0; index < Math.min(2, lines.size()); index++) {
-            graphics.drawString(font, lines.get(index), 36, 62 + index * 10, 0xFFF2C46E, false);
-        }
+        labels.draw(graphics, font, status, 36, 62, width, 0xFFF2C46E);
     }
 
     private Component contents(RocketFluidCargoMenu.View view) {
@@ -101,6 +96,6 @@ public final class RocketFluidCargoScreen extends AbstractContainerScreen<Rocket
     }
 
     private void drawLine(GuiGraphics graphics, Component text, int x, int y, int width, int colour) {
-        graphics.drawString(font, font.plainSubstrByWidth(text.getString(), width), x, y, colour, false);
+        labels.draw(graphics, font, text, x, y, width, colour);
     }
 }

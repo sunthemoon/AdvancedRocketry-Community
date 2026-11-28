@@ -9,7 +9,6 @@ import io.github.sunthemoon.advancedrocketrycommunity.endgame.network.EndgameDev
 import java.util.Optional;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
@@ -18,7 +17,7 @@ import net.minecraft.world.entity.player.Inventory;
  * multiplier steps, and every view line (settings, upkeep, the clipped field size) with the status and its stable
  * code, never colour alone.
  */
-public final class GravityFieldScreen extends AbstractContainerScreen<GravityFieldMenu> {
+public final class GravityFieldScreen extends BoundedContainerScreen<GravityFieldMenu> {
     private static final int PANEL_TOP = 0xFF221B2E;
     private static final int PANEL_BOTTOM = 0xFF100C16;
     private static final int EDGE = 0xFFC9A2FF;
@@ -48,11 +47,11 @@ public final class GravityFieldScreen extends AbstractContainerScreen<GravityFie
     }
 
     private void button(int id, String key, int x, int y, int width) {
-        addRenderableWidget(Button.builder(Component.translatable(key), ignored -> {
+        addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable(key), ignored -> {
             if (minecraft != null && minecraft.gameMode != null) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
             }
-        }).bounds(leftPos + x, topPos + y, width, 14).build());
+        }).bounds(leftPos + x, topPos + y, width, 14).build(), font));
     }
 
     @Override
@@ -84,23 +83,21 @@ public final class GravityFieldScreen extends AbstractContainerScreen<GravityFie
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, TEXT);
         Optional<EndgameDeviceView> view = EndgameDeviceViewCache.view(menu.containerId);
         if (view.isEmpty()) {
             return;
         }
         EndgameCode status = view.get().status();
-        graphics.drawString(font, Component.translatable(EndgameIntentGuard.STATUS_LINE_KEY,
-                Component.translatable(status.translationKey()), status.name()), 8, 70,
-                status == EndgameCode.OK ? FIELD : WARNING, false);
+        drawLabel(graphics, Component.translatable(EndgameIntentGuard.STATUS_LINE_KEY,
+                Component.translatable(status.translationKey()), status.name()), 8, 70, status == EndgameCode.OK ? FIELD : WARNING);
         int row = 82;
         for (EndgameDeviceView.Line line : view.get().lines()) {
             if (row > imageHeight - 10) {
                 break;
             }
             Component value = line.translated() ? Component.translatable(line.value()) : Component.literal(line.value());
-            graphics.drawString(font, Component.translatable(line.label()).append(": ").append(value), 8, row, MUTED,
-                    false);
+            drawLabel(graphics, Component.translatable(line.label()).append(": ").append(value), 8, row, MUTED);
             row += 10;
         }
     }

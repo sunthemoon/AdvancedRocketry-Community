@@ -47,7 +47,7 @@ public final class LaserTargetScreen extends AbstractContainerScreen<LaserTarget
                     }
                 }).bounds(leftPos + 118, topPos + 4, 50, 12).build(), font);
         reset.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
-                Component.translatable("screen.advancedrocketrycommunity.laser_target.reset")));
+                reset.getMessage().copy().append("\n").append(Component.translatable("screen.advancedrocketrycommunity.laser_target.reset"))));
         addRenderableWidget(reset);
     }
 

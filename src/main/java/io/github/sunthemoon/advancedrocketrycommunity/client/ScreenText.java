@@ -25,21 +25,18 @@ public final class ScreenText {
     /** Wrap within an explicitly reserved rectangle; overflow retains the full component on hover. */
     public void wrapped(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int rows, int color) {
         var lines = font.split(full, width);
-        boolean overflow = lines.size() > rows;
-        String code = BoundedTextLayout.reasonSuffix(full.getString());
-        if (overflow) { shortened.add(new Label(full, x, y, width, rows * font.lineHeight)); }
-        for (int index = 0; index < Math.min(rows, lines.size()); index++) {
-            if (index == rows - 1 && overflow && !code.isEmpty()) {
-                draw(graphics, font, Component.literal("... " + code), x, y + index * font.lineHeight, width, color);
-            } else {
-                graphics.drawString(font, lines.get(index), x, y + index * font.lineHeight, color, false);
-            }
+        if (lines.size() > rows) {
+            draw(graphics, font, full, x, y, width, color);
+            return;
+        }
+        for (int index = 0; index < lines.size(); index++) {
+            graphics.drawString(font, lines.get(index), x, y + index * font.lineHeight, color, false);
         }
     }
 
     private void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color,
                       boolean centered) {
-        var line = BoundedTextLayout.fit(full.getString(), width, font::width);
+        var line = BoundedTextLayout.label(full.getString(), width, font::width);
         Component displayed = line.shortened() ? Component.literal(line.text()) : full;
         int measured = font.width(displayed);
         // A styled server notice can be wider than its plain string (for example bold text).
@@ -74,13 +71,33 @@ public final class ScreenText {
     }
 
     public static Button fitButton(Button button, Font font) {
-        Component full = button.getMessage();
-        var line = BoundedTextLayout.fit(full.getString(), Math.max(1, button.getWidth() - 6), font::width);
-        if (line.shortened()) {
-            button.setMessage(Component.literal(line.text()));
-            button.setTooltip(Tooltip.create(full));
+        return new LabelButton(button, font);
+    }
+
+    /** No vanilla scrolling/scissoring: the full label remains the narration and tooltip. */
+    private static final class LabelButton extends Button {
+        private final Font metrics;
+
+        private LabelButton(Button original, Font font) {
+            super(original.getX(), original.getY(), original.getWidth(), original.getHeight(), original.getMessage(),
+                    ignored -> original.onPress(), DEFAULT_NARRATION);
+            active = original.active;
+            visible = original.visible;
+            metrics = font;
+            setMessage(original.getMessage());
         }
-        return button;
+
+        @Override public void setMessage(Component message) {
+            super.setMessage(message);
+            if (metrics != null) {
+                setTooltip(metrics.width(message) > getWidth() - 6 ? Tooltip.create(message) : null);
+            }
+        }
+
+        @Override public void renderString(GuiGraphics graphics, Font font, int color) {
+            new ScreenText().centered(graphics, font, getMessage(), getX() + 3,
+                    getY() + (getHeight() - font.lineHeight) / 2, Math.max(1, getWidth() - 6), color);
+        }
     }
 
     private record Label(Component full, int x, int y, int width, int height) { }

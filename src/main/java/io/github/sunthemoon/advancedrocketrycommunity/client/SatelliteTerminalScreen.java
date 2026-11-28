@@ -61,7 +61,8 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
                 SatelliteTerminalMenu.BUTTON_ASSEMBLE));
         Button launch = button(52, 105, 46, "screen.advancedrocketrycommunity.satellite.launch_short",
                 SatelliteTerminalMenu.BUTTON_LAUNCH);
-        launch.setTooltip(Tooltip.create(Component.translatable("screen.advancedrocketrycommunity.satellite.launch")));
+        launch.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                launch.getMessage().copy().append("\n").append(Component.translatable("screen.advancedrocketrycommunity.satellite.launch"))));
         addRenderableWidget(launch);
         addRenderableWidget(button(100, 105, 46,
                 "screen.advancedrocketrycommunity.satellite.claim",
@@ -72,14 +73,14 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
         Button decommission = button(10, 123, 76,
                 "screen.advancedrocketrycommunity.satellite.decommission",
                 SatelliteTerminalMenu.BUTTON_DECOMMISSION);
-        decommission.setTooltip(Tooltip.create(
-                Component.translatable("tooltip.advancedrocketrycommunity.satellite.decommission")));
+        decommission.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                decommission.getMessage().copy().append("\n").append(Component.translatable("tooltip.advancedrocketrycommunity.satellite.decommission"))));
         addRenderableWidget(decommission);
         Button unlink = button(90, 123, 76,
                 "screen.advancedrocketrycommunity.satellite.unlink",
                 SatelliteTerminalMenu.BUTTON_UNLINK);
-        unlink.setTooltip(Tooltip.create(
-                Component.translatable("tooltip.advancedrocketrycommunity.satellite.unlink")));
+        unlink.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                unlink.getMessage().copy().append("\n").append(Component.translatable("tooltip.advancedrocketrycommunity.satellite.unlink"))));
         addRenderableWidget(unlink);
         addRenderableWidget(button(PANEL_X, 18, 16, "<", SatelliteTerminalMenu.BUTTON_OPTION_PREVIOUS));
         addRenderableWidget(button(PANEL_X + PANEL_WIDTH - 16, 18, 16, ">", SatelliteTerminalMenu.BUTTON_OPTION_NEXT));

@@ -8,15 +8,16 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessFai
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessMachineState;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Code-drawn panel; only the server menu supplies machine state and resources. */
-public final class PrecisionAssemblerScreen extends AbstractContainerScreen<PrecisionAssemblerMenu> {
+public final class PrecisionAssemblerScreen extends BoundedContainerScreen<PrecisionAssemblerMenu> {
     public static final int RESOURCE_LABEL_Y = 23;
     public static final int OUTPUT_LABEL_RIGHT = 230;
+    public static final int INPUT_LABEL_WIDTH = 129;
+    public static final int OUTPUT_LABEL_WIDTH = 61;
     public static final int ENERGY_GAUGE_Y = 34;
     public static final int ENERGY_GAUGE_HEIGHT = 37;
     private static final int PANEL_TOP = 0xFF253541;
@@ -83,13 +84,11 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
-        graphics.drawString(font, Component.translatable(
-                "screen.advancedrocketrycommunity.precision_assembler.inputs"), 18, RESOURCE_LABEL_Y, MUTED, false);
-        Component outputs = Component.translatable("screen.advancedrocketrycommunity.precision_assembler.outputs");
-        graphics.drawString(font, outputs, OUTPUT_LABEL_RIGHT - font.width(outputs), RESOURCE_LABEL_Y, MUTED, false);
-        graphics.drawString(font, "FE", 151, RESOURCE_LABEL_Y, MUTED, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, TEXT);
+        drawLabel(graphics, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED);
+        drawResourceLabels(graphics, font, labels, Component.translatable(
+                "screen.advancedrocketrycommunity.precision_assembler.inputs"),
+                Component.translatable("screen.advancedrocketrycommunity.precision_assembler.outputs"));
         for (int slot = 0; slot < 5; slot++) {
             graphics.drawCenteredString(font, Integer.toString(slot), 26 + slot * 22, 56, MUTED);
         }
@@ -134,6 +133,14 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
                 world.getX(), world.getY(), world.getZ(), local.x(), local.y(), local.z());
     }
 
+    static void drawResourceLabels(GuiGraphics graphics, net.minecraft.client.gui.Font font, ScreenText labels,
+                                   Component inputs, Component outputs) {
+        labels.draw(graphics, font, inputs, 18, RESOURCE_LABEL_Y, INPUT_LABEL_WIDTH, MUTED);
+        labels.centered(graphics, font, outputs, OUTPUT_LABEL_RIGHT - OUTPUT_LABEL_WIDTH,
+                RESOURCE_LABEL_Y, OUTPUT_LABEL_WIDTH, MUTED);
+        labels.draw(graphics, font, Component.literal("FE"), 151, RESOURCE_LABEL_Y, 14, MUTED);
+    }
+
     private static int processColor(ProcessMachineState state) {
         return switch (state) {
             case RUNNING -> ACTIVE;
@@ -148,18 +155,7 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     }
 
     private void drawCenteredFit(GuiGraphics graphics, Component value, int y, int color) {
-        int width = font.width(value);
-        int maximum = imageWidth - 12;
-        if (width <= maximum) {
-            graphics.drawCenteredString(font, value, imageWidth / 2, y, color);
-            return;
-        }
-        float factor = (float) maximum / width;
-        graphics.pose().pushPose();
-        graphics.pose().translate(imageWidth / 2.0F, y, 0.0F);
-        graphics.pose().scale(factor, factor, 1.0F);
-        graphics.drawCenteredString(font, value, 0, 0, color);
-        graphics.pose().popPose();
+        labels.centered(graphics, font, value, 6, y, imageWidth - 12, color);
     }
 
     private static void drawVerticalGauge(

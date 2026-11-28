@@ -4,12 +4,11 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.combustion.Combust
 import io.github.sunthemoon.advancedrocketrycommunity.machine.combustion.CombustionGeneratorMenu;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Original steel/copper panel, drawn with primitives rather than a copied GUI sheet. */
-public final class CombustionGeneratorScreen extends AbstractContainerScreen<CombustionGeneratorMenu> {
+public final class CombustionGeneratorScreen extends BoundedContainerScreen<CombustionGeneratorMenu> {
     public CombustionGeneratorScreen(CombustionGeneratorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
         imageWidth = 176;
@@ -55,13 +54,11 @@ public final class CombustionGeneratorScreen extends AbstractContainerScreen<Com
     }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFFF1E7D7, false);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFB4C1C3, false);
-        graphics.drawString(font, Component.literal(menu.energy() + " FE"), 76, 25, 0xFFE5B45B, false);
-        graphics.drawString(font, Component.translatable("screen.advancedrocketrycommunity.combustion.rate"),
-                76, 41, 0xFFE5B45B, false);
-        graphics.drawString(font, Component.translatable("screen.advancedrocketrycommunity.combustion.status."
-                + menu.status().name().toLowerCase(Locale.ROOT)),
-                76, 55, menu.status() == CombustionBurn.Status.GENERATING ? 0xFF92D3AF : 0xFFB4C1C3, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, 0xFFF1E7D7);
+        drawLabel(graphics, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFB4C1C3);
+        drawLabel(graphics, Component.literal(menu.energy() + " FE"), 76, 25, 0xFFE5B45B);
+        drawLabel(graphics, Component.translatable("screen.advancedrocketrycommunity.combustion.rate"), 76, 41, 0xFFE5B45B);
+        drawLabel(graphics, Component.translatable("screen.advancedrocketrycommunity.combustion.status."
+                + menu.status().name().toLowerCase(Locale.ROOT)), 76, 55, menu.status() == CombustionBurn.Status.GENERATING ? 0xFF92D3AF : 0xFFB4C1C3);
     }
 }

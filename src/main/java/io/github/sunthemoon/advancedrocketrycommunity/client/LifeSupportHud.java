@@ -32,6 +32,11 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
+import net.minecraftforge.client.event.ScreenEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.fml.common.Mod;
+import io.github.sunthemoon.advancedrocketrycommunity.ModIdentity;
 
 /**
  * Compact high-contrast HUD; all values are display-only server-synchronized data. Protection and oxygen come from
@@ -39,8 +44,11 @@ import net.minecraftforge.client.gui.overlay.IGuiOverlay;
  * (ADR-066 section 7.1), and the rocket readout
  * from the ridden rocket's synchronized flight state and fuel. Every visible panel is placed in one layout pass.
  */
+@Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, value = Dist.CLIENT)
 public final class LifeSupportHud {
     public static final IGuiOverlay OVERLAY = LifeSupportHud::render;
+    /** Render-only hover state, replaced on every HUD frame, including hidden frames. */
+    private static final ScreenText LABELS = new ScreenText();
 
     private static final int NORMAL_MIN_WIDTH = 136;
     private static final int BAR_HEIGHT = 6;
@@ -59,6 +67,7 @@ public final class LifeSupportHud {
             int screenHeight
     ) {
         var player = gui.getMinecraft().player;
+        LABELS.clear();
         if (!visible(player != null, gui.getMinecraft().options.hideGui, gui.getMinecraft().options.renderDebug)) {
             return;
         }
@@ -194,21 +203,27 @@ public final class LifeSupportHud {
             graphics.pose().translate((double) bounds.x(), (double) bounds.y(), 0.0);
             graphics.fill(0, 0, bounds.width(), bounds.height(), 0xC8101820);
             graphics.fill(0, 0, 2, bounds.height(), content.accent());
-            if (compact) {
-                int y = textY;
-                for (FormattedCharSequence line : text.compactLines()) {
-                    graphics.drawString(font, line, padding, y, content.color(), false);
-                    y = Math.addExact(y, font.lineHeight);
-                }
-            } else {
-                graphics.drawString(font, text.full(), padding, textY, content.color(), false);
-            }
             if (content.gauge()) {
                 graphics.fill(padding, barY, barRight, barBottom, 0xFF263746);
                 graphics.fill(padding, barY, Math.addExact(padding, filled), barBottom, 0xFF5FBFF9);
             }
         } finally {
             graphics.pose().popPose();
+        }
+        drawPanelLabel(graphics, font, LABELS, bounds, text.full(), padding, textY, content.color());
+    }
+
+    static void drawPanelLabel(GuiGraphics graphics, Font font, ScreenText labels, Rect bounds, Component full,
+                               int padding, int textY, int color) {
+        labels.draw(graphics, font, full, Math.toIntExact(bounds.x() + padding), Math.toIntExact(bounds.y() + textY),
+                Math.max(1, bounds.width() - 2 * padding), color);
+    }
+
+    /** HUD labels behind an open screen expose their full text after that screen has rendered. */
+    @SubscribeEvent public static void renderLabelTooltips(ScreenEvent.Render.Post event) {
+        var minecraft = net.minecraft.client.Minecraft.getInstance();
+        if (visible(minecraft.player != null, minecraft.options.hideGui, minecraft.options.renderDebug)) {
+            LABELS.renderTooltip(event.getGuiGraphics(), minecraft.font, 0, 0, event.getMouseX(), event.getMouseY());
         }
     }
 

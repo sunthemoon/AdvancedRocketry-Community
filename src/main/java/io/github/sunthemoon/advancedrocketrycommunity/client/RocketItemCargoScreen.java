@@ -5,7 +5,6 @@ import io.github.sunthemoon.advancedrocketrycommunity.registry.ModMenuTypes;
 import io.github.sunthemoon.advancedrocketrycommunity.rocket.cargo.device.RocketItemCargoMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.MenuScreens;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.inventory.Slot;
@@ -19,7 +18,7 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
  * binding and cursor from the menu's scalar data. Slot clicks are vanilla's; nothing else is sent back.
  */
 @Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public final class RocketItemCargoScreen extends AbstractContainerScreen<RocketItemCargoMenu> {
+public final class RocketItemCargoScreen extends BoundedContainerScreen<RocketItemCargoMenu> {
     public static final String PREFIX = "screen.advancedrocketrycommunity.rocket_item_cargo.";
 
     @SubscribeEvent
@@ -63,18 +62,14 @@ public final class RocketItemCargoScreen extends AbstractContainerScreen<RocketI
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFFE4EDF4, false);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFB8C7D3, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, 0xFFE4EDF4);
+        drawLabel(graphics, playerInventoryTitle, inventoryLabelX, inventoryLabelY, 0xFFB8C7D3);
         RocketItemCargoMenu.View view = menu.view();
         int width = imageWidth - 30;
         drawLine(graphics, Component.translatable(PREFIX + (view.bound() ? "bound" : "unbound")), 20, 51, width, 0xFFACC5D7);
         Component status = view.status() == null ? Component.translatable(PREFIX + "status_unknown")
                 : Component.translatable(view.status().itemTranslationKey());
-        // Status text wraps onto at most two lines inside the panel.
-        var lines = font.split(status, imageWidth - 20);
-        for (int index = 0; index < Math.min(2, lines.size()); index++) {
-            graphics.drawString(font, lines.get(index), 10, 63 + index * 10, 0xFFF2C46E, false);
-        }
+        labels.draw(graphics, font, status, 10, 63, imageWidth - 20, 0xFFF2C46E);
         if (view.cursor() != null) {
             drawLine(graphics, Component.translatable(PREFIX + "cursor", view.cursor().getX(), view.cursor().getY(),
                     view.cursor().getZ(), view.cursorSlot()), 10, 41, imageWidth - 20, 0xFFACC5D7);
@@ -82,6 +77,6 @@ public final class RocketItemCargoScreen extends AbstractContainerScreen<RocketI
     }
 
     private void drawLine(GuiGraphics graphics, Component text, int x, int y, int width, int colour) {
-        graphics.drawString(font, font.plainSubstrByWidth(text.getString(), width), x, y, colour, false);
+        labels.draw(graphics, font, text, x, y, width, colour);
     }
 }

@@ -9,13 +9,12 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessMac
 import io.github.sunthemoon.advancedrocketrycommunity.machine.rolling.RollingMachineMenu;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Original code-drawn industrial panel; it renders only server-synchronized menu state. */
-public final class RollingMachineScreen extends AbstractContainerScreen<RollingMachineMenu> {
+public final class RollingMachineScreen extends BoundedContainerScreen<RollingMachineMenu> {
     private static final int PANEL_TOP = 0xFF26343A;
     private static final int PANEL_BOTTOM = 0xFF131B1E;
     private static final int PANEL_EDGE = 0xFF8AA0A8;
@@ -121,8 +120,8 @@ public final class RollingMachineScreen extends AbstractContainerScreen<RollingM
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, STEEL, false);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, STEEL);
+        drawLabel(graphics, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED);
 
         Component formation = Component.translatable(
                 "screen.advancedrocketrycommunity.rolling_machine.formation",
@@ -198,18 +197,7 @@ public final class RollingMachineScreen extends AbstractContainerScreen<RollingM
     }
 
     private void drawCenteredFit(GuiGraphics graphics, Component text, int y, int color) {
-        int textWidth = font.width(text);
-        int maximumWidth = imageWidth - 12;
-        if (textWidth <= maximumWidth) {
-            graphics.drawCenteredString(font, text, imageWidth / 2, y, color);
-            return;
-        }
-        float scale = Math.max(0.65F, (float) maximumWidth / textWidth);
-        graphics.pose().pushPose();
-        graphics.pose().translate(imageWidth / 2.0F, y, 0.0F);
-        graphics.pose().scale(scale, scale, 1.0F);
-        graphics.drawCenteredString(font, text, 0, 0, color);
-        graphics.pose().popPose();
+        labels.centered(graphics, font, text, 6, y, imageWidth - 12, color);
     }
 
     private static void drawVerticalGauge(

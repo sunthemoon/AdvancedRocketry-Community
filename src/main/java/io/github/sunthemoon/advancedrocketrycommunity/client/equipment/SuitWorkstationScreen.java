@@ -5,13 +5,14 @@ import io.github.sunthemoon.advancedrocketrycommunity.equipment.suit.ArmorEquipm
 import io.github.sunthemoon.advancedrocketrycommunity.equipment.workstation.SuitWorkstationMenu;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import io.github.sunthemoon.advancedrocketrycommunity.client.BoundedContainerScreen;
+import io.github.sunthemoon.advancedrocketrycommunity.client.ScreenText;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 import net.minecraft.world.item.ItemStack;
 
 /** Physical-client presentation only. Fixed intents never carry item data. */
-public final class SuitWorkstationScreen extends AbstractContainerScreen<SuitWorkstationMenu> {
+public final class SuitWorkstationScreen extends BoundedContainerScreen<SuitWorkstationMenu> {
     public static final int PANEL_HEIGHT = 202;
     public static final int HINT_Y = 94;
     public static final int INVENTORY_TITLE_Y = 108;
@@ -21,14 +22,14 @@ public final class SuitWorkstationScreen extends AbstractContainerScreen<SuitWor
     }
     @Override protected void init() {
         super.init();
-        addRenderableWidget(Button.builder(Component.translatable("screen.advancedrocketrycommunity.suit.install"),
+        addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable("screen.advancedrocketrycommunity.suit.install"),
                 button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0))
-                .bounds(leftPos + 56, topPos + 28, 64, 20).build());
+                .bounds(leftPos + 56, topPos + 28, 64, 20).build(), font));
         for (int i = 0; i < 3; i++) {
             final int position = i;
-            removeButtons[i] = addRenderableWidget(Button.builder(Component.literal("-"), button -> minecraft.gameMode.handleInventoryButtonClick(
+            removeButtons[i] = addRenderableWidget(ScreenText.fitButton(Button.builder(Component.literal("-"), button -> minecraft.gameMode.handleInventoryButtonClick(
                     menu.containerId, hasShiftDown() ? position + 4 : position + 1))
-                    .bounds(leftPos + 44 + i * 40, topPos + 75, 22, 16).build());
+                    .bounds(leftPos + 44 + i * 40, topPos + 75, 22, 16).build(), font));
         }
     }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
@@ -40,7 +41,7 @@ public final class SuitWorkstationScreen extends AbstractContainerScreen<SuitWor
     }
     @Override protected void renderLabels(GuiGraphics g, int mouseX, int mouseY) {
         super.renderLabels(g, mouseX, mouseY);
-        g.drawString(font, Component.translatable("screen.advancedrocketrycommunity.suit.remove_hint"), 8, HINT_Y, 0xff243440, false);
+        drawLabel(g, Component.translatable("screen.advancedrocketrycommunity.suit.remove_hint"), 8, HINT_Y, 0xff243440);
     }
     @Override protected void renderBg(GuiGraphics g, float partialTick, int mouseX, int mouseY) {
         g.fill(leftPos, topPos, leftPos + imageWidth, topPos + imageHeight, 0xff243440);

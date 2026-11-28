@@ -12,13 +12,12 @@ import net.minecraftforge.eventbus.api.SubscribeEvent;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.solar.SolarArrayMenu;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Original blue collector panel, with no imported GUI texture and no client-side energy decision. */
 @Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
-public final class SolarArrayScreen extends AbstractContainerScreen<SolarArrayMenu> {
+public final class SolarArrayScreen extends BoundedContainerScreen<SolarArrayMenu> {
     @SubscribeEvent public static void setup(FMLClientSetupEvent event) {
         event.enqueueWork(() -> MenuScreens.register(ModMenuTypes.SOLAR_ARRAY.get(), SolarArrayScreen::new));
     }
@@ -55,19 +54,18 @@ public final class SolarArrayScreen extends AbstractContainerScreen<SolarArrayMe
     }
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         var view = menu.view();
-        graphics.drawString(font, title, titleLabelX, titleLabelY, 0xFFE4EDF4, false);
-        graphics.drawString(font, Component.literal(view.energy() + " FE"), 38, 25, 0xFFF2C46E, false);
-        graphics.drawString(font, Component.translatable(PREFIX + "rate", view.credit()), 38, 40, 0xFFF2C46E, false);
-        graphics.drawString(font, Component.translatable(PREFIX + "sky." + (view.sky() ? "open" : "blocked")), 38, 56, 0xFFACC5D7, false);
-        graphics.drawString(font, Component.translatable(PREFIX + "day." + view.day()), 38, 70, 0xFFACC5D7, false);
-        graphics.drawString(font, Component.translatable(PREFIX + "context." + view.context()), 38, 84, 0xFFACC5D7, false);
-        graphics.drawString(font, Component.translatable(PREFIX + "weather", view.weather()), 38, 97, 0xFFACC5D7, false);
-        graphics.drawString(font, Component.translatable("screen.advancedrocketrycommunity.solar_array.collectors", view.collectors()), 38, 110, 0xFFACC5D7, false);
+        drawLabel(graphics, title, titleLabelX, titleLabelY, 0xFFE4EDF4);
+        drawLabel(graphics, Component.literal(view.energy() + " FE"), 38, 25, 0xFFF2C46E);
+        drawLabel(graphics, Component.translatable(PREFIX + "rate", view.credit()), 38, 40, 0xFFF2C46E);
+        drawLabel(graphics, Component.translatable(PREFIX + "sky." + (view.sky() ? "open" : "blocked")), 38, 56, 0xFFACC5D7);
+        drawLabel(graphics, Component.translatable(PREFIX + "day." + view.day()), 38, 70, 0xFFACC5D7);
+        drawLabel(graphics, Component.translatable(PREFIX + "context." + view.context()), 38, 84, 0xFFACC5D7);
+        drawLabel(graphics, Component.translatable(PREFIX + "weather", view.weather()), 38, 97, 0xFFACC5D7);
+        drawLabel(graphics, Component.translatable("screen.advancedrocketrycommunity.solar_array.collectors", view.collectors()), 38, 110, 0xFFACC5D7);
         Component structure = Component.translatable("screen.advancedrocketrycommunity.solar_array.structure." + view.structure().name().toLowerCase(Locale.ROOT));
-        graphics.drawString(font, font.plainSubstrByWidth(structure.getString(), 170), 38, 123, 0xFFACC5D7, false);
+        drawLabel(graphics, structure, 38, 123, 0xFFACC5D7);
         Component status = reason(view);
-        graphics.drawString(font, font.plainSubstrByWidth(status.getString(), 165), 42, 145,
-                view.reason() == SolarGeneration.Reason.GENERATING ? 0xFFB8DEC6 : 0xFFACC5D7, false);
+        drawLabel(graphics, status, 42, 145, view.reason() == SolarGeneration.Reason.GENERATING ? 0xFFB8DEC6 : 0xFFACC5D7);
     }
     private static Component reason(SolarArrayMenu.View view) {
         return Component.translatable(PREFIX + "reason." + view.reason().name().toLowerCase(Locale.ROOT));

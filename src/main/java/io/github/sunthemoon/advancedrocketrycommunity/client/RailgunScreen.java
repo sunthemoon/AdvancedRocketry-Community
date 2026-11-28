@@ -51,7 +51,7 @@ public final class RailgunScreen extends EndgameRefusalScreen<RailgunMenu> {
         Button redstone = button(RailgunMenu.BUTTON_REDSTONE, "screen.advancedrocketrycommunity.railgun.redstone_short",
                 128, 76, 40);
         redstone.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
-                Component.translatable("screen.advancedrocketrycommunity.railgun.redstone")));
+                redstone.getMessage().copy().append("\n").append(Component.translatable("screen.advancedrocketrycommunity.railgun.redstone"))));
         addRenderableWidget(redstone);
         addRenderableWidget(button(RailgunMenu.BUTTON_MIN_DOWN_16,
                 "screen.advancedrocketrycommunity.railgun.min_down_16",
