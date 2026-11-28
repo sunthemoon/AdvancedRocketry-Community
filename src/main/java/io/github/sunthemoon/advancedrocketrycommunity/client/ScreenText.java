@@ -67,9 +67,10 @@ public final class ScreenText {
                     String row = logical.get(previous).getString();
                     start = text.indexOf(row, start) + row.length();
                 }
-                Component remainder = Component.literal(text.substring(start).stripLeading());
+                Component remainder = Component.literal(text.substring(start).stripLeading().replace('\n', ' '));
                 int registered = shortened.size();
-                draw(graphics, font, remainder, x, y + index * lineHeight, width, color);
+                draw(graphics, font, remainder, x, y + index * lineHeight, width, color, false, false, false,
+                        BoundedTextLayout.continuedLabel(remainder.getString(), width, font::width));
                 shortened.subList(registered, shortened.size()).clear();
                 shortened.add(new Label(full, x, y, width, rows * lineHeight));
             } else {
@@ -85,7 +86,12 @@ public final class ScreenText {
 
     private void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color,
                       boolean centered, boolean shadow, boolean rightAligned) {
-        var line = BoundedTextLayout.label(full.getString(), width, font::width);
+        draw(graphics, font, full, x, y, width, color, centered, shadow, rightAligned,
+                BoundedTextLayout.label(full.getString(), width, font::width));
+    }
+
+    private void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color,
+                      boolean centered, boolean shadow, boolean rightAligned, BoundedTextLayout.Line line) {
         Component displayed = line.shortened() ? Component.literal(line.text()) : full;
         int measured = font.width(displayed);
         // A styled server notice can be wider than its plain string (for example bold text).

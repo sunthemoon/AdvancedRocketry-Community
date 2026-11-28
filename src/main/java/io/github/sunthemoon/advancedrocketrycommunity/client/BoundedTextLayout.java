@@ -16,8 +16,17 @@ public final class BoundedTextLayout {
 
     /** Abbreviate prose from its end, never extracting interior values from their labels. */
     public static Line label(String text, int available, ToIntFunction<String> width) {
+        return label(text, available, width, false);
+    }
+
+    /** Reserved-row overflow needs an ellipsis even when collapsed explicit breaks would fit on one line. */
+    static Line continuedLabel(String text, int available, ToIntFunction<String> width) {
+        return label(text, available, width, true);
+    }
+
+    private static Line label(String text, int available, ToIntFunction<String> width, boolean continued) {
         Line ordinary = fit(text, available, width);
-        if (!ordinary.shortened()) { return ordinary; }
+        if (!ordinary.shortened() && !continued) { return ordinary; }
         String code = reasonSuffix(text);
         String body = (code.isEmpty() ? text : text.substring(0, text.length() - code.length())).stripTrailing();
         // Only a contiguous trailing value group can follow the ellipsis. Keep its adjacent label too.
