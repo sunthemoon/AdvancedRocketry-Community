@@ -9,7 +9,9 @@ public final class BoundedTextLayout {
                     + "(?:\\s*(?:/|-)\\s*\\d+(?:[.,]\\d+)*)?(?![\\p{L}\\p{N}_:.])"
                     + "(?:\\s*[\\p{L}\u00b0%\u2030]+)?");
     private static final java.util.regex.Pattern VALUE_TOKEN = java.util.regex.Pattern.compile(
-            "[\\p{L}\\p{N}_:+./%\u00b0\u2030\\-]*\\p{N}[\\p{L}\\p{N}_:+./%\u00b0\u2030\\-]*");
+            "[\\p{L}_][\\p{L}\\p{N}_./-]*:[\\p{L}\\p{N}_./-]+"
+                    + "|[\\p{L}\\p{N}_:+./%\u00b0\u2030\\-]*\\p{N}[\\p{L}\\p{N}_:+./%\u00b0\u2030\\-]*");
+    private static final java.util.regex.Pattern UNIT = java.util.regex.Pattern.compile("^\\s+[\\p{L}\u00b0%\u2030]+");
     private BoundedTextLayout() { }
 
     public record Line(String text, float scale, boolean shortened) { }
@@ -60,8 +62,7 @@ public final class BoundedTextLayout {
         var tokens = VALUE_TOKEN.matcher(prefix);
         while (tokens.find()) {
             minimum = tokens.end();
-            var unit = java.util.regex.Pattern.compile("^\\s+[\\p{L}\u00b0%\u2030]+")
-                    .matcher(prefix.substring(minimum));
+            var unit = UNIT.matcher(prefix.substring(minimum));
             if (unit.find()) { minimum += unit.end(); }
         }
         int low = minimum;
@@ -82,7 +83,9 @@ public final class BoundedTextLayout {
         return new Line(displayed, measured == 0 ? 1 : Math.min(1, (float) available / measured), true);
     }
 
-    private static boolean wordPart(int c) { return c < 0x2E80 && (Character.isLetterOrDigit(c) || c == '_'); }
+    private static boolean wordPart(int c) {
+        return c < 0x2E80 && (Character.isLetterOrDigit(c) || "_:./-".indexOf(c) >= 0);
+    }
 
     public static Line fit(String text, int available, ToIntFunction<String> width) {
         if (available <= 0) { throw new IllegalArgumentException("A text box must have positive width"); }

@@ -57,4 +57,15 @@ class LabelValuePositionTest {
             assertTrue(line.text().contains("..."));
         }
     }
+
+    @Test void namespacedIdentifiersWithoutDigitsAlsoRemainWholeAndBesideTheirLabels() {
+        var font = new TextRenderFixture.MetricsFont();
+        for (String id : List.of("minecraft:overworld", "advancedrocketrycommunity:space/station", "pack:body-name")) {
+            for (int width : new int[]{12, 40, 80, 150}) {
+                var line = BoundedTextLayout.label("Destination " + id + " selected for this route", width, font::width);
+                assertTrue(line.text().contains("Destination " + id), line.toString());
+                assertTrue(font.width(line.text()) * line.scale() <= width + 0.001F);
+            }
+        }
+    }
 }
