@@ -32,11 +32,6 @@ import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
-import net.minecraftforge.client.event.ScreenEvent;
-import net.minecraftforge.eventbus.api.SubscribeEvent;
-import net.minecraftforge.api.distmarker.Dist;
-import net.minecraftforge.fml.common.Mod;
-import io.github.sunthemoon.advancedrocketrycommunity.ModIdentity;
 
 /**
  * Compact high-contrast HUD; all values are display-only server-synchronized data. Protection and oxygen come from
@@ -44,11 +39,8 @@ import io.github.sunthemoon.advancedrocketrycommunity.ModIdentity;
  * (ADR-066 section 7.1), and the rocket readout
  * from the ridden rocket's synchronized flight state and fuel. Every visible panel is placed in one layout pass.
  */
-@Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, value = Dist.CLIENT)
 public final class LifeSupportHud {
     public static final IGuiOverlay OVERLAY = LifeSupportHud::render;
-    /** Render-only hover state, replaced on every HUD frame, including hidden frames. */
-    private static final ScreenText LABELS = new ScreenText();
 
     private static final int NORMAL_MIN_WIDTH = 136;
     private static final int BAR_HEIGHT = 6;
@@ -67,7 +59,6 @@ public final class LifeSupportHud {
             int screenHeight
     ) {
         var player = gui.getMinecraft().player;
-        LABELS.clear();
         if (!visible(player != null, gui.getMinecraft().options.hideGui, gui.getMinecraft().options.renderDebug)) {
             return;
         }
@@ -210,7 +201,16 @@ public final class LifeSupportHud {
         } finally {
             graphics.pose().popPose();
         }
-        drawPanelLabel(graphics, font, LABELS, bounds, text.full(), padding, textY, content.color());
+        if (compact) {
+            // COMPACT and UNFIT use the complete rows already measured for this panel.
+            for (int i = 0; i < text.compactLines().size(); i++) {
+                graphics.drawString(font, text.compactLines().get(i), Math.toIntExact(bounds.x() + padding),
+                        Math.toIntExact(bounds.y() + textY + (long) i * font.lineHeight), content.color(), false);
+            }
+        } else {
+            // Normal panels are measured from the full text, with fourteen pixels of padding.
+            drawPanelLabel(graphics, font, new ScreenText(), bounds, text.full(), padding, textY, content.color());
+        }
     }
 
     static void drawPanelLabel(GuiGraphics graphics, Font font, ScreenText labels, Rect bounds, Component full,
@@ -219,13 +219,7 @@ public final class LifeSupportHud {
                 Math.max(1, bounds.width() - 2 * padding), color);
     }
 
-    /** HUD labels behind an open screen expose their full text after that screen has rendered. */
-    @SubscribeEvent public static void renderLabelTooltips(ScreenEvent.Render.Post event) {
-        var minecraft = net.minecraft.client.Minecraft.getInstance();
-        if (visible(minecraft.player != null, minecraft.options.hideGui, minecraft.options.renderDebug)) {
-            LABELS.renderTooltip(event.getGuiGraphics(), minecraft.font, 0, 0, event.getMouseX(), event.getMouseY());
-        }
-    }
+    // No renderTooltip hook: a screen can cover a HUD panel, and compact rows are drawn whole.
 
     /** One visible panel's display data; a gauge draws {@code value / capacity} under the text. */
     private record PanelContent(
