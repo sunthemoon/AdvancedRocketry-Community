@@ -29,7 +29,6 @@ import net.minecraftforge.fml.event.lifecycle.FMLClientSetupEvent;
 public final class RocketMonitorScreen extends BoundedContainerScreen<RocketMonitorMenu> {
     public static final String KEY = "screen.advancedrocketrycommunity.monitor.";
     private final List<Button> buttons = new ArrayList<>();
-    private final List<HoverLine> hoverLines = new ArrayList<>();
     private ClassicControlViewPacket drawn;
     public RocketMonitorScreen(RocketMonitorMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title); imageWidth = 300; imageHeight = 238;
@@ -61,7 +60,6 @@ public final class RocketMonitorScreen extends BoundedContainerScreen<RocketMoni
     }
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         drawLabel(graphics, title, 10, 12, 0x263F43);
-        hoverLines.clear();
         drawn = null;
         var view = ClassicControlViewCache.view(menu.containerId, menu.classicControlKind()).orElse(null);
         if (view == null) { return; }
@@ -90,7 +88,6 @@ public final class RocketMonitorScreen extends BoundedContainerScreen<RocketMoni
             // Names may be abbreviated, but the complete debit rows must be visible before launch.
             if (font.width(line) > imageWidth - 24) {
                 labels.draw(graphics, font, line, 12, y, imageWidth - 24, 0xFFF1D18A);
-                hoverLines.add(new HoverLine(y, line));
             } else { drawLabel(graphics, line, 12, y, 0xFFE0EFE7); }
             y += 12;
         }
@@ -102,13 +99,6 @@ public final class RocketMonitorScreen extends BoundedContainerScreen<RocketMoni
         var view = ClassicControlViewCache.view(menu.containerId, menu.classicControlKind()).orElse(null);
         for (int i = 0; i < buttons.size(); i++) { buttons.get(i).active = view != null && (i != 5 || view.token() > 0 && view.equals(drawn)); }
         super.render(graphics, mouseX, mouseY, partial);
-        for (var hover : hoverLines) {
-            if (mouseX >= leftPos + 8 && mouseX < leftPos + imageWidth - 8
-                    && mouseY >= topPos + hover.y() && mouseY < topPos + hover.y() + 12) {
-                graphics.renderTooltip(font, hover.text(), mouseX, mouseY); break;
-            }
-        }
     }
-    private record HoverLine(int y, Component text) { }
     @Override public void removed() { ClassicControlViewCache.clear(menu.containerId); super.removed(); }
 }

@@ -126,21 +126,34 @@ public final class ScreenText {
     /** No vanilla scrolling/scissoring: the full label remains the narration and tooltip. */
     private static final class LabelButton extends Button {
         private final Font metrics;
+        private Tooltip screenTooltip;
 
         private LabelButton(Button original, Font font) {
             super(original.getX(), original.getY(), original.getWidth(), original.getHeight(), original.getMessage(),
-                    ignored -> original.onPress(), DEFAULT_NARRATION);
+                    ButtonFields.read(ButtonFields.PRESS, original, OnPress.class),
+                    ButtonFields.read(ButtonFields.NARRATION, original, CreateNarration.class));
             active = original.active;
             visible = original.visible;
+            setFocused(original.isFocused());
             metrics = font;
+            screenTooltip = original.getTooltip();
             setMessage(original.getMessage());
         }
 
         @Override public void setMessage(Component message) {
             super.setMessage(message);
-            if (metrics != null) {
-                setTooltip(metrics.width(message) > getWidth() - 6 ? Tooltip.create(message) : null);
-            }
+            updateTooltip();
+        }
+
+        @Override public void setTooltip(Tooltip tooltip) {
+            screenTooltip = tooltip;
+            updateTooltip();
+        }
+
+        private void updateTooltip() {
+            if (metrics == null) { return; }
+            super.setTooltip(screenTooltip != null ? screenTooltip
+                    : metrics.width(getMessage()) > getWidth() - 6 ? Tooltip.create(getMessage()) : null);
         }
 
         @Override public void renderString(GuiGraphics graphics, Font font, int color) {
@@ -152,6 +165,27 @@ public final class ScreenText {
             }
             new ScreenText().centeredShadow(graphics, font, getMessage(), getX() + 3,
                     getY() + (getHeight() - 9) / 2 + 1, Math.max(1, getWidth() - 6), color);
+        }
+    }
+
+    /** Button has no action/narration getters. Resolve its two protected callbacks once, including Forge remapping. */
+    private static final class ButtonFields {
+        private static final java.lang.reflect.Field PRESS = field("onPress", "f_93717_");
+        private static final java.lang.reflect.Field NARRATION = field("createNarration", "f_252416_");
+
+        private static java.lang.reflect.Field field(String developmentName, String runtimeName) {
+            try {
+                var field = Button.class.getDeclaredField(developmentName);
+                field.setAccessible(true);
+                return field;
+            } catch (NoSuchFieldException runtimeMapping) {
+                return net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(Button.class, runtimeName);
+            }
+        }
+
+        private static <T> T read(java.lang.reflect.Field field, Button button, Class<T> type) {
+            try { return type.cast(field.get(button)); }
+            catch (IllegalAccessException exception) { throw new IllegalStateException("Cannot copy button callback", exception); }
         }
     }
 

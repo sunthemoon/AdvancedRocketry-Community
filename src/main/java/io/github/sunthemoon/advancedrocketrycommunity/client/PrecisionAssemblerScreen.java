@@ -46,7 +46,10 @@ public final class PrecisionAssemblerScreen extends BoundedContainerScreen<Preci
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+    }
 
+    @Override
+    protected void renderPanelTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         if (isHovering(151, ENERGY_GAUGE_Y, 14, ENERGY_GAUGE_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable(
                     "tooltip.advancedrocketrycommunity.energy",

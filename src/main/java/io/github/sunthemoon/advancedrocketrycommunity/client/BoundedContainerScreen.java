@@ -15,8 +15,16 @@ public abstract class BoundedContainerScreen<T extends AbstractContainerMenu> ex
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         labels.clear();
         super.render(graphics, mouseX, mouseY, partialTick);
-        labels.renderTooltip(graphics, font, leftPos, topPos, mouseX, mouseY);
+        renderTextTooltips(graphics, mouseX, mouseY);
     }
+
+    protected void renderTextTooltips(GuiGraphics graphics, int mouseX, int mouseY) {
+        if (!labels.renderTooltip(graphics, font, leftPos, topPos, mouseX, mouseY)) {
+            renderPanelTooltip(graphics, mouseX, mouseY);
+        }
+    }
+
+    protected void renderPanelTooltip(GuiGraphics graphics, int mouseX, int mouseY) { }
 
     @Override protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         drawLabel(graphics, title, titleLabelX, titleLabelY, 0x404040);
