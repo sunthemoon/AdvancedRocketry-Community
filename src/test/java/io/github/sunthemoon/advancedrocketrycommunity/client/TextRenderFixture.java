@@ -24,6 +24,7 @@ final class TextRenderFixture {
         @Override public int width(String text) { return Mth.ceil(splitter.stringWidth(text)); }
         @Override public int width(FormattedText text) { return Mth.ceil(splitter.stringWidth(text)); }
         @Override public int width(FormattedCharSequence text) { return Mth.ceil(splitter.stringWidth(text)); }
+        @Override public StringSplitter getSplitter() { return splitter; }
         @Override public List<FormattedCharSequence> split(FormattedText text, int width) {
             return splitter.splitLines(text, width, Style.EMPTY).stream()
                     .map(line -> FormattedCharSequence.forward(line.getString(), Style.EMPTY)).toList();

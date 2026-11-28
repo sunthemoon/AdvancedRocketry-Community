@@ -69,7 +69,7 @@ public final class RocketItemCargoScreen extends BoundedContainerScreen<RocketIt
         drawLine(graphics, Component.translatable(PREFIX + (view.bound() ? "bound" : "unbound")), 20, 51, width, 0xFFACC5D7);
         Component status = view.status() == null ? Component.translatable(PREFIX + "status_unknown")
                 : Component.translatable(view.status().itemTranslationKey());
-        labels.draw(graphics, font, status, 10, 63, imageWidth - 20, 0xFFF2C46E);
+        labels.wrapped(graphics, font, status, 10, 63, imageWidth - 20, 2, 0xFFF2C46E);
         if (view.cursor() != null) {
             drawLine(graphics, Component.translatable(PREFIX + "cursor", view.cursor().getX(), view.cursor().getY(),
                     view.cursor().getZ(), view.cursorSlot()), 10, 41, imageWidth - 20, 0xFFACC5D7);

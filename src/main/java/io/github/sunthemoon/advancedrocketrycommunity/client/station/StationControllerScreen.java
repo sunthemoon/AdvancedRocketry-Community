@@ -139,16 +139,20 @@ public final class StationControllerScreen extends BoundedContainerScreen<Statio
         if (menu.kind() == StationControllerKind.WARP) {
             drawWarp(graphics, shown, lines);
         } else {
-            for (int index = 0; index < Math.min(lines.size(), StationControllerMenu.LINE_ROWS); index++) {
-                labels.draw(graphics, font, lines.get(index), StationControllerMenu.TEXT_LEFT,
-                        StationControllerMenu.LINES_TOP + index * StationControllerMenu.LINE_HEIGHT,
-                        StationControllerMenu.TEXT_WIDTH, MUTED);
+            var full = Component.empty();
+            for (int index = 0; index < lines.size(); index++) {
+                if (index > 0) { full.append("\n"); }
+                full.append(lines.get(index));
             }
+            labels.wrapped(graphics, font, full, StationControllerMenu.TEXT_LEFT, StationControllerMenu.LINES_TOP,
+                    StationControllerMenu.TEXT_WIDTH, StationControllerMenu.LINE_ROWS,
+                    StationControllerMenu.LINE_HEIGHT, MUTED);
         }
-        shown.status().ifPresent(code -> labels.draw(graphics, font, Component.translatable(
+        shown.status().ifPresent(code -> labels.wrapped(graphics, font, Component.translatable(
                         "screen.advancedrocketrycommunity.station_controller.status",
                         Component.translatable(code.translationKey()), code.name()), StationControllerMenu.TEXT_LEFT,
-                StationControllerMenu.STATUS_TOP, StationControllerMenu.TEXT_WIDTH, code.success() ? GOOD : WARNING));
+                StationControllerMenu.STATUS_TOP, StationControllerMenu.TEXT_WIDTH, StationControllerMenu.STATUS_ROWS,
+                StationControllerMenu.STATUS_LINE_HEIGHT, code.success() ? GOOD : WARNING));
         updateControls();
     }
 

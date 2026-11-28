@@ -24,13 +24,32 @@ public final class ScreenText {
 
     /** Wrap within an explicitly reserved rectangle; overflow retains the full component on hover. */
     public void wrapped(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int rows, int color) {
+        wrapped(graphics, font, full, x, y, width, rows, font.lineHeight, color);
+    }
+
+    public void wrapped(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int rows,
+                        int lineHeight, int color) {
+        if (rows <= 0 || lineHeight <= 0) { throw new IllegalArgumentException("Reserved rows must be positive"); }
         var lines = font.split(full, width);
-        if (lines.size() > rows) {
-            draw(graphics, font, full, x, y, width, color);
-            return;
-        }
-        for (int index = 0; index < lines.size(); index++) {
-            graphics.drawString(font, lines.get(index), x, y + index * font.lineHeight, color, false);
+        boolean overflow = lines.size() > rows;
+        for (int index = 0; index < Math.min(rows, lines.size()); index++) {
+            if (overflow && index == rows - 1) {
+                // Locate the remaining logical text before visual ordering; never join split reason-code fragments.
+                var logical = font.getSplitter().splitLines(full, width, net.minecraft.network.chat.Style.EMPTY);
+                String text = full.getString();
+                int start = 0;
+                for (int previous = 0; previous < index; previous++) {
+                    String row = logical.get(previous).getString();
+                    start = text.indexOf(row, start) + row.length();
+                }
+                Component remainder = Component.literal(text.substring(start).stripLeading());
+                int registered = shortened.size();
+                draw(graphics, font, remainder, x, y + index * lineHeight, width, color);
+                shortened.subList(registered, shortened.size()).clear();
+                shortened.add(new Label(full, x, y, width, rows * lineHeight));
+            } else {
+                graphics.drawString(font, lines.get(index), x, y + index * lineHeight, color, false);
+            }
         }
     }
 

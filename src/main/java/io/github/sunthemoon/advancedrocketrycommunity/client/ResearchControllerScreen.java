@@ -67,7 +67,7 @@ public final class ResearchControllerScreen extends BoundedContainerScreen<Resea
         drawLabel(graphics, Component.translatable(PREFIX + "state", label("phase", menu.phaseCode()), label("analysis", menu.analysisCode())), 10, 94, ink);
         drawLabel(graphics, Component.translatable(PREFIX + "owner", label("owner", menu.ownerRelation())), 10, 110, ink);
         if (menu.diagnosticRole() != 0) { drawLabel(graphics, Component.translatable(PREFIX + "diagnostic", menu.diagnostic(0), menu.diagnostic(1), menu.diagnostic(2), label("role", menu.diagnosticRole())), 10, 126, ink); }
-        drawLabel(graphics, Component.translatable(menu.status().key()), 10, 144, ink);
+        labels.wrapped(graphics, font, Component.translatable(menu.status().key()), 10, 144, 260, 3, ink);
     }
     private static Component label(String group, int code) { return Component.translatable(PREFIX + group + "." + code); }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partial) { renderBackground(graphics); super.render(graphics, mouseX, mouseY, partial); }
