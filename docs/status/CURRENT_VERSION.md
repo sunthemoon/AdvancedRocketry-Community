@@ -170,7 +170,7 @@ restart or real client; those need their own evidence.
   advises), [W497](../work/v1.8.0-root-queue/records/W497.md) reviewed them and W493 applied its five corrections (R719, R721); W504 stops the
   oxygen panel calling Venus's atmosphere a vacuum (R729, R730); and W507 fixes round 07's four new defects, JEI's
   Centrifuge layout, fluid slots and Precision Assembler title and the unformed Observatory's survey buttons,
-  reviewed by [W511](../work/v1.8.0-root-queue/records/W511.md) (R732, R736 to R738); and W517 fixes round 08's two text defects, the orientation buttons' signs and one rule for labels wider than their space, which W519 corrects after W518's review found that it also cut text that fitted (R749 to R751). Full local builds and all 1,886 GameTests passed on each
+  reviewed by [W511](../work/v1.8.0-root-queue/records/W511.md) (R732, R736 to R738); and W517 fixes round 08's two text defects, the orientation buttons' signs and one rule for labels wider than their space, which W519 corrected after W518's review found that it also cut text that fitted (R749 to R751, R754); W522 reviews the corrections, and W521 removes the escrow fixtures' re-entrant write request on the same branch (R754). Full local builds and all 1,886 GameTests passed on each
   branch's fixes. Twenty-one first-connection timeouts, six each in rounds 06 and 07 and two in round 09's first night, match KI-V180-CONNECT-01 and
   stay pending findings. W484's harness fix (R707) stops a rejected command from satisfying a check. W489 and
   [W506](../work/v1.8.0-root-queue/records/W506.md) found that the other failures of rounds 06 and 07 were the test scenes' own faults (R715,
