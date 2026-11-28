@@ -345,7 +345,7 @@ public final class RocketFlightScreen extends AbstractContainerScreen<RocketFlig
                         displayedRequiredFuel()
                 ), 22, RocketFlightScreenLayout.FUEL_TEXT_Y, 204, MUTED);
         if (menu.state() == RocketFlightState.COUNTDOWN) {
-            text.centered(
+            text.centeredShadow(
                     graphics, font,
                     Component.translatable(
                             "screen.advancedrocketrycommunity.rocket.countdown",

@@ -22,6 +22,31 @@ public final class ScreenText {
         draw(graphics, font, full, x, y, width, color, true);
     }
 
+    public void rightAligned(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color) {
+        draw(graphics, font, full, x, y, width, color, false, false, true);
+    }
+
+    /** Preserve vanilla's shadow and integer centering when the complete line fits. */
+    public void centeredShadow(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color) {
+        if (font.width(full) <= width) {
+            graphics.drawCenteredString(font, full, x + width / 2, y, color);
+        } else { draw(graphics, font, full, x, y, width, color, true, true, false); }
+    }
+
+    /** These status rows historically scale the complete text, rather than abbreviating it. */
+    public void centeredScaled(GuiGraphics graphics, Font font, Component full, int center, int y, int width, int color) {
+        int measured = font.width(full);
+        if (measured <= width) { graphics.drawCenteredString(font, full, center, y, color); return; }
+        float scale = (float) width / measured;
+        graphics.pose().pushPose();
+        try {
+            graphics.pose().translate(center, y, 0);
+            graphics.pose().scale(scale, scale, 1);
+            graphics.drawCenteredString(font, full, 0, 0, color);
+        } finally { graphics.pose().popPose(); }
+        shortened.add(new Label(full, center - width / 2, y, width, font.lineHeight));
+    }
+
     /** Wrap within an explicitly reserved rectangle; overflow retains the full component on hover. */
     public void wrapped(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int rows, int color) {
         wrapped(graphics, font, full, x, y, width, rows, font.lineHeight, color);
@@ -55,17 +80,22 @@ public final class ScreenText {
 
     private void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color,
                       boolean centered) {
+        draw(graphics, font, full, x, y, width, color, centered, false, false);
+    }
+
+    private void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color,
+                      boolean centered, boolean shadow, boolean rightAligned) {
         var line = BoundedTextLayout.label(full.getString(), width, font::width);
         Component displayed = line.shortened() ? Component.literal(line.text()) : full;
         int measured = font.width(displayed);
         // A styled server notice can be wider than its plain string (for example bold text).
         float scale = measured == 0 ? 1 : Math.min(line.scale(), (float) width / measured);
-        float offset = centered ? (width - measured * scale) / 2 : 0;
+        float offset = rightAligned ? width - measured * scale : centered ? (width - measured * scale) / 2 : 0;
         graphics.pose().pushPose();
         try {
             graphics.pose().translate(x + offset, y, 0);
             graphics.pose().scale(scale, scale, 1);
-            graphics.drawString(font, displayed, 0, 0, color, false);
+            graphics.drawString(font, displayed, 0, 0, color, shadow);
         } finally { graphics.pose().popPose(); }
         if (line.shortened() || scale < 1) { shortened.add(new Label(full, x, y, width, font.lineHeight)); }
     }
@@ -114,8 +144,14 @@ public final class ScreenText {
         }
 
         @Override public void renderString(GuiGraphics graphics, Font font, int color) {
-            new ScreenText().centered(graphics, font, getMessage(), getX() + 3,
-                    getY() + (getHeight() - font.lineHeight) / 2, Math.max(1, getWidth() - 6), color);
+            if (font.width(getMessage()) <= getWidth() - 6) {
+                // Same draw position and shadow as vanilla; keep the component overload for styled text.
+                graphics.drawString(font, getMessage(), getX() + getWidth() / 2 - font.width(getMessage()) / 2,
+                        getY() + (getHeight() - 9) / 2 + 1, color, true);
+                return;
+            }
+            new ScreenText().centeredShadow(graphics, font, getMessage(), getX() + 3,
+                    getY() + (getHeight() - 9) / 2 + 1, Math.max(1, getWidth() - 6), color);
         }
     }
 

@@ -197,7 +197,7 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
     }
 
     private void drawCenteredFit(GuiGraphics graphics, Component text, int y, int color) {
-        labels.centered(graphics, font, text, 6, y, imageWidth - 12, color);
+        labels.centeredScaled(graphics, font, text, imageWidth / 2, y, imageWidth - 12, color);
     }
 
     private static void drawVerticalGauge(

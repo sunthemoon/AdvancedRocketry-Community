@@ -136,7 +136,7 @@ public final class PrecisionAssemblerScreen extends BoundedContainerScreen<Preci
     static void drawResourceLabels(GuiGraphics graphics, net.minecraft.client.gui.Font font, ScreenText labels,
                                    Component inputs, Component outputs) {
         labels.draw(graphics, font, inputs, 18, RESOURCE_LABEL_Y, INPUT_LABEL_WIDTH, MUTED);
-        labels.centered(graphics, font, outputs, OUTPUT_LABEL_RIGHT - OUTPUT_LABEL_WIDTH,
+        labels.rightAligned(graphics, font, outputs, OUTPUT_LABEL_RIGHT - OUTPUT_LABEL_WIDTH,
                 RESOURCE_LABEL_Y, OUTPUT_LABEL_WIDTH, MUTED);
         labels.draw(graphics, font, Component.literal("FE"), 151, RESOURCE_LABEL_Y, 14, MUTED);
     }
@@ -155,7 +155,7 @@ public final class PrecisionAssemblerScreen extends BoundedContainerScreen<Preci
     }
 
     private void drawCenteredFit(GuiGraphics graphics, Component value, int y, int color) {
-        labels.centered(graphics, font, value, 6, y, imageWidth - 12, color);
+        labels.centeredScaled(graphics, font, value, imageWidth / 2, y, imageWidth - 12, color);
     }
 
     private static void drawVerticalGauge(
