@@ -462,7 +462,7 @@ public final class RocketSettlementIdleGameTests {
                 helper.assertTrue(committed, "L1 was not acknowledged");
                 l1Generation = data.ledger().writerGeneration();
                 if (release != Release.L2) {
-                    source.applySource(coordinator); coordinator.transition(operation.id(), EscrowReason.OTHER_STATE); coordinator.persistTransitions();
+                    source.applySource(coordinator); coordinator.transition(operation.id(), EscrowReason.OTHER_STATE);
                 }
             });
             operation = source.operation();

@@ -40,7 +40,7 @@ public final class RocketSettlementNormalizationGameTests {
                     var journal = RocketTransferSavedData.get(level.getServer()); helper.assertTrue(journal.retryChecked(level.getServer()), "Idle journal is unproved");
                     fixture = FluidFuelLoaderEscrowFixtures.prepare(helper, coordinator, rocket, position, acknowledged -> {
                         helper.assertTrue(acknowledged, "Native L1 failed");
-                        fixture.applySource(coordinator); coordinator.transition(operation.id(), EscrowReason.OTHER_STATE); coordinator.persistTransitions();
+                        fixture.applySource(coordinator); coordinator.transition(operation.id(), EscrowReason.OTHER_STATE);
                     });
                     operation = fixture.operation();
                     helper.assertTrue(level.addFreshEntity(rocket), "Neutral survivor publication failed");

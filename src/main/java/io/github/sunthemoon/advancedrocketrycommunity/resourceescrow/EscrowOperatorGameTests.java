@@ -67,7 +67,7 @@ public final class EscrowOperatorGameTests {
                     rocket = RocketSettlementIdleGameTests.createRocket(level, position, UUID.randomUUID());
                     fixture = FluidFuelLoaderEscrowFixtures.prepare(helper, coordinator, rocket, position, acknowledged -> {
                         helper.assertTrue(acknowledged, "Fixture L1 failed");
-                        fixture.applySource(coordinator); coordinator.transition(operation.id(), EscrowReason.OTHER_STATE); coordinator.persistTransitions();
+                        fixture.applySource(coordinator); coordinator.transition(operation.id(), EscrowReason.OTHER_STATE);
                     });
                     operation = fixture.operation();
                     helper.assertTrue(level.addFreshEntity(rocket), "Rocket fixture publication failed");
