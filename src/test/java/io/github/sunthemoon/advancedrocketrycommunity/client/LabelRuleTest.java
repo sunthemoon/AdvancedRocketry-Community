@@ -4,6 +4,7 @@ import static org.junit.jupiter.api.Assertions.*;
 
 import io.github.sunthemoon.advancedrocketrycommunity.testsupport.MinecraftBootstrap;
 import java.util.List;
+import net.minecraft.network.chat.Component;
 import org.junit.jupiter.api.BeforeAll;
 import org.junit.jupiter.api.Test;
 
@@ -32,7 +33,7 @@ class LabelRuleTest {
 
     @Test void allProtectedTextScalesWithoutPretendingSomethingWasDropped() {
         for (String text : List.of("Countdown 12:30", "Fuel: 500 mB", "Energy 1000FE", "-15°",
-                "1000000 FE", "[NOT_IN_STATION]", "Measurement 12000 / 24000 mB", "-15° -15°", "剩余 30 秒")) {
+                "1000000 FE", "[NOT_IN_STATION]", "Measurement 12000 / 24000 mB", "-15° -15°")) {
             var line = BoundedTextLayout.label(text, 20, font::width);
             assertEquals(text, line.text(), line.toString());
             assertEquals(20F / font.width(text), line.scale(), 0.0001F);
@@ -46,6 +47,48 @@ class LabelRuleTest {
         for (String id : List.of("iron_ingot", "copper_ingot", "minecraft:overworld", "pack:body-name",
                 "3f2a9c7e", "X:-1234567", "12:30", "high-pressure")) {
             for (int width : new int[]{12, 40, 80, 150}) { check("Holds 64 " + id + " in the cargo bay", width); }
+        }
+    }
+
+    @Test void cjkTrailingLabelsProtectOnlyOneCharacter() {
+        var remaining = BoundedTextLayout.label("剩余 30 秒", 20, font::width);
+        assertEquals("... 余 30 秒", remaining.text());
+        assertEquals(20F / font.width(remaining.text()), remaining.scale(), 0.0001F);
+        assertTrue(remaining.shortened());
+        String full = "超长按钮文本".repeat(4) + " -15°";
+        var button = ScreenText.button(Component.literal(full), ignored -> { }, 10, 20, 32, 16, font);
+        for (int scale = 1; scale <= 4; scale++) {
+            var graphics = new TextRenderFixture.Graphics();
+            graphics.pose().scale(scale, scale, 1);
+            button.renderString(graphics, font, -1);
+            var draw = graphics.draws.get(0);
+            assertEquals("... 本 -15°", draw.text());
+            assertTrue(draw.x() >= 13 * scale);
+            assertTrue(draw.x() + font.width(draw.text()) * draw.scale() <= 39 * scale + 0.001F);
+            assertEquals(full, button.getMessage().getString());
+        }
+    }
+
+    @Test void doubledChineseOrientationLabelsKeepBothSignedValuesWithoutAnEllipsis() throws Exception {
+        var chinese = TextRenderFixture.language("zh_cn");
+        for (String key : List.of("phase_down", "phase_up")) {
+            String ordinary = chinese.get("screen.advancedrocketrycommunity.station_controller." + key);
+            assertEquals(key.equals("phase_down") ? "-15°" : "+15°", ordinary);
+            // K13 doubles a placeholder-free translation by appending a space and a second copy.
+            String full = ordinary + " " + ordinary;
+            var button = ScreenText.button(Component.literal(full), ignored -> { }, 10, 20, 32, 16, font);
+            for (int scale = 1; scale <= 4; scale++) {
+                var graphics = new TextRenderFixture.Graphics();
+                graphics.pose().scale(scale, scale, 1);
+                button.renderString(graphics, font, -1);
+                var draw = graphics.draws.get(0);
+                assertEquals(full, draw.text());
+                assertFalse(draw.text().contains("..."));
+                assertEquals(26F * scale / font.width(full), draw.scale(), 0.0001F);
+                assertTrue(draw.x() >= 13 * scale);
+                assertTrue(draw.x() + font.width(draw.text()) * draw.scale() <= 39 * scale + 0.001F);
+                assertEquals(full, button.getMessage().getString());
+            }
         }
     }
 

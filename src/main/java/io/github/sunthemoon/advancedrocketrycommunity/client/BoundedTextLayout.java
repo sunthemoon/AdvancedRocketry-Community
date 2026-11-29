@@ -31,10 +31,9 @@ public final class BoundedTextLayout {
         String body = (code.isEmpty() ? text : text.substring(0, text.length() - code.length())).stripTrailing();
         List<Token> tokens = tokens(body);
         int tailIndex = trailingGroup(tokens);
-        // Include the preceding whitespace-delimited word, including its complete CJK label.
+        // Protect one preceding token: a whole Latin word or one CJK character.
         if (tailIndex < tokens.size() && tailIndex > 0) {
             tailIndex--;
-            while (tailIndex > 0 && tokens.get(tailIndex - 1).end() == tokens.get(tailIndex).start()) { tailIndex--; }
         }
         String tail = tailIndex < tokens.size() ? body.substring(tokens.get(tailIndex).start()) : "";
         if (!code.isEmpty()) { tail += (tail.isEmpty() ? "" : " ") + code; }
