@@ -82,7 +82,7 @@ public final class RocketFluidCargoScreen extends BoundedContainerScreen<RocketF
             drawLine(graphics, Component.translatable(PREFIX + "cursor", view.cursor().getX(), view.cursor().getY(), view.cursor().getZ()),
                     36, 88, width, 0xFFACC5D7);
         }
-        labels.wrapped(graphics, font, status, 36, 62, width, 2, 0xFFF2C46E);
+        labels.wrapped(graphics, font, status, 36, 62, width, 2, 10, 0xFFF2C46E);
     }
 
     private Component contents(RocketFluidCargoMenu.View view) {
