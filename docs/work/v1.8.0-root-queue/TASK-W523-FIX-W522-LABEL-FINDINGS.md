@@ -84,3 +84,25 @@ as at `d03a6588c`, and reserved rows wrap before the last one is shortened.
   paths block a removal, use a `\\?\` path prefix with PowerShell's `Remove-Item` on your own export only.
 - Commit on the branch in the style of AGENTS.md section 6. Do not push.
 - The last line of your answer is the path of the record.
+
+## Amendment (Root decision R756, 2026-11-29 11:10)
+
+W523 delivered at 11:09 with two failing assertions from tests that W517 added on this branch in `937ccb009`. Root's
+ruling on each:
+
+1. `ScreenLabelOverflowTest.shortenedLabelsAlwaysHaveAnEllipsisAndRetainCompleteValues` (line 28) requires every
+   number of the source to appear in the shortened line, which is W517's superseded rule and the cause of W522's N1.
+   Change only that loop so that it asserts the settled rule: every digit run kept in the line is a whole number of the
+   source, in the source's order, and a trailing value group and a trailing reason code are kept. Keep the ellipsis,
+   the width and the reason-code assertions. Name the change in the record with the old and the new assertion.
+2. `ScreenLabelRenderingTest.buttonsFitTheirPaddingKeepFullMessagesAndStillInvokeTheirActionAfterLabelChanges`
+   (line 85) stays as it is. The rule is what changes: in CJK text, the protected word before a trailing value group is
+   at most one token under rule 3's boundaries (one CJK character), not the whole unspaced run, so the prose before it
+   can still be shortened and the line keeps '...', the sign and the value. Add a test with the K13 doubled Chinese
+   orientation labels and the case of that assertion.
+
+Then run the six new classes, `LabelValuePositionTest`, `ScreenLabelOverflowTest`, `ScreenLabelRenderingTest` and
+`gradlew.bat --offline clean build` under the heavy-JVM lock (the full unit suite must pass), and
+`python -B scripts/validate_repository.py`. `runData` and `runGameTestServer` need not be repeated, because only
+client label code and client tests change; say so in the record. Commit each change on its own, update the record's
+status and results, and release the lock by 21:00.
