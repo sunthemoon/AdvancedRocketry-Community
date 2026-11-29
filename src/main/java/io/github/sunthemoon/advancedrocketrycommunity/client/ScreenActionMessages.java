@@ -20,7 +20,7 @@ import net.minecraftforge.fml.common.Mod;
 @Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, bus = Mod.EventBusSubscriber.Bus.FORGE, value = Dist.CLIENT)
 public final class ScreenActionMessages {
     private static final ScreenMessageState<Component> NOTICE = new ScreenMessageState<>();
-    private static final ScreenText TEXT = new ScreenText();
+    private static ScreenText TEXT = new ScreenText();
 
     private ScreenActionMessages() { }
 
@@ -87,6 +87,7 @@ public final class ScreenActionMessages {
 
     private static void clear() {
         NOTICE.clear();
-        TEXT.clear();
+        // Closing the screen can lead to a Force Unicode Font change without a reload or a new Font object.
+        TEXT = new ScreenText();
     }
 }
