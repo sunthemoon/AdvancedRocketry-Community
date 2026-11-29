@@ -91,15 +91,28 @@ public final class BoundedTextLayout {
         List<Token> result = new ArrayList<>();
         int start = 0;
         while (start < text.length()) {
-            int cp = text.codePointAt(start), end = start + Character.charCount(cp);
-            if (Character.isWhitespace(cp)) { start = end; continue; }
-            if (!cjk(cp)) {
-                while (end < text.length() && !Character.isWhitespace(text.codePointAt(end)) && !cjk(text.codePointAt(end))) {
-                    end += Character.charCount(text.codePointAt(end));
-                }
+            int cp = text.codePointAt(start);
+            if (Character.isWhitespace(cp)) { start += Character.charCount(cp); continue; }
+            int runEnd = start;
+            boolean identifier = false;
+            while (runEnd < text.length() && !Character.isWhitespace(text.codePointAt(runEnd))) {
+                int next = text.codePointAt(runEnd);
+                identifier |= next == ':' || next == '_';
+                runEnd += Character.charCount(next);
             }
-            result.add(new Token(start, end, text.substring(start, end)));
-            start = end;
+            if (identifier) {
+                result.add(new Token(start, runEnd, text.substring(start, runEnd)));
+                start = runEnd;
+                continue;
+            }
+            while (start < runEnd) {
+                int end = start + Character.charCount(text.codePointAt(start));
+                if (!cjk(text.codePointAt(start))) {
+                    while (end < runEnd && !cjk(text.codePointAt(end))) { end += Character.charCount(text.codePointAt(end)); }
+                }
+                result.add(new Token(start, end, text.substring(start, end)));
+                start = end;
+            }
         }
         return result;
     }

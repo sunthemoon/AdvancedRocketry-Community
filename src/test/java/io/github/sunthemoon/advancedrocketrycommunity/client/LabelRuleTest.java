@@ -61,6 +61,17 @@ class LabelRuleTest {
                 "控制器的诊断状态包含详细说明，剩余 30 秒 [NO_FUEL]")) { check(text, 150); }
     }
 
+    @Test void identifiersWithCjkCharactersAreAlsoAtomic() {
+        for (String id : List.of("pack:中文目的地", "中文_站点", "pack:𠮷星")) {
+            String text = "Destination " + id + " selected";
+            for (int width : new int[]{60, 80, 100, 120}) {
+                var line = BoundedTextLayout.label(text, width, font::width);
+                String prefix = line.text().split("\\.\\.\\.", 2)[0];
+                if (prefix.length() > "Destination".length()) { assertTrue(prefix.contains(id), line.toString()); }
+            }
+        }
+    }
+
     @Test void committedBilingualStringsAtNarrowWidthsHaveOnlyRealSafeOmissions() throws Exception {
         for (String locale : List.of("en_us", "zh_cn")) {
             for (String template : TextRenderFixture.language(locale).values()) {
