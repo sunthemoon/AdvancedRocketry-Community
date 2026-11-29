@@ -12,7 +12,9 @@ public final class BoundedTextLayout {
     private BoundedTextLayout() { }
 
     public record Line(String text, float scale, boolean shortened) { }
-    private record Token(int start, int end, String text) { }
+    private record Token(int start, int end, String text, boolean value) {
+        private Token(int start, int end, String text) { this(start, end, text, false); }
+    }
 
     /** Keep fitting text unchanged; otherwise omit whole tokens before a protected trailing group. */
     public static Line label(String text, int available, ToIntFunction<String> width) {
@@ -52,7 +54,7 @@ public final class BoundedTextLayout {
         int low = 0, high = last;
         while (low < high) {
             int middle = low + (high - low + 1) / 2;
-            if (width.applyAsInt(prefix(body, tokens, middle) + suffix) <= available) { low = middle; }
+            if (width.applyAsInt(omitted(prefix(body, tokens, middle), suffix)) <= available) { low = middle; }
             else { high = middle - 1; }
         }
         String kept = prefix(body, tokens, low);
@@ -64,7 +66,7 @@ public final class BoundedTextLayout {
             while (left < end) {
                 int middle = left + (end - left + 1) / 2;
                 String part = first.substring(0, first.offsetByCodePoints(0, middle));
-                if (width.applyAsInt(part + suffix) <= available) { left = middle; } else { end = middle - 1; }
+                if (width.applyAsInt(omitted(part, suffix)) <= available) { left = middle; } else { end = middle - 1; }
             }
             kept = first.substring(0, first.offsetByCodePoints(0, left));
         }
@@ -72,7 +74,12 @@ public final class BoundedTextLayout {
             // An indivisible identifier (or a box narrower than one glyph) cannot become a bare ellipsis.
             return scaled(text, available, width);
         }
-        return new Line(kept + suffix, 1, true);
+        return new Line(omitted(kept, suffix), 1, true);
+    }
+
+    private static String omitted(String prefix, String suffix) {
+        // Preserve terminal punctuation (including a numeric token's period) without four adjacent dots.
+        return prefix + (prefix.endsWith(".") ? " " : "") + suffix;
     }
 
     private static Line scaled(String text, int available, ToIntFunction<String> width) {
@@ -115,7 +122,72 @@ public final class BoundedTextLayout {
                 start = end;
             }
         }
+        return valueTokens(text, result);
+    }
+
+    private static List<Token> valueTokens(String text, List<Token> raw) {
+        List<Token> result = new ArrayList<>();
+        for (int start = 0; start < raw.size();) {
+            int end = fieldEnd(raw, start);
+            if (end == start) { result.add(raw.get(start++)); continue; }
+            while (end < raw.size()) {
+                String previous = raw.get(end - 1).text(), next = raw.get(end).text();
+                int following;
+                if (previous.endsWith(",") || previous.endsWith("，")) { following = end; }
+                else if (next.equals(",") || next.equals("，") || next.equals("/") || next.equals("-")) {
+                    following = end + 1;
+                } else { break; }
+                int joined = fieldEnd(raw, following);
+                if (joined == following) { break; }
+                end = joined;
+            }
+            int from = raw.get(start).start(), to = raw.get(end - 1).end();
+            result.add(new Token(from, to, text.substring(from, to), true));
+            start = end;
+        }
         return result;
+    }
+
+    private static int fieldEnd(List<Token> tokens, int start) {
+        if (start >= tokens.size()) { return start; }
+        String text = tokens.get(start).text();
+        String numeric = text.endsWith(",") || text.endsWith("，") ? text.substring(0, text.length() - 1) : text;
+        if (!number(numeric)) { return start; }
+        int end = start + 1;
+        int last = numeric.codePointBefore(numeric.length());
+        // An attached unit or trailing punctuation already completes this field.
+        if (!text.equals(numeric) || Character.isLetter(last) || "°%‰".indexOf(last) >= 0) { return end; }
+        if (end < tokens.size()) {
+            StringBuilder unit = new StringBuilder();
+            int matched = end;
+            for (int i = end; i < tokens.size() && (i == end || unit.length() < 4
+                    && tokens.get(i - 1).end() == tokens.get(i).start()); i++) {
+                String part = tokens.get(i).text();
+                if (!withoutPunctuation(part).codePoints()
+                        .allMatch(cp -> Character.isLetter(cp) || "°%‰/".indexOf(cp) >= 0)) { break; }
+                unit.append(part);
+                String candidate = withoutPunctuation(unit.toString());
+                if (unit(candidate) && (i + 1 == tokens.size() || interiorUnit(candidate))) { matched = i + 1; }
+            }
+            if (matched > end) { return matched; }
+        }
+        return end;
+    }
+
+    private static String withoutPunctuation(String text) {
+        int end = text.length();
+        while (end > 0 && ",，.。;；".indexOf(text.charAt(end - 1)) >= 0) { end--; }
+        return text.substring(0, end);
+    }
+
+    private static boolean interiorUnit(String text) {
+        // Keep ordinary following prose out of interior values; trailing units retain the existing broad rule.
+        return switch (text) {
+            case "FE", "mB", "B", "FE/t", "mB/t", "t", "g", "kg", "m", "km", "s", "ms", "K", "Pa", "kPa",
+                    "°", "%", "‰", "tick", "ticks", "second", "seconds", "minute", "minutes", "hour", "hours",
+                    "day", "days" -> true;
+            default -> text.codePoints().anyMatch(BoundedTextLayout::cjk) && unit(text);
+        };
     }
 
     private static boolean cjk(int cp) {
@@ -133,7 +205,10 @@ public final class BoundedTextLayout {
             int previous = start;
             String separator = tokens.get(start - 1).text();
             if (separator.equals("/") || separator.equals("-")) { previous--; }
-            if (previous == 0 || !number(tokens.get(previous - 1).text())) { break; }
+            // Adjacent bare numbers keep the old trailing-group rule; separate unit-bearing fields do not
+            // become one group merely because each field is now an indivisible token.
+            if (previous == 0 || !tokens.get(previous - 1).value()
+                    || !number(tokens.get(previous - 1).text())) { break; }
             start = previous - 1;
         }
         return start;
@@ -141,14 +216,7 @@ public final class BoundedTextLayout {
 
     private static int fieldStart(List<Token> tokens, int end) {
         if (end == 0) { return end; }
-        if (number(tokens.get(end - 1).text())) { return end - 1; }
-        if (unit(tokens.get(end - 1).text())) {
-            int start = end - 1;
-            while (start > 0 && tokens.get(start - 1).end() == tokens.get(start).start()
-                    && unit(tokens.get(start - 1).text())) { start--; }
-            if (start > 0 && number(tokens.get(start - 1).text())) { return start - 1; }
-        }
-        return end;
+        return tokens.get(end - 1).value() ? end - 1 : end;
     }
 
     private static boolean number(String text) {
@@ -159,7 +227,16 @@ public final class BoundedTextLayout {
     }
 
     private static boolean unit(String text) {
-        return text.codePoints().allMatch(cp -> Character.isLetter(cp) || "°%‰".indexOf(cp) >= 0);
+        if (text.isEmpty()) { return false; }
+        // CJK prose has no spaces: only known units may be joined to a number, not arbitrary following words.
+        if (text.codePoints().anyMatch(BoundedTextLayout::cjk)) {
+            return switch (text) {
+                case "秒", "分钟", "小时", "天", "千米", "米", "毫秒", "刻", "件", "桶" -> true;
+                default -> false;
+            };
+        }
+        return text.codePoints().allMatch(cp -> Character.isLetter(cp) || "°%‰/".indexOf(cp) >= 0)
+                && !text.startsWith("/") && !text.endsWith("/");
     }
 
     public static Line fit(String text, int available, ToIntFunction<String> width) {
