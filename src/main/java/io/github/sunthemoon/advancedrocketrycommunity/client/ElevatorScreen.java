@@ -61,8 +61,8 @@ public final class ElevatorScreen extends EndgameRefusalScreen<ElevatorMenu> {
     }
 
     private Button button(int id, String key, int x, int y, int width) {
-        return ScreenText.fitButton(Button.builder(Component.translatable(key),
-                ignored -> sendButton(id)).bounds(leftPos + x, topPos + y, width, 14).build(), font);
+        return ScreenText.button(Component.translatable(key),
+                ignored -> sendButton(id), leftPos + x, topPos + y, width, 14, font);
     }
 
     @Override

@@ -46,19 +46,15 @@ public final class RocketStarMap {
         mapHeight = Math.max(24, height - 144);
         add.accept(Button.builder(Component.literal("<"), b -> step(-1)).bounds(x + width - 137, y + 7, 26, 20).build());
         add.accept(Button.builder(Component.literal(">"), b -> step(1)).bounds(x + width - 107, y + 7, 26, 20).build());
-        add.accept(ScreenText.fitButton(Button.builder(text("back"), b -> back.run())
-                .bounds(x + width - 77, y + 7, 67, 20).build(), font));
+        add.accept(ScreenText.button(text("back"), b -> back.run(), x + width - 77, y + 7, 67, 20, font));
         int cell = (width - 28) / 3;
-        surfaceButton = Button.builder(text("surface"), b -> {
+        surfaceButton = ScreenText.button(text("surface"), b -> {
             if (surfaceButton.active && selectedBody != null) { choose.accept(new TravelTarget.BodySurface(selectedBody)); }
-        }).bounds(x + 10, y + height - 30, cell, 20).build();
-        stationButton = Button.builder(text("stations"), b -> cycleStation()).bounds(x + 14 + cell, y + height - 30, cell, 20).build();
-        chooseStationButton = Button.builder(text("use_station"), b -> {
+        }, x + 10, y + height - 30, cell, 20, font);
+        stationButton = ScreenText.button(text("stations"), b -> cycleStation(), x + 14 + cell, y + height - 30, cell, 20, font);
+        chooseStationButton = ScreenText.button(text("use_station"), b -> {
             if (chooseStationButton.active && selectedStation != null) { choose.accept(new TravelTarget.Station(selectedStation)); }
-        }).bounds(x + 18 + cell * 2, y + height - 30, cell, 20).build();
-        surfaceButton = ScreenText.fitButton(surfaceButton, font);
-        stationButton = ScreenText.fitButton(stationButton, font);
-        chooseStationButton = ScreenText.fitButton(chooseStationButton, font);
+        }, x + 18 + cell * 2, y + height - 30, cell, 20, font);
         add.accept(surfaceButton); add.accept(stationButton); add.accept(chooseStationButton);
         viewport = null;
         dragging = false;

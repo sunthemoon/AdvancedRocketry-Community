@@ -35,12 +35,12 @@ public final class SatelliteBuilderScreen extends AbstractContainerScreen<Satell
     @Override
     protected void init() {
         super.init();
-        addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable("screen.advancedrocketrycommunity.satellite_builder.assemble"),
+        addRenderableWidget(ScreenText.button(Component.translatable("screen.advancedrocketrycommunity.satellite_builder.assemble"),
                 ignored -> {
                     if (minecraft != null && minecraft.gameMode != null) {
                         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, SatelliteBuilderMenu.BUTTON_ASSEMBLE);
                     }
-                }).bounds(leftPos + 118, topPos + 64, 70, 16).build(), font));
+                }, leftPos + 118, topPos + 64, 70, 16, font));
     }
 
     @Override

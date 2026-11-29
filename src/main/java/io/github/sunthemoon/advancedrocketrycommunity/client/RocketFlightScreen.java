@@ -72,42 +72,41 @@ public final class RocketFlightScreen extends AbstractContainerScreen<RocketFlig
             starMap.init(leftPos, topPos, imageWidth, imageHeight, font, this::addRenderableWidget, () -> act(() -> showMap(false)));
             return;
         }
-        addRenderableWidget(ScreenText.fitButton(Button.builder(RocketStarMap.text("open"), b -> act(() -> showMap(true)))
-                .bounds(leftPos + imageWidth - 74, topPos + 5, 64, 20).build(), font));
-        earthButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+        addRenderableWidget(ScreenText.button(RocketStarMap.text("open"), b -> act(() -> showMap(true)), leftPos + imageWidth - 74, topPos + 5, 64, 20, font));
+        earthButton = addRenderableWidget(ScreenText.button(
                 body(RocketDestination.EARTH),
-                button -> act(() -> selection.select(RocketDestination.EARTH))
-        ).bounds(leftPos + 22, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20).build(), font));
-        moonButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+                button -> act(() -> selection.select(RocketDestination.EARTH)),
+                leftPos + 22, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20, font));
+        moonButton = addRenderableWidget(ScreenText.button(
                 body(RocketDestination.MOON),
-                button -> act(() -> selection.select(RocketDestination.MOON))
-        ).bounds(leftPos + 132, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20).build(), font));
-        otherBodyButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+                button -> act(() -> selection.select(RocketDestination.MOON)),
+                leftPos + 132, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20, font));
+        otherBodyButton = addRenderableWidget(ScreenText.button(
                 otherBodyLabel(),
-                button -> act(this::selectNextOtherBody)
-        ).bounds(leftPos + 22, topPos + 114, 98, 20).build(), font));
-        stationButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+                button -> act(this::selectNextOtherBody),
+                leftPos + 22, topPos + 114, 98, 20, font));
+        stationButton = addRenderableWidget(ScreenText.button(
                 stationLabel(),
-                button -> act(this::selectNextStation)
-        ).bounds(leftPos + 128, topPos + 114, RocketFlightScreenLayout.STATION_BUTTON_WIDTH, 20).build(), font));
-        launchButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+                button -> act(this::selectNextStation),
+                leftPos + 128, topPos + 114, RocketFlightScreenLayout.STATION_BUTTON_WIDTH, 20, font));
+        launchButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.launch"),
-                button -> act(() -> send(RocketFlightAction.LAUNCH))
-        ).bounds(leftPos + 22, topPos + 176, 204, 24).build(), font));
-        cancelButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+                button -> act(() -> send(RocketFlightAction.LAUNCH)),
+                leftPos + 22, topPos + 176, 204, 24, font));
+        cancelButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.cancel"),
-                button -> act(() -> send(RocketFlightAction.CANCEL))
-        ).bounds(leftPos + 22, topPos + 176, 204, 24).build(), font));
-        boardButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+                button -> act(() -> send(RocketFlightAction.CANCEL)),
+                leftPos + 22, topPos + 176, 204, 24, font));
+        boardButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.board"),
-                button -> act(() -> send(RocketFlightAction.BOARD))
-        ).bounds(leftPos + 22, topPos + RocketFlightScreenLayout.BOARD_BUTTON_Y, 98,
-                RocketFlightScreenLayout.BOARD_BUTTON_HEIGHT).build(), font));
-        leaveButton = addRenderableWidget(ScreenText.fitButton(Button.builder(
+                button -> act(() -> send(RocketFlightAction.BOARD)),
+                leftPos + 22, topPos + RocketFlightScreenLayout.BOARD_BUTTON_Y, 98,
+                RocketFlightScreenLayout.BOARD_BUTTON_HEIGHT, font));
+        leaveButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.leave"),
-                button -> act(() -> send(RocketFlightAction.LEAVE))
-        ).bounds(leftPos + 128, topPos + RocketFlightScreenLayout.BOARD_BUTTON_Y, 98,
-                RocketFlightScreenLayout.BOARD_BUTTON_HEIGHT).build(), font));
+                button -> act(() -> send(RocketFlightAction.LEAVE)),
+                leftPos + 128, topPos + RocketFlightScreenLayout.BOARD_BUTTON_Y, 98,
+                RocketFlightScreenLayout.BOARD_BUTTON_HEIGHT, font));
         updateButtons();
     }
 

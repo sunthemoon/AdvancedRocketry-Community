@@ -22,14 +22,12 @@ public final class SuitWorkstationScreen extends BoundedContainerScreen<SuitWork
     }
     @Override protected void init() {
         super.init();
-        addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable("screen.advancedrocketrycommunity.suit.install"),
-                button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0))
-                .bounds(leftPos + 56, topPos + 28, 64, 20).build(), font));
+        addRenderableWidget(ScreenText.button(Component.translatable("screen.advancedrocketrycommunity.suit.install"),
+                button -> minecraft.gameMode.handleInventoryButtonClick(menu.containerId, 0), leftPos + 56, topPos + 28, 64, 20, font));
         for (int i = 0; i < 3; i++) {
             final int position = i;
-            removeButtons[i] = addRenderableWidget(ScreenText.fitButton(Button.builder(Component.literal("-"), button -> minecraft.gameMode.handleInventoryButtonClick(
-                    menu.containerId, hasShiftDown() ? position + 4 : position + 1))
-                    .bounds(leftPos + 44 + i * 40, topPos + 75, 22, 16).build(), font));
+            removeButtons[i] = addRenderableWidget(ScreenText.button(Component.literal("-"), button -> minecraft.gameMode.handleInventoryButtonClick(
+                    menu.containerId, hasShiftDown() ? position + 4 : position + 1), leftPos + 44 + i * 40, topPos + 75, 22, 16, font));
         }
     }
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {

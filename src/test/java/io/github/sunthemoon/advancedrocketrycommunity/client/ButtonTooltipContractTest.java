@@ -19,15 +19,16 @@ class ButtonTooltipContractTest {
 
     @Test void builderTooltipIsRetained() {
         var tooltip = Tooltip.create(Component.literal("Builder explanation"));
-        Button original = Button.builder(Component.literal("OK"), ignored -> { })
-                .bounds(0, 0, 60, 20).tooltip(tooltip).build();
-        assertSame(tooltip, ScreenText.fitButton(original, new TextRenderFixture.MetricsFont()).getTooltip());
+        Button wrapped = ScreenText.button(Component.literal("OK"), ignored -> { },
+                0, 0, 60, 20, new TextRenderFixture.MetricsFont());
+        wrapped.setTooltip(tooltip);
+        assertSame(tooltip, wrapped.getTooltip());
     }
 
     @Test void pressHandlerReceivesTheVisibleButtonAndItsCurrentMessage() {
         var pressed = new AtomicReference<Button>();
-        Button wrapped = ScreenText.fitButton(Button.builder(Component.literal("OK"), pressed::set)
-                .bounds(0, 0, 60, 20).build(), new TextRenderFixture.MetricsFont());
+        Button wrapped = ScreenText.button(Component.literal("OK"), pressed::set,
+                0, 0, 60, 20, new TextRenderFixture.MetricsFont());
         wrapped.setMessage(Component.literal("Updated label"));
         wrapped.onPress();
         assertSame(wrapped, pressed.get());
@@ -35,8 +36,8 @@ class ButtonTooltipContractTest {
     }
 
     @Test void screenTooltipSurvivesMessageChangesAndAbsentTooltipFallsBackToTheFullLabel() throws Exception {
-        Button wrapped = ScreenText.fitButton(Button.builder(Component.literal("OK"), ignored -> { })
-                .bounds(0, 0, 60, 20).build(), new TextRenderFixture.MetricsFont());
+        Button wrapped = ScreenText.button(Component.literal("OK"), ignored -> { },
+                0, 0, 60, 20, new TextRenderFixture.MetricsFont());
         Tooltip screen = Tooltip.create(Component.literal("Screen explanation"));
         wrapped.setTooltip(screen);
         for (String value : List.of("Other", "A very long label that needs abbreviation")) {

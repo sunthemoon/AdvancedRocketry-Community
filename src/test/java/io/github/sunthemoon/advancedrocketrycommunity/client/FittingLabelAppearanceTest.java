@@ -26,7 +26,7 @@ class FittingLabelAppearanceTest {
         assertEquals(expected.draws, actual.draws);
         for (int height : new int[]{16, 20}) {
             Button original = Button.builder(Component.literal("OK"), ignored -> { }).bounds(7, 11, 60, height).build();
-            Button wrapped = ScreenText.fitButton(original, font);
+            Button wrapped = ScreenText.button(original.getMessage(), ignored -> { }, 7, 11, 60, height, font);
             expected = new TextRenderFixture.Graphics(); actual = new TextRenderFixture.Graphics();
             original.renderString(expected, font, 0xFFFFFFFF);
             wrapped.renderString(actual, font, 0xFFFFFFFF);

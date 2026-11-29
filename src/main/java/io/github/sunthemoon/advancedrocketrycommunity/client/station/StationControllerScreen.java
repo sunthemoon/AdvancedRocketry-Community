@@ -52,9 +52,8 @@ public final class StationControllerScreen extends BoundedContainerScreen<Statio
         renderedQuote = Optional.empty();
         bodyTooltips.clear();
         for (StationControllerMenu.Button spec : menu.buttons()) {
-            Button widget = addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable(spec.key()),
-                    ignored -> intent(spec.id(), view()).ifPresent(ClassicControlsNetwork::sendIntent))
-                    .bounds(leftPos + spec.x(), topPos + spec.y(), spec.width(), 16).build(), font));
+            Button widget = addRenderableWidget(ScreenText.button(Component.translatable(spec.key()),
+                    ignored -> intent(spec.id(), view()).ifPresent(ClassicControlsNetwork::sendIntent), leftPos + spec.x(), topPos + spec.y(), spec.width(), 16, font));
             controls.add(new Control(spec, widget));
         }
         updateControls();

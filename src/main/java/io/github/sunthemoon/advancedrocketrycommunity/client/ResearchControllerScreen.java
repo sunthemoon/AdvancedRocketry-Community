@@ -27,10 +27,10 @@ public final class ResearchControllerScreen extends BoundedContainerScreen<Resea
     @Override protected void init() {
         super.init(); buttons.clear(); String[] keys = {"start", "cancel", "previous", "next", "claim", "rebind"};
         for (int i = 0; i < keys.length; i++) {
-            int action = i; var button = Button.builder(Component.translatable(PREFIX + keys[i]), ignored -> {
+            int action = i; var button = ScreenText.button(Component.translatable(PREFIX + keys[i]), ignored -> {
                 if (minecraft != null && minecraft.gameMode != null) { minecraft.gameMode.handleInventoryButtonClick(menu.containerId, action); }
-            }).bounds(leftPos + 10 + i % 3 * 88, topPos + 176 + i / 3 * 22, 84, 20).build();
-            buttons.add(addRenderableWidget(ScreenText.fitButton(button, font)));
+            }, leftPos + 10 + i % 3 * 88, topPos + 176 + i / 3 * 22, 84, 20, font);
+            buttons.add(addRenderableWidget(button));
         }
         updateButtons();
     }

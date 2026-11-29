@@ -47,11 +47,11 @@ public final class GravityFieldScreen extends BoundedContainerScreen<GravityFiel
     }
 
     private void button(int id, String key, int x, int y, int width) {
-        addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable(key), ignored -> {
+        addRenderableWidget(ScreenText.button(Component.translatable(key), ignored -> {
             if (minecraft != null && minecraft.gameMode != null) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, id);
             }
-        }).bounds(leftPos + x, topPos + y, width, 14).build(), font));
+        }, leftPos + x, topPos + y, width, 14, font));
     }
 
     @Override

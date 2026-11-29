@@ -40,12 +40,12 @@ public final class LaserTargetScreen extends AbstractContainerScreen<LaserTarget
     @Override
     protected void init() {
         super.init();
-        Button reset = ScreenText.fitButton(Button.builder(Component.translatable(
+        Button reset = ScreenText.button(Component.translatable(
                         "screen.advancedrocketrycommunity.laser_target.reset_short"), ignored -> {
                     if (minecraft != null && minecraft.gameMode != null) {
                         minecraft.gameMode.handleInventoryButtonClick(menu.containerId, LaserTargetMenu.BUTTON_RESET);
                     }
-                }).bounds(leftPos + 118, topPos + 4, 50, 12).build(), font);
+                }, leftPos + 118, topPos + 4, 50, 12, font);
         reset.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
                 reset.getMessage().copy().append("\n").append(Component.translatable("screen.advancedrocketrycommunity.laser_target.reset"))));
         addRenderableWidget(reset);

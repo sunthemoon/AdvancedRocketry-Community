@@ -73,8 +73,8 @@ class ScreenLabelRenderingTest {
     @Test void buttonsFitTheirPaddingKeepFullMessagesAndStillInvokeTheirActionAfterLabelChanges() {
         Font font = new MetricsFont();
         AtomicInteger calls = new AtomicInteger();
-        Button button = ScreenText.fitButton(Button.builder(Component.literal("+15\u00b0"), b -> calls.incrementAndGet())
-                .bounds(10, 20, 32, 16).build(), font);
+        Button button = ScreenText.button(Component.literal("+15\u00b0"), b -> calls.incrementAndGet(),
+                10, 20, 32, 16, font);
         for (String full : List.of("+15\u00b0", "Long action label ".repeat(4), "超长按钮文本".repeat(4) + " -15\u00b0")) {
             button.setMessage(Component.literal(full));
             var graphics = new RecordingGraphics();

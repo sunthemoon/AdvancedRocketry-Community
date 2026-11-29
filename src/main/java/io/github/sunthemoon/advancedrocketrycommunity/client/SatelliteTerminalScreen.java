@@ -101,11 +101,11 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
 
     private Button button(int x, int y, int width, String label, int buttonId) {
         Component text = label.length() == 1 ? Component.literal(label) : Component.translatable(label);
-        return ScreenText.fitButton(Button.builder(text, ignored -> {
+        return ScreenText.button(text, ignored -> {
             if (minecraft != null && minecraft.gameMode != null) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, buttonId);
             }
-        }).bounds(leftPos + x, topPos + y, width, 16).build(), font);
+        }, leftPos + x, topPos + y, width, 16, font);
     }
 
     @Override

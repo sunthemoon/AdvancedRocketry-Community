@@ -161,25 +161,20 @@ public final class ScreenText {
         return renderTooltip(graphics, font, left, top, mouseX, mouseY, List.of());
     }
 
-    public static Button fitButton(Button button, Font font) {
-        return new LabelButton(button, font);
+    public static Button button(Component label, Button.OnPress press, int x, int y, int width, int height, Font font) {
+        return new LabelButton(label, press, x, y, width, height, font);
     }
 
     /** No vanilla scrolling/scissoring: the full label remains the narration and tooltip. */
     private static final class LabelButton extends Button {
         private final Font metrics;
+        private final ScreenText labels = new ScreenText();
         private Tooltip screenTooltip;
 
-        private LabelButton(Button original, Font font) {
-            super(original.getX(), original.getY(), original.getWidth(), original.getHeight(), original.getMessage(),
-                    ButtonFields.read(ButtonFields.PRESS, original, OnPress.class),
-                    ButtonFields.read(ButtonFields.NARRATION, original, CreateNarration.class));
-            active = original.active;
-            visible = original.visible;
-            setFocused(original.isFocused());
+        private LabelButton(Component label, OnPress press, int x, int y, int width, int height, Font font) {
+            super(x, y, width, height, label, press, DEFAULT_NARRATION);
             metrics = font;
-            screenTooltip = original.getTooltip();
-            setMessage(original.getMessage());
+            setMessage(label);
         }
 
         @Override public void setMessage(Component message) {
@@ -205,29 +200,9 @@ public final class ScreenText {
                         getY() + (getHeight() - 9) / 2 + 1, color, true);
                 return;
             }
-            new ScreenText().centeredShadow(graphics, font, getMessage(), getX() + 3,
+            labels.clear();
+            labels.centeredShadow(graphics, font, getMessage(), getX() + 3,
                     getY() + (getHeight() - 9) / 2 + 1, Math.max(1, getWidth() - 6), color);
-        }
-    }
-
-    /** Button has no action/narration getters. Resolve its two protected callbacks once, including Forge remapping. */
-    private static final class ButtonFields {
-        private static final java.lang.reflect.Field PRESS = field("onPress", "f_93717_");
-        private static final java.lang.reflect.Field NARRATION = field("createNarration", "f_252416_");
-
-        private static java.lang.reflect.Field field(String developmentName, String runtimeName) {
-            try {
-                var field = Button.class.getDeclaredField(developmentName);
-                field.setAccessible(true);
-                return field;
-            } catch (NoSuchFieldException runtimeMapping) {
-                return net.minecraftforge.fml.util.ObfuscationReflectionHelper.findField(Button.class, runtimeName);
-            }
-        }
-
-        private static <T> T read(java.lang.reflect.Field field, Button button, Class<T> type) {
-            try { return type.cast(field.get(button)); }
-            catch (IllegalAccessException exception) { throw new IllegalStateException("Cannot copy button callback", exception); }
         }
     }
 

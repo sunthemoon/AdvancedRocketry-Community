@@ -42,8 +42,7 @@ public final class RocketMonitorScreen extends BoundedContainerScreen<RocketMoni
         String[] names = {"previous", "next", "quote", "arm", "disarm", "launch", "mode"};
         for (int i = 0; i < actions.length; i++) {
             int action = actions[i];
-            buttons.add(addRenderableWidget(ScreenText.fitButton(Button.builder(Component.translatable(KEY + names[i]), ignored -> send(action))
-                    .bounds(leftPos + 10 + i % 4 * 72, topPos + 188 + i / 4 * 22, 68, 20).build(), font)));
+            buttons.add(addRenderableWidget(ScreenText.button(Component.translatable(KEY + names[i]), ignored -> send(action), leftPos + 10 + i % 4 * 72, topPos + 188 + i / 4 * 22, 68, 20, font)));
         }
     }
     private void send(int action) {
