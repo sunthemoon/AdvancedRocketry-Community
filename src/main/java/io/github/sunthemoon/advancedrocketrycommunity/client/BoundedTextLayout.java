@@ -46,8 +46,9 @@ public final class BoundedTextLayout {
         if (width.applyAsInt(suffix) > available) {
             if (!tail.isEmpty()) { return scaled(suffix, available, width); }
             Token first = tokens.get(0);
-            if (plainProse(first.text()) && first.text().codePointCount(0, first.text().length()) > 1) {
-                return scaled(first.text().substring(0, first.text().offsetByCodePoints(0, 1)) + suffix, available, width);
+            if (plainProse(first.text()) && (first.end() < body.length()
+                    || first.text().codePointCount(0, first.text().length()) > 1)) {
+                return scaled(omitted(first.text().substring(0, first.text().offsetByCodePoints(0, 1)), suffix), available, width);
             }
             return scaled(text, available, width);
         }
@@ -71,7 +72,12 @@ public final class BoundedTextLayout {
             kept = first.substring(0, first.offsetByCodePoints(0, left));
         }
         if (kept.isEmpty() && tail.isEmpty()) {
-            // An indivisible identifier (or a box narrower than one glyph) cannot become a bare ellipsis.
+            Token first = tokens.get(0);
+            if (plainProse(first.text()) && (first.end() < body.length()
+                    || first.text().codePointCount(0, first.text().length()) > 1)) {
+                return scaled(omitted(first.text().substring(0, first.text().offsetByCodePoints(0, 1)), suffix), available, width);
+            }
+            // An indivisible identifier cannot become a bare ellipsis.
             return scaled(text, available, width);
         }
         return new Line(omitted(kept, suffix), 1, true);
