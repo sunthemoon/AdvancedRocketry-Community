@@ -6,19 +6,20 @@ Root: Claude. Date: 2026-11-29. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 |---|---|
 | Worktree | `D:/GitHub/arce-v180-w512`, on the new branch `codex/v1.8.0-w516` that Root created there from W515's commit `2d562c200`. Round 09's tools are bound to this path; do not rebind them |
 | Branch note | This branch predates this task. Read it at its absolute path `D:/GitHub/AdvancedRocketry-Community/docs/work/v1.8.0-root-queue/TASK-W516-PHASE2-ROUND9-NIGHT2.md`. In your record, link only to files that exist on this branch, and name this task as a code span |
-| Decision | Root decisions R740, R746 and R748 (QUEUE rows W512, W515 and W516), under the owner's delegation of 2026-11-24 ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
+| Decision | Root decisions R740, R746, R748 and R758 (QUEUE rows W512, W515 and W516), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
 | Rules | Everything in [TASK W488](TASK-W488-PHASE2-ROUND6-NIGHT1.md) applies, except where this task changes it |
 | Sources | [W515](records/W515.md), [W513](records/W513.md), [W512](records/W512.md) and round 09 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w512/round-09/`, identified by `w515/delivery-inputs.json`; read `w515/OPERATOR-RUNBOOK.md` (the active supplement), `w515/NIGHT-ORDER.md`, `w515/ATTRIBUTION.md` and `w512/OPERATOR-RUNBOOK.md` before starting |
 | Outputs | Outside Git: the night's evidence in `round-09/`, with your notes in `round-09/w516/`, sealed at the end with `round-09/SHA256SUMS.txt`. Tracked: the record `docs/work/v1.8.0-root-queue/records/W516.md` |
-| Window | Rows start from 23:30 on 2026-11-29 and not after 07:30 on 2026-11-30. The input deadline is 07:43; stop everything by 07:45 |
+| Window | Rows start from **12:00 on 2026-11-29** (R758) and not after 07:30 on 2026-11-30. The input deadline is 07:43; stop everything by 07:45 |
 
 ## What is different from W513
 
-- **The package is W515's.** Root verified every file against W515's inventory and reran the checks below from this
-  worktree at about 03:40. Change nothing before the first segment.
+- **The package is W515's, with Root's R758 window edits.** Root verified every file against W515's inventory, moved
+  the first start to 12:00 on 2026-11-29 in nine tool files (preimages and hashes in `round-09/r758/`), and reran
+  the checks below from this worktree at about 11:50. Change nothing before the first segment.
 - **The order (R746).** The baseline smoke, Vanilla then empty Forge; the carry-over, I07 then I06, each a whole fresh
   row; A14's fresh lift-off; J19 as a whole fresh row; then W512's frame-time segments in their order. W515 projects
-  1,721.1 minutes against 480. Segments not reached by 07:30 stay NOT_RUN for round 10. Do not reorder, skip or
+  1,721.1 minutes; the window now holds about 1,170. Segments not reached by 07:30 stay NOT_RUN for round 10. Do not reorder, skip or
   shorten segments.
 - **The smoke and Root's qualification.** Root reviews the smoke's native evidence during the night and writes
   `round-09/baseline-qualification.json` only if it qualifies. Never create, copy or edit that file. The frame-time
@@ -35,9 +36,11 @@ Root: Claude. Date: 2026-11-29. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 ## What to do
 
 1. **Before Java:**
-   - Run `python -B <round-09>/r748/verify_inputs.py`. It must report PASS. If it fails, stop and report.
+   - Run `python -B <round-09>/r758/verify_inputs.py`. It must report PASS. If it fails, stop and report.
    - Check the JAR hash and the fixture seals with the runbook's preflight, free space above 10 GB on C and D, that
-     no Java runs and that `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is absent.
+     no Java runs and that `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is absent. If another worker's Gradle holds
+     that lock or runs Java, wait for it, checking every minute for up to 30 minutes, and then stop and report if it
+     is still held; never touch another worker's lock or process.
    - From this worktree, run:
      - the dry validator: exit 2, with structural PASS and 129 H and 29 P mapped;
      - the 340 operator tests;
@@ -45,8 +48,8 @@ Root: Claude. Date: 2026-11-29. Read [WORKER-RULES](WORKER-RULES.md) first. You 
      - the harness tests `python -B -m unittest discover -s tests -p 'test_campaign_client*.py' -q` (227 tests).
 
      Root got exactly these results. A different result is a stop-and-report before Java.
-2. **Run the night** with the runbook's entry command and a new tag. If the entry refuses only because it is still
-   before 23:30, wait until 23:30 and run the same command once more; that is not an operator fault.
+2. **Run the night** with the runbook's entry command and a new tag, at once. If the entry refuses only because it is
+   still before 12:00, wait until 12:00 and run the same command once more; that is not an operator fault.
 3. **When the runner stops before 07:30,** apply TASK W488 step 3 with R713's cap above.
 4. **Score each step on its own** (R690). Label captured visual-oracle steps P_PENDING, keep partial inputs NOT_RUN
    as `PARTIAL_INPUT_ONLY`, and do not judge frames yourself. Record each J19 frame's three readbacks next to its PNG.
