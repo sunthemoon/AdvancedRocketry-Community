@@ -170,7 +170,7 @@ restart or real client; those need their own evidence.
   advises), [W497](../work/v1.8.0-root-queue/records/W497.md) reviewed them and W493 applied its five corrections (R719, R721); W504 stops the
   oxygen panel calling Venus's atmosphere a vacuum (R729, R730); and W507 fixes round 07's four new defects, JEI's
   Centrifuge layout, fluid slots and Precision Assembler title and the unformed Observatory's survey buttons,
-  reviewed by [W511](../work/v1.8.0-root-queue/records/W511.md) (R732, R736 to R738); and W517 fixes round 08's two text defects, the orientation buttons' signs and one rule for labels wider than their space, which W519 corrected after W518's review found that it also cut text that fitted (R749 to R751, R754); W522 reviews the corrections, and W521 removes the escrow fixtures' re-entrant write request on the same branch (R754). Full local builds and all 1,886 GameTests passed on each
+  reviewed by [W511](../work/v1.8.0-root-queue/records/W511.md) (R732, R736 to R738); and W517 fixes round 08's two text defects, the orientation buttons' signs and one rule for labels wider than their space, which W519 corrected after W518's review found that it also cut text that fitted (R749 to R751, R754); [W522](../work/v1.8.0-root-queue/records/W522.md)'s review found that the corrected rule still shrinks lines it could shorten, so W523 settles it and replaces the button wrapper's reflection, and W521 removed the escrow fixtures' re-entrant write request on the same branch (R754, R755). Full local builds and all 1,886 GameTests passed on each
   branch's fixes. Twenty-one first-connection timeouts, six each in rounds 06 and 07 and two in round 09's first night, match KI-V180-CONNECT-01 and
   stay pending findings. W484's harness fix (R707) stops a rejected command from satisfying a check. W489 and
   [W506](../work/v1.8.0-root-queue/records/W506.md) found that the other failures of rounds 06 and 07 were the test scenes' own faults (R715,
@@ -313,5 +313,11 @@ all their tests passed in W469's three runs. The items below keep their conditio
   because every production admission switch is off; the writer's re-entrant capture is recorded in R-035 and must
   be fixed before any switch is turned on. The fixture fix joins the unmerged fix branches; the item stays open
   until later runs show no recurrence.
+- **Transfer recovery GameTest, reopened (2026-11-29).** W521's local full run on `codex/v1.8.0-w517`, whose
+  transfer and recovery code equal C6, failed `transferRecoveryReconcilesAllEntityPresenceCases` with
+  `RETRY_LATER` and a retirement superseded by a save (`SUPERSEDING_SAVE`). A world save ran one second into the
+  batch, and W381's fixture (R492) fails on any second attempt by design. Root's reading from the log (R755): a
+  test timing failure. The item closed by R492 is reopened; a fixture fix for a later candidate starts the
+  recovery outside a world save. It stays open until later runs show no recurrence.
 
 Only the owner marks a Gate or the version as passed.
