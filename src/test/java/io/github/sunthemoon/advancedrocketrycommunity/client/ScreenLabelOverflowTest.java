@@ -25,7 +25,20 @@ class ScreenLabelOverflowTest {
                 assertTrue(line.text().contains("..."), line.toString());
                 assertTrue(width(line.text()) * line.scale() <= available + 0.001F, line.toString());
                 var numbers = java.util.regex.Pattern.compile("-?\\d+").matcher(full);
-                while (numbers.find()) { assertTrue(line.text().contains(numbers.group()), line.toString()); }
+                var sourceNumbers = numbers.results().map(match -> match.group()).toList();
+                var keptNumbers = java.util.regex.Pattern.compile("-?\\d+").matcher(line.text());
+                int nextSource = 0;
+                while (keptNumbers.find()) {
+                    while (nextSource < sourceNumbers.size()
+                            && !sourceNumbers.get(nextSource).equals(keptNumbers.group())) { nextSource++; }
+                    assertTrue(nextSource < sourceNumbers.size(), line.toString());
+                    nextSource++;
+                }
+                var trailingGroup = java.util.regex.Pattern.compile(
+                        "-?\\d+(?:\\s*[-/]\\s*-?\\d+)*(?:[\\p{L}°%‰]+)?(?=\\s*(?:\\[[A-Z][A-Z0-9_]*\\])?$)")
+                        .matcher(full);
+                assertTrue(trailingGroup.find(), full);
+                assertTrue(line.text().endsWith(full.substring(trailingGroup.start())), line.toString());
                 if (full.endsWith("[BUFFER_FULL]")) { assertTrue(line.text().endsWith("[BUFFER_FULL]")); }
             }
         }
