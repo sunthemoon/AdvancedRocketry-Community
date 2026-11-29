@@ -1,90 +1,141 @@
 package io.github.sunthemoon.advancedrocketrycommunity.client;
 
+import java.util.ArrayList;
+import java.util.List;
 import java.util.function.ToIntFunction;
+import java.util.regex.Pattern;
 
 /** Pure width arithmetic for single-line labels. A trailing stable reason code is never shortened. */
 public final class BoundedTextLayout {
-    private static final java.util.regex.Pattern NUMERIC_FIELD = java.util.regex.Pattern.compile(
-            "(?<![\\p{L}\\p{N}_:.+\\-])[+-]?(?:\\d+:\\d+(?::\\d+)?|\\d+(?:[.,]\\d+)*)"
-                    + "(?:\\s*(?:/|-)\\s*\\d+(?:[.,]\\d+)*)?(?![\\p{L}\\p{N}_:.])"
-                    + "(?:\\s*[\\p{L}\u00b0%\u2030]+)?");
-    private static final java.util.regex.Pattern VALUE_TOKEN = java.util.regex.Pattern.compile(
-            "[\\p{L}_][\\p{L}\\p{N}_./-]*:[\\p{L}\\p{N}_./-]+"
-                    + "|[\\p{L}\\p{N}_:+./%\u00b0\u2030\\-]*\\p{N}[\\p{L}\\p{N}_:+./%\u00b0\u2030\\-]*");
-    private static final java.util.regex.Pattern UNIT = java.util.regex.Pattern.compile("^\\s+[\\p{L}\u00b0%\u2030]+");
+    private static final Pattern NUMBER = Pattern.compile(
+            "(?:[\\p{L}]+:)?[+-]?\\d+(?:[.,:]\\d+)*(?:[-/]\\d+(?:[.,:]\\d+)*)?(?:[\\p{L}°%‰]+)?");
     private BoundedTextLayout() { }
 
     public record Line(String text, float scale, boolean shortened) { }
+    private record Token(int start, int end, String text) { }
 
-    /** Abbreviate prose from its end, never extracting interior values from their labels. */
+    /** Keep fitting text unchanged; otherwise omit whole tokens before a protected trailing group. */
     public static Line label(String text, int available, ToIntFunction<String> width) {
         return label(text, available, width, false);
     }
 
-    /** Reserved-row overflow needs an ellipsis even when collapsed explicit breaks would fit on one line. */
+    /** A reserved final row must omit content even when collapsing explicit breaks would fit. */
     static Line continuedLabel(String text, int available, ToIntFunction<String> width) {
         return label(text, available, width, true);
     }
 
     private static Line label(String text, int available, ToIntFunction<String> width, boolean continued) {
-        Line ordinary = fit(text, available, width);
-        if (!ordinary.shortened() && !continued) { return ordinary; }
+        if (available <= 0) { throw new IllegalArgumentException("A text box must have positive width"); }
+        if (!continued && width.applyAsInt(text) <= available) { return new Line(text, 1, false); }
         String code = reasonSuffix(text);
         String body = (code.isEmpty() ? text : text.substring(0, text.length() - code.length())).stripTrailing();
-        // Only a contiguous trailing value group can follow the ellipsis. Keep its adjacent label too.
-        var matcher = NUMERIC_FIELD.matcher(body);
-        java.util.List<int[]> fields = new java.util.ArrayList<>();
-        while (matcher.find()) {
-            fields.add(new int[]{matcher.start(), matcher.end()});
+        List<Token> tokens = tokens(body);
+        int tailIndex = trailingGroup(tokens);
+        // Include the preceding whitespace-delimited word, including its complete CJK label.
+        if (tailIndex < tokens.size() && tailIndex > 0) {
+            tailIndex--;
+            while (tailIndex > 0 && tokens.get(tailIndex - 1).end() == tokens.get(tailIndex).start()) { tailIndex--; }
         }
-        int tailStart = body.length();
-        for (int i = fields.size() - 1; i >= 0; i--) {
-            int[] field = fields.get(i);
-            if (!body.substring(field[1], tailStart).isBlank()) { break; }
-            tailStart = field[0];
-        }
-        if (tailStart < body.length()) {
-            int labelEnd = tailStart;
-            while (labelEnd > 0 && Character.isWhitespace(body.codePointBefore(labelEnd))) { labelEnd--; }
-            int labelStart = labelEnd;
-            while (labelStart > 0 && !Character.isWhitespace(body.codePointBefore(labelStart))) {
-                labelStart -= Character.charCount(body.codePointBefore(labelStart));
+        String tail = tailIndex < tokens.size() ? body.substring(tokens.get(tailIndex).start()) : "";
+        if (!code.isEmpty()) { tail += (tail.isEmpty() ? "" : " ") + code; }
+        if (tailIndex == 0) { return scaled(text, available, width); }
+        String suffix = "..." + (tail.isEmpty() ? "" : " " + tail);
+        // At least one prefix token must be omitted; an ellipsis never stands for zero missing content.
+        int last = tailIndex - 1;
+        if (width.applyAsInt(suffix) > available) {
+            if (!tail.isEmpty()) { return scaled(suffix, available, width); }
+            Token first = tokens.get(0);
+            if (plainProse(first.text()) && first.text().codePointCount(0, first.text().length()) > 1) {
+                return scaled(first.text().substring(0, first.text().offsetByCodePoints(0, 1)) + suffix, available, width);
             }
-            tailStart = labelStart;
+            return scaled(text, available, width);
         }
-        String prefix = body.substring(0, tailStart).stripTrailing();
-        String tail = (tailStart == body.length() ? "" : " " + body.substring(tailStart))
-                + (code.isEmpty() ? "" : " " + code);
-        String suffix = "..." + tail;
-        // Interior coordinates, times and identifiers remain in place, together with their preceding prose.
-        // If that safe prefix cannot fit, scale it instead of emitting a misleading partial value.
-        int minimum = 0;
-        var tokens = VALUE_TOKEN.matcher(prefix);
-        while (tokens.find()) {
-            minimum = tokens.end();
-            var unit = UNIT.matcher(prefix.substring(minimum));
-            if (unit.find()) { minimum += unit.end(); }
-        }
-        int low = minimum;
-        int high = prefix.length();
+        int low = 0, high = last;
         while (low < high) {
             int middle = low + (high - low + 1) / 2;
-            if (width.applyAsInt(prefix.substring(0, middle) + suffix) <= available) {
-                low = middle;
-            } else { high = middle - 1; }
+            if (width.applyAsInt(prefix(body, tokens, middle) + suffix) <= available) { low = middle; }
+            else { high = middle - 1; }
         }
-        if (low < prefix.length() && low > 0 && Character.isLowSurrogate(prefix.charAt(low))) { low--; }
-        while (low > minimum && low < prefix.length() && wordPart(prefix.codePointBefore(low))
-                && wordPart(prefix.codePointAt(low))) {
-            low -= Character.charCount(prefix.codePointBefore(low));
+        String kept = prefix(body, tokens, low);
+        if (low == 0 && plainProse(tokens.get(0).text())) {
+            String first = tokens.get(0).text();
+            int count = first.codePointCount(0, first.length());
+            int end = Math.min(count, tailIndex == 1 ? count - 1 : count);
+            int left = 0;
+            while (left < end) {
+                int middle = left + (end - left + 1) / 2;
+                String part = first.substring(0, first.offsetByCodePoints(0, middle));
+                if (width.applyAsInt(part + suffix) <= available) { left = middle; } else { end = middle - 1; }
+            }
+            kept = first.substring(0, first.offsetByCodePoints(0, left));
         }
-        String displayed = prefix.substring(0, low).stripTrailing() + suffix;
-        int measured = width.applyAsInt(displayed);
-        return new Line(displayed, measured == 0 ? 1 : Math.min(1, (float) available / measured), true);
+        if (kept.isEmpty() && tail.isEmpty()) {
+            // An indivisible identifier (or a box narrower than one glyph) cannot become a bare ellipsis.
+            return scaled(text, available, width);
+        }
+        return new Line(kept + suffix, 1, true);
     }
 
-    private static boolean wordPart(int c) {
-        return c < 0x2E80 && (Character.isLetterOrDigit(c) || "_:./-".indexOf(c) >= 0);
+    private static Line scaled(String text, int available, ToIntFunction<String> width) {
+        int measured = width.applyAsInt(text);
+        return new Line(text, measured == 0 ? 1 : Math.min(1, (float) available / measured), true);
+    }
+
+    private static String prefix(String body, List<Token> tokens, int count) {
+        return count == 0 ? "" : body.substring(0, tokens.get(count - 1).end()).stripTrailing();
+    }
+
+    private static boolean plainProse(String token) { return token.codePoints().allMatch(Character::isLetter); }
+
+    private static List<Token> tokens(String text) {
+        List<Token> result = new ArrayList<>();
+        int start = 0;
+        while (start < text.length()) {
+            int cp = text.codePointAt(start), end = start + Character.charCount(cp);
+            if (Character.isWhitespace(cp)) { start = end; continue; }
+            if (!cjk(cp)) {
+                while (end < text.length() && !Character.isWhitespace(text.codePointAt(end)) && !cjk(text.codePointAt(end))) {
+                    end += Character.charCount(text.codePointAt(end));
+                }
+            }
+            result.add(new Token(start, end, text.substring(start, end)));
+            start = end;
+        }
+        return result;
+    }
+
+    private static boolean cjk(int cp) {
+        return Character.UnicodeScript.of(cp) == Character.UnicodeScript.HAN
+                || Character.UnicodeScript.of(cp) == Character.UnicodeScript.HIRAGANA
+                || Character.UnicodeScript.of(cp) == Character.UnicodeScript.KATAKANA
+                || Character.UnicodeScript.of(cp) == Character.UnicodeScript.HANGUL;
+    }
+
+    private static int trailingGroup(List<Token> tokens) {
+        int end = tokens.size();
+        int start = fieldStart(tokens, end);
+        if (start == end) { return end; }
+        while (start > 0) {
+            int previous = start;
+            String separator = tokens.get(start - 1).text();
+            if (separator.equals("/") || separator.equals("-")) { previous--; }
+            if (previous == 0 || !NUMBER.matcher(tokens.get(previous - 1).text()).matches()) { break; }
+            start = previous - 1;
+        }
+        return start;
+    }
+
+    private static int fieldStart(List<Token> tokens, int end) {
+        if (end == 0) { return end; }
+        if (NUMBER.matcher(tokens.get(end - 1).text()).matches()) { return end - 1; }
+        if (end > 1 && unit(tokens.get(end - 1).text()) && NUMBER.matcher(tokens.get(end - 2).text()).matches()) {
+            return end - 2;
+        }
+        return end;
+    }
+
+    private static boolean unit(String text) {
+        return text.codePoints().allMatch(cp -> Character.isLetter(cp) || "°%‰".indexOf(cp) >= 0);
     }
 
     public static Line fit(String text, int available, ToIntFunction<String> width) {
