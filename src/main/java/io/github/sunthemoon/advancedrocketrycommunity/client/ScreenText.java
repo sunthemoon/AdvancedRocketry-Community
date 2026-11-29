@@ -7,12 +7,48 @@ import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
 import net.minecraft.client.gui.components.Tooltip;
 import net.minecraft.network.chat.Component;
+import net.minecraft.server.packs.resources.ResourceManagerReloadListener;
+import net.minecraftforge.api.distmarker.Dist;
+import net.minecraftforge.client.event.RegisterClientReloadListenersEvent;
+import net.minecraftforge.eventbus.api.SubscribeEvent;
+import net.minecraftforge.fml.common.Mod;
+import io.github.sunthemoon.advancedrocketrycommunity.ModIdentity;
 
 /** Per-render label bounds and full-text tooltips, in container-local coordinates. */
+@Mod.EventBusSubscriber(modid = ModIdentity.MOD_ID, bus = Mod.EventBusSubscriber.Bus.MOD, value = Dist.CLIENT)
 public final class ScreenText {
+    private static final int MAX_CACHED_LABELS = 64;
+    private static volatile long fontGeneration;
     private final List<Label> shortened = new ArrayList<>();
+    private final List<Fit> fits = new ArrayList<>();
+    private int fitIndex;
+    private long generation = fontGeneration;
 
-    public void clear() { shortened.clear(); }
+    public void clear() { shortened.clear(); fitIndex = 0; }
+
+    @SubscribeEvent public static void registerFontInvalidation(RegisterClientReloadListenersEvent event) {
+        event.registerReloadListener((ResourceManagerReloadListener) manager -> invalidateFits());
+    }
+
+    static void invalidateFits() { fontGeneration++; }
+
+    private BoundedTextLayout.Line fit(String text, int width, Font font, boolean continued) {
+        if (generation != fontGeneration) { fits.clear(); generation = fontGeneration; }
+        int index = fitIndex++;
+        if (index < fits.size()) {
+            Fit fit = fits.get(index);
+            if (fit.font() == font && fit.width() == width && fit.continued() == continued && fit.text().equals(text)) {
+                return fit.line();
+            }
+        }
+        var line = continued ? BoundedTextLayout.continuedLabel(text, width, font::width)
+                : BoundedTextLayout.label(text, width, font::width);
+        if (index < MAX_CACHED_LABELS) {
+            var fit = new Fit(text, width, font, continued, line);
+            if (index < fits.size()) { fits.set(index, fit); } else { fits.add(fit); }
+        }
+        return line;
+    }
 
     public void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color) {
         draw(graphics, font, full, x, y, width, color, false);
@@ -70,7 +106,7 @@ public final class ScreenText {
                 Component remainder = Component.literal(text.substring(start).stripLeading().replace('\n', ' '));
                 int registered = shortened.size();
                 draw(graphics, font, remainder, x, y + index * lineHeight, width, color, false, false, false,
-                        BoundedTextLayout.continuedLabel(remainder.getString(), width, font::width));
+                        fit(remainder.getString(), width, font, true));
                 shortened.subList(registered, shortened.size()).clear();
                 shortened.add(new Label(full, x, y, width, rows * lineHeight));
             } else {
@@ -87,7 +123,7 @@ public final class ScreenText {
     private void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color,
                       boolean centered, boolean shadow, boolean rightAligned) {
         draw(graphics, font, full, x, y, width, color, centered, shadow, rightAligned,
-                BoundedTextLayout.label(full.getString(), width, font::width));
+                fit(full.getString(), width, font, false));
     }
 
     private void draw(GuiGraphics graphics, Font font, Component full, int x, int y, int width, int color,
@@ -196,4 +232,5 @@ public final class ScreenText {
     }
 
     private record Label(Component full, int x, int y, int width, int height) { }
+    private record Fit(String text, int width, Font font, boolean continued, BoundedTextLayout.Line line) { }
 }
