@@ -8,7 +8,7 @@ import java.util.regex.Pattern;
 /** Pure width arithmetic for single-line labels. A trailing stable reason code is never shortened. */
 public final class BoundedTextLayout {
     private static final Pattern NUMBER = Pattern.compile(
-            "(?:[\\p{L}]+:)?[+-]?\\d+(?:[.,:]\\d+)*(?:[-/]\\d+(?:[.,:]\\d+)*)?(?:[\\p{L}°%‰]+)?");
+            "(?:[\\p{L}]+[:：])?[+-]?\\d+(?:[.,:：]\\d+)*(?:[-/]\\d+(?:[.,:：]\\d+)*)?(?:[\\p{L}°%‰]+)?");
     private BoundedTextLayout() { }
 
     public record Line(String text, float scale, boolean shortened) { }
@@ -96,7 +96,7 @@ public final class BoundedTextLayout {
             boolean identifier = false;
             while (runEnd < text.length() && !Character.isWhitespace(text.codePointAt(runEnd))) {
                 int next = text.codePointAt(runEnd);
-                identifier |= next == ':' || next == '_';
+                identifier |= next == ':' || next == '：' || next == '_';
                 runEnd += Character.charCount(next);
             }
             if (identifier) {
@@ -131,7 +131,7 @@ public final class BoundedTextLayout {
             int previous = start;
             String separator = tokens.get(start - 1).text();
             if (separator.equals("/") || separator.equals("-")) { previous--; }
-            if (previous == 0 || !NUMBER.matcher(tokens.get(previous - 1).text()).matches()) { break; }
+            if (previous == 0 || !number(tokens.get(previous - 1).text())) { break; }
             start = previous - 1;
         }
         return start;
@@ -139,11 +139,21 @@ public final class BoundedTextLayout {
 
     private static int fieldStart(List<Token> tokens, int end) {
         if (end == 0) { return end; }
-        if (NUMBER.matcher(tokens.get(end - 1).text()).matches()) { return end - 1; }
-        if (end > 1 && unit(tokens.get(end - 1).text()) && NUMBER.matcher(tokens.get(end - 2).text()).matches()) {
-            return end - 2;
+        if (number(tokens.get(end - 1).text())) { return end - 1; }
+        if (unit(tokens.get(end - 1).text())) {
+            int start = end - 1;
+            while (start > 0 && tokens.get(start - 1).end() == tokens.get(start).start()
+                    && unit(tokens.get(start - 1).text())) { start--; }
+            if (start > 0 && number(tokens.get(start - 1).text())) { return start - 1; }
         }
         return end;
+    }
+
+    private static boolean number(String text) {
+        // A labelled field may share its whitespace run with earlier CJK fields and punctuation.
+        int colon = Math.max(text.lastIndexOf(':'), text.lastIndexOf('：'));
+        return NUMBER.matcher(text).matches()
+                || colon >= 0 && NUMBER.matcher(text.substring(colon + 1)).matches();
     }
 
     private static boolean unit(String text) {
