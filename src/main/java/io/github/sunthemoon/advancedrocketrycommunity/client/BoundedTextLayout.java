@@ -84,7 +84,9 @@ public final class BoundedTextLayout {
         return count == 0 ? "" : body.substring(0, tokens.get(count - 1).end()).stripTrailing();
     }
 
-    private static boolean plainProse(String token) { return token.codePoints().allMatch(Character::isLetter); }
+    private static boolean plainProse(String token) {
+        return token.codePoints().noneMatch(cp -> Character.isDigit(cp) || cp == ':' || cp == '：' || cp == '_');
+    }
 
     private static List<Token> tokens(String text) {
         List<Token> result = new ArrayList<>();

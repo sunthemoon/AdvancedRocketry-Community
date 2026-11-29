@@ -50,6 +50,28 @@ class LabelRuleTest {
         }
     }
 
+    @Test void punctuationInTheFirstWordDoesNotForceWholeTextScaling() {
+        String[] prose = {"NON-BREATHABLE ATMOSPHERE", "Titanium-Iridium Alloy Ingot", "Non-breathable",
+                "It's unconfigured", "Unconfigured; destination", "Unconfigured. destination"};
+        int[] widths = {78, 78, 58, 12, 40, 40};
+        for (int i = 0; i < prose.length; i++) {
+            check(prose[i], widths[i]);
+            var line = BoundedTextLayout.label(prose[i], widths[i], font::width);
+            assertEquals(1, line.scale(), prose[i] + " -> " + line);
+            assertTrue(line.text().endsWith("..."));
+            assertNotEquals("...", line.text());
+        }
+        String[] protectedText = {"Jackhammer: disabled", "Confirm: this removes blocks", "确认：移除方块",
+                "iron_ingot selected", "Tier2 destination", "pack:body-name selected"};
+        int[] protectedWidths = {58, 32, 32, 32, 12, 32};
+        for (int i = 0; i < protectedText.length; i++) {
+            String id = protectedText[i];
+            var line = BoundedTextLayout.label(id, protectedWidths[i], font::width);
+            assertEquals(id, line.text(), "The first protected token must not be cut");
+            assertTrue(line.scale() < 1);
+        }
+    }
+
     @Test void cjkTrailingLabelsProtectOnlyOneCharacter() {
         var remaining = BoundedTextLayout.label("剩余 30 秒", 20, font::width);
         assertEquals("... 余 30 秒", remaining.text());
@@ -131,6 +153,14 @@ class LabelRuleTest {
         assertTrue(font.width(line.text()) * line.scale() <= width + 0.001F, context);
         assertNotEquals("...", line.text(), context);
         if (font.width(text) <= width) { assertEquals(new BoundedTextLayout.Line(text, 1, false), line); return; }
+        // Whole-text scaling must also be checked: it cannot bypass the shortening oracle.
+        String first = text.stripLeading().split("\\s+", 2)[0];
+        if (line.text().equals(text) && line.scale() < 1 && !text.codePoints().anyMatch(Character::isDigit)
+                && BoundedTextLayout.reasonSuffix(text).isEmpty() && cuttable(first)
+                && text.codePointCount(0, text.length()) > 1) {
+            String candidate = text.substring(0, text.offsetByCodePoints(0, 1)) + "...";
+            if (font.width(candidate) <= width) { assertEquals(1, line.scale(), context); }
+        }
         int dots = line.text().lastIndexOf("...");
         if (dots < 0 || text.contains("...")) { return; }
         String prefix = line.text().substring(0, dots).stripTrailing();
@@ -145,7 +175,7 @@ class LabelRuleTest {
             int tokenEnd = end;
             while (tokenEnd < text.length() && !Character.isWhitespace(text.charAt(tokenEnd)) && text.charAt(tokenEnd) < 0x2E80) { tokenEnd++; }
             if (tokenEnd > end && (start == 0 || !Character.isLetter(text.charAt(end - 1)) || text.charAt(end - 1) < 0x2E80)) {
-                assertTrue(text.substring(start, tokenEnd).codePoints().allMatch(Character::isLetter), context);
+                assertTrue(cuttable(text.substring(start, tokenEnd)), context);
             }
         }
         // When a whole-token prefix fits beside the retained tail, scaling is forbidden.
@@ -155,5 +185,9 @@ class LabelRuleTest {
                 if (font.width(candidate) <= width) { assertEquals(1, line.scale(), context); break; }
             }
         }
+    }
+
+    private static boolean cuttable(String token) {
+        return token.codePoints().noneMatch(cp -> Character.isDigit(cp) || cp == ':' || cp == '：' || cp == '_');
     }
 }
