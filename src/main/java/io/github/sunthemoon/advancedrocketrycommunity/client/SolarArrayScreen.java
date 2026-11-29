@@ -30,6 +30,8 @@ public final class SolarArrayScreen extends BoundedContainerScreen<SolarArrayMen
     @Override public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
+    }
+    @Override protected void renderPanelTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         var view = menu.view();
         if (isHovering(10, 24, 18, 102, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable("tooltip.advancedrocketrycommunity.energy",

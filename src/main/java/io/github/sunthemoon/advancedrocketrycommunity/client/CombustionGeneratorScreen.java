@@ -20,6 +20,9 @@ public final class CombustionGeneratorScreen extends BoundedContainerScreen<Comb
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+    }
+
+    @Override protected void renderPanelTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         if (isHovering(8, 20, 12, 48, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable("tooltip.advancedrocketrycommunity.energy",
                     menu.energy(), CombustionBurn.CAPACITY), mouseX, mouseY);
