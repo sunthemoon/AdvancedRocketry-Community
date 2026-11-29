@@ -44,6 +44,10 @@ any other agent.
   outside Git) as a code span, and give an artifact's SHA-256 next to it. The strict validator
   rejects absolute and missing link targets (W58, 2026-10-15). Imported upstream assets go
   under `src/imported/v1.8/resources`, never `src/main/resources` (W52F).
+- Public documentation: you may read a tool's or library's public documentation or source on the
+  web with your built-in search, as W516 read PresentMon 2.6.0's README (R766). Never put a private
+  path, name, account, token or evidence content in a query, never download or run what you find,
+  and never copy code from it. Name each page you used, with its URL, in your record.
 - ADRs: never change a decision. The one exception is when AGENTS.md section 3.3
   requires you to document a protection that refuses saves. Then add a clearly labelled
   implementation note to the ADR and a risk-register entry. Put every other
