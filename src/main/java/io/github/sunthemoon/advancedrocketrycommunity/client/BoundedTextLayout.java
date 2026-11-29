@@ -226,6 +226,8 @@ public final class BoundedTextLayout {
     }
 
     private static boolean number(String text) {
+        // Java's repeated-group matcher consumes stack; longer numeric-looking tokens stay opaque and atomic.
+        if (text.length() > 64) { return false; }
         // A labelled field may share its whitespace run with earlier CJK fields and punctuation.
         int colon = Math.max(text.lastIndexOf(':'), text.lastIndexOf('：'));
         return NUMBER.matcher(text).matches()
