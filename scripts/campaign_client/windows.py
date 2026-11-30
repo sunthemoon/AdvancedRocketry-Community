@@ -1,5 +1,6 @@
 """Minimal Win32 metadata and window input API. No WMI or command-line access."""
 import ctypes as C
+import time
 from ctypes import wintypes as W
 from pathlib import PureWindowsPath
 
@@ -12,7 +13,13 @@ class CURSORINFO(C.Structure):
 
 
 class Windows:
-    def __init__(self):
+    FOCUS_WAIT_SECONDS = 30.0
+    FOCUS_RETRY_SECONDS = 0.5
+    FOCUS_REFUSAL_LIMIT = 180
+
+    def __init__(self, *, clock=time.monotonic, sleep=time.sleep):
+        self._clock, self._sleep = clock, sleep
+        self.focus_refusals = []
         self.k = C.WinDLL("kernel32", use_last_error=True)
         self.u = C.WinDLL("user32", use_last_error=True)
         self.callback_type = C.WINFUNCTYPE(W.BOOL, W.HWND, W.LPARAM)
@@ -89,38 +96,94 @@ class Windows:
     def foreground(self):
         return self.u.GetForegroundWindow()
 
+    def _focus_result(self, handle, attempt):
+        front = self.foreground()
+        if front == handle:
+            return True
+        self.focus_refusals.append(self._foreground_holder(front, attempt))
+        del self.focus_refusals[:-self.FOCUS_REFUSAL_LIMIT]
+        return False
+
+    def _foreground_holder(self, front, attempt):
+        record = {"monotonic": self._clock(), "attempt": attempt, "handle": front or 0,
+                  "pid": 0, "executable": None, "class_name": "", "title": ""}
+        if front:
+            owner = W.DWORD()
+            self.u.GetWindowThreadProcessId(front, C.byref(owner))
+            record["pid"] = owner.value
+            cls, title = C.create_unicode_buffer(256), C.create_unicode_buffer(81)
+            self.u.GetClassNameW(front, cls, len(cls))
+            self.u.GetWindowTextW(front, title, len(title))
+            record.update(class_name=cls.value, title=title.value[:80])
+            # Metadata only: a protected/exited holder may deny even limited query access.
+            process = self.k.OpenProcess(0x1000, False, owner.value) if owner.value else None
+            if process:
+                try:
+                    size, name = W.DWORD(32768), C.create_unicode_buffer(32768)
+                    if self.k.QueryFullProcessImageNameW(process, 0, name, C.byref(size)):
+                        record["executable"] = PureWindowsPath(name.value).name
+                finally:
+                    self.k.CloseHandle(process)
+        return record
+
     def focus(self, handle):
         """Bring the disposable client's window to the front.
 
         Windows refuses SetForegroundWindow to a process that neither owns the foreground window nor
         was started by it, which is the case for a session launched without a console window (W443's
         first v2 round failed every request here). Sharing the foreground thread's input queue for the
-        one call lifts that refusal; no key or pointer event is injected.
+        one call can lift that refusal. If all three mechanisms are refused, retry after 0.5 seconds,
+        within one 30-second monotonic bound. Refusal metadata is retained without reading process memory.
         """
-        if self.u.GetForegroundWindow() == handle or self.u.SetForegroundWindow(handle):
+        if self.foreground() == handle:
             return
-        front = self.u.GetForegroundWindow()
-        current = self.k.GetCurrentThreadId()
-        other = self.u.GetWindowThreadProcessId(front, None) if front else 0
-        attached = bool(other and other != current and self.u.AttachThreadInput(current, other, True))
-        try:
-            granted = self.u.SetForegroundWindow(handle)
-        finally:
-            if attached:
-                self.u.AttachThreadInput(current, other, False)
-        if granted and self.u.GetForegroundWindow() == handle:
+        previous = self.focus_refusals[-1] if self.focus_refusals else None
+        deadline = self._clock() + self.FOCUS_WAIT_SECONDS
+        while self.foreground() != handle:
+            if self._clock() >= deadline:
+                break
+            self.u.SetForegroundWindow(handle)
+            if self._focus_result(handle, "direct"):
+                return
+            if self._clock() >= deadline:
+                break
+            front = self.foreground()
+            if front == handle:
+                return
+            current = self.k.GetCurrentThreadId()
+            other = self.u.GetWindowThreadProcessId(front, None) if front else 0
+            attached = bool(other and other != current and self.u.AttachThreadInput(current, other, True))
+            try:
+                self.u.SetForegroundWindow(handle)
+            finally:
+                if attached:
+                    self.u.AttachThreadInput(current, other, False)
+            if self._focus_result(handle, "shared-input"):
+                return
+            if self._clock() >= deadline:
+                break
+            if self.foreground() == handle:
+                return
+            # Last resort, launch mode only (attach mode never calls focus): the existing Alt tap
+            # remains the only desktop-wide input sent by focus. Always release it before diagnostics.
+            self.u.keybd_event(0x12, 0, 0, 0)
+            try:
+                self.u.SetForegroundWindow(handle)
+            finally:
+                self.u.keybd_event(0x12, 0, 2, 0)
+            if self._focus_result(handle, "alt"):
+                return
+            remaining = deadline - self._clock()
+            if remaining > 0:
+                self._sleep(min(self.FOCUS_RETRY_SECONDS, remaining))
+        if self.foreground() == handle:
             return
-        # Last resort, launch mode only (attach mode never calls focus): one synthetic Alt tap makes this
-        # process the receiver of the last input event, which Windows accepts as the right to choose the
-        # foreground window. It is the only desktop-wide input the driver ever sends (W443: the shared
-        # queue alone was still refused while a browser held the foreground).
-        self.u.keybd_event(0x12, 0, 0, 0)
-        try:
-            granted = self.u.SetForegroundWindow(handle)
-        finally:
-            self.u.keybd_event(0x12, 0, 2, 0)
-        if not granted or self.u.GetForegroundWindow() != handle:
-            raise ValueError("Windows refused to bring the client window to the front")
+        holder = self.focus_refusals[-1] if self.focus_refusals else None
+        if holder is previous:
+            # A suspended caller can reach the deadline before its first native attempt.
+            holder = self._foreground_holder(self.foreground(), "deadline")
+        raise ValueError("Windows refused to bring the client window to the front; "
+                         f"last foreground holder: {holder!r}")
 
     def size(self, handle):
         rect = W.RECT()
