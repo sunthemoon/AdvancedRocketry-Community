@@ -197,21 +197,8 @@ class FocusTests(unittest.TestCase):
     """The real adapter with fake DLLs: no WinDLL is loaded, so this also runs off Windows."""
 
     def adapter(self, front, grants):
-        from scripts.campaign_client.windows import Windows
-        adapter = Windows.__new__(Windows)
-        adapter.k, adapter.u = Mock(), Mock()
-        state = {"front": front, "grants": list(grants)}
-        def set_foreground(handle):
-            if state["grants"].pop(0):
-                state["front"] = handle
-                return 1
-            return 0
-        adapter.u.GetForegroundWindow.side_effect = lambda: state["front"]
-        adapter.u.SetForegroundWindow.side_effect = set_foreground
-        adapter.u.GetWindowThreadProcessId.return_value = 77
-        adapter.u.AttachThreadInput.return_value = 1
-        adapter.k.GetCurrentThreadId.return_value = 11
-        return adapter
+        from test_campaign_client_focus import fake_windows
+        return fake_windows(front, grants)
 
     def test_window_already_in_front_is_left_alone(self):
         adapter = self.adapter(456, [])
@@ -243,6 +230,7 @@ class FocusTests(unittest.TestCase):
             adapter.focus(456)
         self.assertEqual((0x12, 0, 2, 0), adapter.u.keybd_event.call_args_list[-1].args)
         self.assertEqual((11, 77, False), adapter.u.AttachThreadInput.call_args_list[-1].args)
+        self.assertEqual(130.0, adapter._clock())
 
 
 class ShiftKeyTests(unittest.TestCase):
