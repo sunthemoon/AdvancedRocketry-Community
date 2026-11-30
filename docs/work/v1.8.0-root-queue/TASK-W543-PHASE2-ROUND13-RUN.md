@@ -4,11 +4,11 @@ Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 
 | Item | Value |
 |---|---|
-| Worktree | `D:/GitHub/arce-v180-w505`, on the new branch `codex/v1.8.0-w543` that Root creates there from W554's commit `3c091e909`, which contains W537's focus wait. Round 13's tools are bound to this path; do not rebind them |
+| Worktree | `D:/GitHub/arce-v180-w505`, on the new branch `codex/v1.8.0-w543` that Root creates there from W558's commit `7c4296852`, which contains W537's focus wait. Round 13's tools are bound to this path; do not rebind them |
 | Branch note | Read this task at its absolute path `D:/GitHub/AdvancedRocketry-Community/docs/work/v1.8.0-root-queue/TASK-W543-PHASE2-ROUND13-RUN.md`. In your record, link only to files that exist on your branch, and name this task as a code span |
-| Decision | Root decisions R782, R783, R786, R789, R792, R793 and R802 (QUEUE rows W542 to W545, W547, W549 and W554), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
+| Decision | Root decisions R782, R783, R786, R789, R792, R793, R802, R806 and R807 (QUEUE rows W542 to W545, W547, W549, W554, W557 and W558), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
 | Rules | Everything in [TASK W540](TASK-W540-PHASE2-ROUND12-RUN.md) applies, except where this task changes it |
-| Sources | W542's, W545's, W549's and W554's records on your branch, [W544](records/W544.md), [W535](records/W535.md), [W533](records/W533.md) and round 13 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w542/round-13/`, identified by `w554/delivery-inputs.json` (SHA-256 `2078d679b369620ccf86515a3753cf46dbc4d685a00267deed55da7a35b91967`); read `w542/OPERATOR-RUNBOOK.md` and the notes in `w545/`, `w549/` and `w554/` before starting |
+| Sources | W542's, W545's, W549's, W554's, W557's and W558's records on your branch, [W544](records/W544.md), [W535](records/W535.md), [W533](records/W533.md) and round 13 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w542/round-13/`, identified by `w558/delivery-inputs.json` (SHA-256 `8541ffe10d5ee2f245a59639671320152e5b3706e26a8fba1672b9d5cd24a2c9`); read `w542/OPERATOR-RUNBOOK.md` and the notes in `w545/`, `w549/`, `w554/`, `w557/` and `w558/` before starting |
 | Outputs | Outside Git: the round's evidence in `round-13/`, with your notes in `round-13/w543/`, sealed at the end with `round-13/SHA256SUMS.txt`. Tracked: the record `docs/work/v1.8.0-root-queue/records/W543.md` |
 | Window | Segments start from **22:00 on 2026-12-01** and not at or after 22:00 on 2026-12-02. The input deadline is 22:13; stop everything by 22:15 |
 
@@ -35,11 +35,14 @@ Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 ## What to do
 
 1. **Before Java:**
-   - Verify every file of `round-13/` against `w554/delivery-inputs.json` with a script of your own.
+   - Verify every file of `round-13/` against `w558/delivery-inputs.json` with a script of your own.
    - Check the JAR hash and the fixture seals with the runbook's preflight, check that free space is above 10 GB on C
      and on D, then wait for the machine as above.
-   - Run W554's prescribed checks: the dry validator (exit 2, structural PASS), the 3,106 tests W554 lists, the three
-     dry checks and the 246 harness tests. W554 got exactly these results.
+   - Run W558's prescribed checks: the dry validator (exit 2, structural PASS, with W557's command check rejecting
+     zero commands), the 3,173 tests W558 lists, the three dry checks and the 246 harness tests. W558 got exactly
+     these results.
+   - Round 13 crosses midnight. W558's correction lets the post-capture identity check use the pinned client's console
+     and debug logs when Forge has rolled `latest.log`, with every identity check kept (R807).
 2. **Run the smoke** alone. If it is before 22:00, wait and run the same command once more. Then wait for Root's
    qualification, checking every five minutes for up to 90 minutes, or end the round with `QUALIFICATION_ABSENT`.
 3. **Run the rest** from C04 with a new tag, with R713's cap, one retry per pre-join timeout and focus refusals
