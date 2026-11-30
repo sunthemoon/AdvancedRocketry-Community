@@ -1,30 +1,35 @@
-# TASK W535: run round 11's first block on 2026-12-01 from W533's inputs
+# TASK W535: run round 11's first block from 16:30 on 2026-11-30 from W533's and W538's inputs
 
 Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You are a new session.
 
 | Item | Value |
 |---|---|
-| Worktree | `D:/GitHub/arce-v180-w503`, on the new branch `codex/v1.8.0-w535` that Root creates there from W533's commit `0a1101807`. Round 11's tools are bound to this path; do not rebind them |
+| Worktree | `D:/GitHub/arce-v180-w503`, on the new branch `codex/v1.8.0-w535b` that Root creates there from W538's commit `191843c62` with W537's commit `1091759c1` merged in, so that `scripts/campaign_client/` has W537's focus wait. Round 11's tools are bound to this path; do not rebind them |
 | Branch note | This branch predates this task. Read it at its absolute path `D:/GitHub/AdvancedRocketry-Community/docs/work/v1.8.0-root-queue/TASK-W535-PHASE2-ROUND11-RUN.md`. In your record, link only to files that exist on this branch, and name this task as a code span |
-| Decision | Root decisions R773 and R775 (QUEUE rows W533 and W535), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
+| Decision | Root decisions R773, R775, R777 and R778 (QUEUE rows W533, W535, W537 and W538), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
 | Rules | Everything in [TASK W488](TASK-W488-PHASE2-ROUND6-NIGHT1.md) applies, except where this task changes it |
-| Sources | [W533](records/W533.md), [W532](records/W532.md), [W527](records/W527.md), [W529](records/W529.md) and round 11 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w533/round-11/`, identified by `w533/delivery-inputs.json` (SHA-256 `9f5f876aa8872360791e76bbb25ccfb010f86efe68c00dfde603b7a3d2a1c01b`); read `w533/OPERATOR-RUNBOOK.md`, `w533/ROUND11-PLAN.md` and `w533/CHANGED-FILES.md` before starting |
+| Sources | [W533](records/W533.md), [W532](records/W532.md), [W527](records/W527.md), [W529](records/W529.md), W537's and W538's records on your branch, and round 11 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w533/round-11/`, identified by `w538/delivery-inputs.json` (SHA-256 `855cbb9a08576fbba89638296f398faecd0500a5b442edea502e0a4768216c09`); read `w533/OPERATOR-RUNBOOK.md`, `w533/ROUND11-PLAN.md`, `w533/CHANGED-FILES.md` and `w538/CHANGED-FILES.md` before starting |
 | Outputs | Outside Git: the round's evidence in `round-11/`, with your notes in `round-11/w535/`, sealed at the end with `round-11/SHA256SUMS.txt`. Tracked: the record `docs/work/v1.8.0-root-queue/records/W535.md` |
-| Window | Segments start from **09:00 on 2026-12-01** and not after 07:30 on 2026-12-02. The input deadline is 07:43; stop everything by 07:45 |
+| Window | Segments start from **16:30 on 2026-11-30** and not after 07:30 on 2026-12-01. The input deadline is 07:43; stop everything by 07:45 |
 
 ## What is different from W530
 
-- **The package is W533's.** Root verified round 11's tools against W533's inventory and checked both window
-  guards. Rerunning the dry checks regenerates their diagnostics (`queue-dry-check.json`,
-  `tools/night-round06-dry-check.json`, `tools/night-runner-dry-check.json` and the dry validator's own outputs);
-  those are the only expected differences. Change nothing before the first segment.
-- **Round 10 may still be sealing when you start.** W530 runs round 10 on this machine until 07:45 and then seals it.
-  Before any Java, wait until no Java runs and `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is absent. Check every
-  minute for up to 90 minutes, then stop and report if either is still held. Never touch round 10, W530's files or
-  its processes.
+- **The package is W533's with W538's window.** Root verified round 11's tools against W533's inventory, then checked
+  W538's window (16:30 on 2026-11-30 to 07:30 on 2026-12-01) and its new inventory. Rerunning the dry checks
+  regenerates their diagnostics (`queue-dry-check.json`, `tools/night-round06-dry-check.json`,
+  `tools/night-runner-dry-check.json` and the dry validator's own outputs); those are the only expected differences.
+  Change nothing before the first segment.
+- **Round 10 is sealed.** It stopped at 13:55 on 2026-11-30 when Windows refused to bring a client window to the
+  front (F-W530-01). Never touch round 10. Before any Java, check that no Java runs and that
+  `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is absent. If either is held, check every minute for up to 30
+  minutes, then stop and report.
+- **The focus wait (W537).** When Windows refuses the foreground, the harness now retries every 0.5 seconds for up
+  to 30 seconds and then fails with the window that held the foreground in the error. If a request still fails this
+  way, record that holder. Treat a repeated refusal by the same holder as an environment fault: it is not an
+  operator correction, and you must not retry it unchanged. Never close, change or block the holder's program.
 - **The order (R773).** The baseline smoke, Vanilla then empty Forge; A14 as a whole row; C04 as a whole row; I04 as
-  a whole row, with its four cells and same-copy restarts. Four segments, projected at 248 minutes. Segments not
-  reached by 07:30 on 2026-12-02 stay NOT_RUN. Do not reorder, skip or shorten segments.
+  a whole row, with its four cells and same-copy restarts. Four segments, projected at 248 minutes, from 16:30 to
+  about 20:38. Segments not reached by 07:30 on 2026-12-01 stay NOT_RUN. Do not reorder, skip or shorten segments.
 - **The smoke and Root's qualification.** Every segment after the smoke is a capture whose gate reads
   `round-11/baseline-qualification.json`. Run the smoke alone first with the runner's row selector. Root reviews its
   native evidence and writes that file only if it qualifies; never create, copy or edit it. Check for it every five
@@ -43,21 +48,21 @@ Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 ## What to do
 
 1. **Before Java:**
-   - Verify every file of `round-11/` against `w533/delivery-inputs.json` with a script of your own, at idle priority
-     while round 10 still runs. Only the regenerated diagnostics above may differ. If anything else differs, stop and
-     report.
+   - Verify every file of `round-11/` against `w538/delivery-inputs.json` with a script of your own. Only the
+     regenerated diagnostics above may differ. If anything else differs, stop and report.
    - Check the JAR hash and the fixture seals with the runbook's preflight. Check that free space is above 10 GB on C
-     and on D, then wait for the machine as above.
+     and on D, and check the machine as above.
    - From this worktree, run:
      - the dry validator: exit 2, with structural PASS;
      - the 364 operator tests through W533's `w533/run_historical.py`;
-     - W533's 12 round-11 tests;
+     - W533's round-11 tests and W538's window tests;
      - the three dry checks, each exiting 0;
-     - the harness tests `python -B -m unittest discover -s tests -p 'test_campaign_client*.py' -q` (227 tests).
+     - the harness tests `python -B -m unittest discover -s tests -p 'test_campaign_client*.py' -q` (246 tests with
+       W537's).
 
-     W533 got exactly these results. A different result is a stop-and-report before Java.
+     W538 and Root got exactly these results. A different result is a stop-and-report before Java.
 2. **Run the smoke** with the runbook's entry command, a new tag and the smoke's row selector. If the entry refuses
-   only because it is still before 09:00, wait until 09:00 and run the same command once more; that is not an operator
+   only because it is still before 16:30, wait until 16:30 and run the same command once more; that is not an operator
    fault. Then wait for Root's qualification as above.
 3. **Run the rest** from A14 with a new tag. When the runner stops before 07:30, apply TASK W488 step 3 with R713's
    cap above.
