@@ -1,26 +1,28 @@
-# TASK W540: run round 12 from 21:30 on 2026-11-30 from W539's inputs
+# TASK W540: run round 12 from 18:30 on 2026-11-30 from W539's and W541's inputs
 
 Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You are a new session.
 
 | Item | Value |
 |---|---|
-| Worktree | `D:/GitHub/arce-v180-w509`, on the new branch `codex/v1.8.0-w540` that Root created there from W539's commit `7e7ee917d`, which contains W537's focus wait. Round 12's tools are bound to this path; do not rebind them |
+| Worktree | `D:/GitHub/arce-v180-w509`, on the new branch `codex/v1.8.0-w540b` that Root created there from W541's commit `83c995e44`, which contains W537's focus wait. Round 12's tools are bound to this path; do not rebind them |
 | Branch note | Read this task at its absolute path `D:/GitHub/AdvancedRocketry-Community/docs/work/v1.8.0-root-queue/TASK-W540-PHASE2-ROUND12-RUN.md`. In your record, link only to files that exist on your branch, and name this task as a code span |
-| Decision | Root decisions R779 and R780 (QUEUE rows W539 and W540), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
+| Decision | Root decisions R779, R780 and R782 (QUEUE rows W539, W540 and W541), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
 | Rules | Everything in [TASK W535](TASK-W535-PHASE2-ROUND11-RUN.md) applies, except where this task changes it |
-| Sources | W539's record on your branch, [W534](records/W534.md), [W536](records/W536.md), [W530](records/W530.md), [W537](records/W537.md) and round 12 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w539/round-12/`, identified by `w539/delivery-inputs.json` (SHA-256 `3c28ba3eb736e2d41b5d72eaeda9c21a9de8f11ca7222cb0474d695bdcdb3cd7`); read `w539/OPERATOR-RUNBOOK.md` and `w539/CHANGED-FILES.md` before starting |
+| Sources | W539's and W541's records on your branch, [W534](records/W534.md), [W536](records/W536.md), [W530](records/W530.md), [W537](records/W537.md) and round 12 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w539/round-12/`, identified by `w541/delivery-inputs.json` (SHA-256 `12d4c542ab34aeda45d8a1a1878f249f12b2efbd469f95822e3f99c8543b2d7c`); read `w539/OPERATOR-RUNBOOK.md`, `w539/CHANGED-FILES.md` and W541's notes in `w541/` before starting |
 | Outputs | Outside Git: the round's evidence in `round-12/`, with your notes in `round-12/w540/`, sealed at the end with `round-12/SHA256SUMS.txt`. Tracked: the record `docs/work/v1.8.0-root-queue/records/W540.md` |
-| Window | Segments start from **21:30 on 2026-11-30** and not at or after 21:30 on 2026-12-01. The input deadline is 21:43; stop everything by 21:45 |
+| Window | Segments start from **18:30 on 2026-11-30** and not at or after 21:30 on 2026-12-01. The input deadline is 21:43; stop everything by 21:45 |
 
 ## What is different from W535
 
-- **The package is W539's.** Root checked its window, its worktree binding and its inventory. Rerunning the dry
-  checks regenerates their diagnostics, and those are the only expected differences. Change nothing before the first
-  segment.
-- **Round 11 runs before you.** W535 runs round 11 on this machine until about 20:40 and then seals it. Before any
-  Java, wait until no Java runs and `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is absent. Check every minute for
-  up to 120 minutes, then stop and report. Never touch round 11, W535's files or its processes.
-- **The order (R779).** The order has 41 segments, projected at 1,533 minutes against a 1,440-minute window:
+- **The package is W539's with W541's earlier start.** Root checked its window, its worktree binding and both
+  inventories. Rerunning the dry checks regenerates their diagnostics, and those are the only expected differences.
+  Change nothing before the first segment.
+- **Round 11 is sealed.** It stopped at 17:00 (F-W535-01: C04's video reached the 45 MiB file bound). Never touch
+  round 11. Before any Java, check that no Java runs and that `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is
+  absent. If either is held, check every minute for up to 30 minutes, then stop and report.
+- **Videos.** If a video reaches the 45 MiB bound, stop as W535 did. Never raise the bound or drop frames.
+- **The order (R779).** The order has 41 segments, projected at 1,533 minutes against a 1,620-minute window, ending
+  about 20:03 on 2026-12-01:
   - the baseline smoke, Vanilla then empty Forge;
   - D04, D06, A13 and B06, each as a whole row;
   - A12 as a whole row from its first segment, with its paired baselines;
@@ -34,7 +36,7 @@ Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 ## What to do
 
 1. **Before Java:**
-   - Verify every file of `round-12/` against `w539/delivery-inputs.json` with a script of your own. Only the
+   - Verify every file of `round-12/` against `w541/delivery-inputs.json` with a script of your own. Only the
      regenerated diagnostics may differ. If anything else differs, stop and report.
    - Check the JAR hash and the fixture seals with the runbook's preflight, check that free space is above 10 GB on C
      and on D, then wait for the machine as above.
@@ -44,9 +46,9 @@ Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You 
      - the three dry checks, each exiting 0;
      - the 246 harness tests.
 
-     W539 got exactly these results. A different result is a stop-and-report before Java.
+     W539 and W541 got exactly these results. A different result is a stop-and-report before Java.
 2. **Run the smoke** alone with the runbook's entry command, a new tag and the smoke's row selector. If it is before
-   21:30, wait and run the same command once more. Then wait for Root's qualification, checking every five minutes
+   18:30, wait and run the same command once more. Then wait for Root's qualification, checking every five minutes
    for up to 90 minutes. If `round-12/baseline-qualification.json` has not appeared by then, leave every later
    segment NOT_RUN with the reason `QUALIFICATION_ABSENT` and end the round.
 3. **Run the rest** from D04 with a new tag. When the runner stops before 21:30 on 2026-12-01, apply TASK W488 step 3
