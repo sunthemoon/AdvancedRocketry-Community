@@ -4,42 +4,46 @@ Root: Claude. Date: 2026-11-30. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 
 | Item | Value |
 |---|---|
-| Worktree | `D:/GitHub/arce-v180-w505`, on the new branch `codex/v1.8.0-w543` that Root creates there from W542's commit `0a60578c0`, which contains W537's focus wait. Round 13's tools are bound to this path; do not rebind them |
+| Worktree | `D:/GitHub/arce-v180-w505`, on the new branch `codex/v1.8.0-w543` that Root creates there from W545's commit `4f2eef3d5`, which contains W537's focus wait. Round 13's tools are bound to this path; do not rebind them |
 | Branch note | Read this task at its absolute path `D:/GitHub/AdvancedRocketry-Community/docs/work/v1.8.0-root-queue/TASK-W543-PHASE2-ROUND13-RUN.md`. In your record, link only to files that exist on your branch, and name this task as a code span |
-| Decision | Root decisions R782 and R783 (QUEUE rows W542 and W543), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
+| Decision | Root decisions R782, R783, R786 and R789 (QUEUE rows W542, W543, W544 and W545), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
 | Rules | Everything in [TASK W540](TASK-W540-PHASE2-ROUND12-RUN.md) applies, except where this task changes it |
-| Sources | W542's record on your branch, [W535](records/W535.md), [W533](records/W533.md) and round 13 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w542/round-13/`, identified by `w542/delivery-inputs.json` (SHA-256 `734e57d824e05e65c750737a4f3732cf078aef4c7280a765af894b88626990b3`); read `w542/OPERATOR-RUNBOOK.md` before starting |
+| Sources | W542's and W545's records on your branch, [W544](records/W544.md), [W535](records/W535.md), [W533](records/W533.md) and round 13 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w542/round-13/`, identified by `w545/delivery-inputs.json` (SHA-256 `6ae0e9d47d90c740c59021adec9049e1f4f28f22cef92a113c54162ea0f1f31c`); read `w542/OPERATOR-RUNBOOK.md` and W545's notes in `w545/` before starting |
 | Outputs | Outside Git: the round's evidence in `round-13/`, with your notes in `round-13/w543/`, sealed at the end with `round-13/SHA256SUMS.txt`. Tracked: the record `docs/work/v1.8.0-root-queue/records/W543.md` |
 | Window | Segments start from **22:00 on 2026-12-01** and not at or after 22:00 on 2026-12-02. The input deadline is 22:13; stop everything by 22:15 |
 
 ## What is different from W540
 
-- **The package is W542's.** C04's continuous video now continues into consecutive part files below the unchanged
-  45 MiB bound, with a manifest that the checker verifies at every join. Rerunning the dry checks regenerates their
-  diagnostics, and those are the only expected differences. Change nothing before the first segment.
-- **Round 12 runs before you.** W540 runs round 12 on this machine until about 20:03 on 2026-12-01 and then seals
-  it. Before any Java, wait until no Java runs and `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is absent. Check
-  every minute for up to 180 minutes, then stop and report. Never touch round 12, W540's files or its processes.
-- **The order (R782).** The order has three segments, projected at 224 minutes:
+- **The package is W542's with W545's A02.** C04's continuous video, and A02's four 90-second flight spans, continue
+  into consecutive part files below the unchanged 45 MiB bound, with a manifest that the checker verifies at every
+  join. Rerunning the dry checks regenerates their diagnostics, and those are the only expected differences. Change
+  nothing before the first segment.
+- **Round 14 runs before you.** Another session runs round 14 on this machine until at most 21:45 on 2026-12-01 and
+  then seals it. Before any Java, wait until no Java runs and `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` is
+  absent. Check every minute for up to 180 minutes, then stop and report. Never touch round 14 or its session.
+- **The order (R782, R786).** The order is projected at 584 minutes:
   - the baseline smoke, Vanilla then empty Forge;
   - C04 as a whole row, with the parted video;
-  - I04 as a whole row, with its four cells, both same-copy restarts and W509's after-reload recaptures.
+  - I04 as a whole row, with its four cells, both same-copy restarts and W509's after-reload recaptures;
+  - A02 as a whole row, W544's continuous core flow.
 
-  C04 step 1 stays FAIL. Do not reorder, skip or shorten segments.
+  C04 step 1 stays FAIL. A02 steps 20 and 21 stay NOT_RUN: their partial requests may run but are never scored as the
+  station oracles. Do not reorder, skip or shorten segments.
 - **Videos.** If a part or the whole capture fails a check, stop as W535 did. Never raise a bound or drop frames.
 
 ## What to do
 
 1. **Before Java:**
-   - Verify every file of `round-13/` against `w542/delivery-inputs.json` with a script of your own.
+   - Verify every file of `round-13/` against `w545/delivery-inputs.json` with a script of your own.
    - Check the JAR hash and the fixture seals with the runbook's preflight, check that free space is above 10 GB on C
      and on D, then wait for the machine as above.
-   - Run W542's prescribed checks: the dry validator (exit 2, structural PASS), the 364 operator tests, its 16 new and
-     32 regression tests, the three dry checks and the 246 harness tests. W542 got exactly these results.
+   - Run W545's prescribed checks: the dry validator (exit 2, structural PASS), the 711 tests W545 lists, the three
+     dry checks and the 246 harness tests. W545 got exactly these results.
 2. **Run the smoke** alone. If it is before 22:00, wait and run the same command once more. Then wait for Root's
    qualification, checking every five minutes for up to 90 minutes, or end the round with `QUALIFICATION_ABSENT`.
 3. **Run the rest** from C04 with a new tag, with R713's cap, one retry per pre-join timeout and focus refusals
-   recorded with their holder.
+   recorded with their holder. If round 14's continue rule (R787) has been added to round 13 before you start, follow
+   it. Otherwise a stopped row ends the round as before.
 4. **Score, collect, record and seal** as TASK W540 steps 4 to 6 say, for round 13.
 
 ## Rules
