@@ -74,3 +74,31 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
   leave no process running when you finish.
 - Commit the record on the branch in the style of AGENTS.md section 6. Do not push.
 - The last line of your answer is the path of the record.
+
+## R867 follow-up: round 19b
+
+You stopped round 19 before Java on three gaps in R864's scope (F-W580-01 to F-W580-03) and sealed it. Root accepts
+your record. Round 19 stays sealed; never change it. Build and run **round 19b** instead:
+
+1. **Build** `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w580/round-19b/` from round 19's
+   sealed inputs: only the members `w579b/delivery-inputs.json.gz` lists, verified against `round-19/SHA256SUMS.txt`,
+   with the R857 and R864 bytes your correction records name. Never copy a session folder or your notes. Rebind the
+   gates to `round-19b/baseline-qualification.json` with its own smoke proof and every round path to `round-19b/`,
+   as W579 rebound round 18 to round 19. Keep the tools bound to `D:/GitHub/arce-v180-w510`. Write your notes in
+   `round-19b/w580/`.
+2. **Complete R864's scope (R867)**, changing nothing else:
+   - F-W580-01: in `w579b/tests/test_w579.py`, update only the pinned `owned_client` source to the R857 source; the
+     console path is its only changed constant;
+   - F-W580-02: in `w579b/window_contract.py`, derive every minute count from the actual interval, 6,120 minutes from
+     04:00 on 2026-12-02 to 10:00 on 2026-12-06, keeping every assertion;
+   - F-W580-03: in `w563/tools/night_window.py`, set `FIRST` to `datetime(2026, 12, 2, 4, 0)`, as in the main copy.
+   Keep each file's line endings. Keep the originals under `round-19b/w580/r867-originals/` and record every before
+   and after SHA-256 in `round-19b/w580/r867-correction.json`.
+3. **Admission:** check that no session in the order needs a genuine pair, and that round 18's seal still satisfies
+   the predecessor check. Also confirm that no Java runs and the heavy-JVM lock is absent.
+4. **Check, then run** exactly as the sections above say for round 19: every prescribed check with zero failures,
+   the smoke, Root's qualification of `round-19b/baseline-qualification.json`, then J14, I06 and I08. Seal
+   `round-19b/SHA256SUMS.txt` at the end.
+5. **Size:** keep the copied inputs below 100 MiB. Native evidence may take the round folder above it; record the
+   total and the manifest's SHA-256. Round folders are external evidence (AGENTS.md section 9).
+6. **Record:** append the round 19b work to your record and commit it on your branch.
