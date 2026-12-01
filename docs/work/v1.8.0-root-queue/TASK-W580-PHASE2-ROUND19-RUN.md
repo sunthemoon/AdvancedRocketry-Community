@@ -48,6 +48,7 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
   account, launcher profile or credential. No production admission switch. Never close, change or block a program you
   did not start.
 - Never create `baseline-qualification.json`; only Root writes it.
+- While your round runs, sleep at most 30 minutes at a time, so that a stopped row is handled within half an hour (R856).
 - Do not edit any other round folder, the other authoring folders or the planning, analysis and judgment packages.
 - Run Python only as `python -B <script file>` or `python -B -m unittest`. Never pipe a heredoc into `python -`, and
   leave no process running when you finish.
