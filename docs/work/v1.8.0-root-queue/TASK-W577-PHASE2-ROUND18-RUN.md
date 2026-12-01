@@ -8,7 +8,7 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 | Branch note | Read this task at its absolute path `D:/GitHub/AdvancedRocketry-Community/docs/work/v1.8.0-root-queue/TASK-W577-PHASE2-ROUND18-RUN.md`. In your record, link only to files that exist on your branch, and name this task as a code span |
 | Decision | Root decisions R839, R844, R845, R857 and R859 (QUEUE rows W575 and W577), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
 | Rules | Everything in [TASK W570](TASK-W570-PHASE2-ROUND17-RUN.md) applies, except where this task changes it |
-| Sources | W575's record on your branch, [W573](records/W573.md), [W566](records/W566.md), [W567](records/W567.md) and round 18 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w575/round-18/`, identified by `w575/delivery-inputs.json` as Root regenerated it after removing W575's temporary copies (SHA-256 `e20af8145df159a922e0d80cd3f1f653e931569fef6e5428eded63d59f5b1c05`, 9,412 files); read the runbook and the notes in `w575/` before starting |
+| Sources | W575's record on your branch, [W573](records/W573.md), [W566](records/W566.md), [W567](records/W567.md) and round 18 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w575/round-18/`, identified by `w575/delivery-inputs.json` as Root regenerated it after removing W575's temporary copies (SHA-256 `e20af8145df159a922e0d80cd3f1f653e931569fef6e5428eded63d59f5b1c05`, 9,412 files); read W575's record and the notes in `w575/` before starting. W575 wrote no runbook (F-W577-01, R860). For the procedure, read round 17's runbook `phase2/authoring-w569/round-17/w569/OPERATOR-RUNBOOK.md` (read only) and adapt only the round paths, labels and window. Where it differs from W575's record or this task, W575's record and this task win |
 | Outputs | Outside Git: the round's evidence in `round-18/`, with your notes in `round-18/w577/`, sealed at the end with `round-18/SHA256SUMS.txt`. Tracked: the record `docs/work/v1.8.0-root-queue/records/W577.md` |
 | Window | Segments start from **02:00 on 2026-12-02** (R859; W575 prepared 07:00) and not at or after 07:00 on 2026-12-04. The input deadline is 07:13 on 2026-12-04; stop everything by 07:15 |
 
@@ -48,7 +48,6 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
      - `tools/run_rows.py`: its synthetic admitted dry-check example only (line 80), to `FIRST` plus five minutes;
      - `tools/run-order.json`: the documented first start only;
      - `w575/tests/test_w575.py`: the `FIRST` assertion only (line 214), keeping every test;
-     - the runbook in `w575/`: the first start only;
      - then regenerate the dry-check diagnostics with their own commands.
      Keep each file's line endings. Keep the originals under `round-18/w577/r859-originals/` and record every before
      and after SHA-256 in `round-18/w577/r859-correction.json`. Then rerun W575's prescribed checks. This is Root's
@@ -68,6 +67,8 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
   account, launcher profile or credential. No production admission switch. Never close, change or block a program you
   did not start.
 - Never create `baseline-qualification.json`; only Root writes it.
+- If a removal of your own temporary copy is refused, try a plain `python -B` script once. If that is refused too,
+  record the target with its file count and bytes, and stop before sealing; Root removes it and resumes you (R860).
 - While your round runs, sleep at most 30 minutes at a time, so that a stopped row is handled within half an hour (R856).
 - Do not edit any other round folder, the other authoring folders or the planning, analysis and judgment packages.
 - Run Python only as `python -B <script file>` or `python -B -m unittest`. Never pipe a heredoc into `python -`, and
