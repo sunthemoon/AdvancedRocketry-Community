@@ -33,6 +33,13 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
    - Run W579's prescribed checks, as its record lists them after the window extension. W579 got exactly these
      results. If you need a temporary copy, make it under `round-19/w580/tmp/`, remove it before sealing and never
      seal it.
+   - **Then apply F-W570-01's fix (R857).** In `round-19/tools/w491_capture.py` line 93, the midnight fallback
+     reads `run / 'client-ArceTester1-console.log'`, but each session writes that console under `evidence/`.
+     Round 17 stopped A12 on it at 00:02 on 2026-12-02. Change only that path to
+     `run / 'evidence/client-ArceTester1-console.log'`, keeping the file's CRLF line endings. Keep the original as
+     `round-19/w580/r857-originals/w491_capture.py` and record both SHA-256 values in
+     `round-19/w580/r857-correction.json`. Round 17's corrected copy is `round-17/tools/w491_capture.py`. Then
+     rerun W579's harness tests. This is Root's correction before the round, not one of any row's R713 corrections.
 2. **Run the smoke** alone. If it is before 10:00 on 2026-12-03, wait and run the same command once more. Then wait for
    Root's qualification, checking every five minutes for up to 90 minutes, or end the round with
    `QUALIFICATION_ABSENT`.
