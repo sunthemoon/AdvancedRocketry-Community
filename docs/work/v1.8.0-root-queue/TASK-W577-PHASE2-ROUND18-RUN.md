@@ -1,4 +1,4 @@
-# TASK W577: run round 18 from 07:00 on 2026-12-02 from W575's inputs
+# TASK W577: run round 18 from 02:00 on 2026-12-02 from W575's inputs
 
 Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You are a new session.
 
@@ -6,11 +6,11 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
 |---|---|
 | Worktree | `D:/GitHub/arce-v180-w509`, on the new branch `codex/v1.8.0-w577` that Root creates there from W575's commit `8bd4f5b8f`. Round 18's tools are bound to this path; do not rebind them |
 | Branch note | Read this task at its absolute path `D:/GitHub/AdvancedRocketry-Community/docs/work/v1.8.0-root-queue/TASK-W577-PHASE2-ROUND18-RUN.md`. In your record, link only to files that exist on your branch, and name this task as a code span |
-| Decision | Root decisions R839, R844 and R845 (QUEUE rows W575 and W577), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
+| Decision | Root decisions R839, R844, R845, R857 and R859 (QUEUE rows W575 and W577), under the owner's delegation of 2026-11-24 and the owner's words of 2026-11-29 that tests need not wait for the night ([OWNER-DECISIONS-20261124](records/OWNER-DECISIONS-20261124.md)) |
 | Rules | Everything in [TASK W570](TASK-W570-PHASE2-ROUND17-RUN.md) applies, except where this task changes it |
 | Sources | W575's record on your branch, [W573](records/W573.md), [W566](records/W566.md), [W567](records/W567.md) and round 18 under `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/authoring-w575/round-18/`, identified by `w575/delivery-inputs.json` as Root regenerated it after removing W575's temporary copies (SHA-256 `e20af8145df159a922e0d80cd3f1f653e931569fef6e5428eded63d59f5b1c05`, 9,412 files); read the runbook and the notes in `w575/` before starting |
 | Outputs | Outside Git: the round's evidence in `round-18/`, with your notes in `round-18/w577/`, sealed at the end with `round-18/SHA256SUMS.txt`. Tracked: the record `docs/work/v1.8.0-root-queue/records/W577.md` |
-| Window | Segments start from **07:00 on 2026-12-02** and not at or after 07:00 on 2026-12-04. The input deadline is 07:13 on 2026-12-04; stop everything by 07:15 |
+| Window | Segments start from **02:00 on 2026-12-02** (R859; W575 prepared 07:00) and not at or after 07:00 on 2026-12-04. The input deadline is 07:13 on 2026-12-04; stop everything by 07:15 |
 
 ## What is different from W570
 
@@ -21,9 +21,9 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
   other failure under R713. Never change a pose, hand, wait or guard to get past it.
 - **A02's loader hold** is 7.55 seconds, computed from C6's own break time. F-W573-01 stays a finding; never add a mining
   tag or change C6.
-- **Round 17 runs before you.** W570 runs round 17 on this machine until about 08:30 on 2026-12-02 and then seals it.
-  Before any Java, wait until no Java runs, the heavy-JVM lock is absent and `round-17/SHA256SUMS.txt` exists. Check
-  every minute for up to 180 minutes, then stop and report. Never touch round 17 or W570's processes.
+- **Round 17 is sealed.** W570 sealed round 17 at 01:32 on 2026-12-02 (manifest SHA-256 `b4b85308...`). Before any
+  Java, still check that no Java runs, the heavy-JVM lock is absent and `round-17/SHA256SUMS.txt` exists. Check every
+  minute for up to 180 minutes, then stop and report. Never touch round 17.
 
 ## What to do
 
@@ -41,7 +41,19 @@ Root: Claude. Date: 2026-12-01. Read [WORKER-RULES](WORKER-RULES.md) first. You 
      `round-18/w577/r857-originals/w491_capture.py` and record both SHA-256 values in
      `round-18/w577/r857-correction.json`. Round 17's corrected copy is `round-17/tools/w491_capture.py`. Then
      rerun the 246 harness tests. This is Root's correction before the round, not one of any row's R713 corrections.
-2. **Run the smoke** alone. If it is before 07:00 on 2026-12-02, wait and run the same command once more. Then wait for
+   - **Then move the first start to 02:00 (R859).** Mirror [W574](records/W574.md)'s first-start change in round
+     18's counterparts, and change nothing else:
+     - `tools/night_window.py`: `FIRST` only, to `datetime(2026, 12, 2, 2, 0)`. `LAST`, `INPUT_DEADLINE` and `STOP`
+       stay;
+     - `tools/run_rows.py`: its synthetic admitted dry-check example only (line 80), to `FIRST` plus five minutes;
+     - `tools/run-order.json`: the documented first start only;
+     - `w575/tests/test_w575.py`: the `FIRST` assertion only (line 214), keeping every test;
+     - the runbook in `w575/`: the first start only;
+     - then regenerate the dry-check diagnostics with their own commands.
+     Keep each file's line endings. Keep the originals under `round-18/w577/r859-originals/` and record every before
+     and after SHA-256 in `round-18/w577/r859-correction.json`. Then rerun W575's prescribed checks. This is Root's
+     correction before the round, not one of any row's R713 corrections.
+2. **Run the smoke** alone. If it is before 02:00 on 2026-12-02, wait and run the same command once more. Then wait for
    Root's qualification, checking every five minutes for up to 90 minutes, or end the round with
    `QUALIFICATION_ABSENT`.
 3. **Run the rest** with a new tag, applying the stopped-row procedure, one retry per pre-join timeout and recording
