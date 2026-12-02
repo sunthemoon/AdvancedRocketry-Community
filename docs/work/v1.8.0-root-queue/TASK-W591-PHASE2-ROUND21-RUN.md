@@ -105,3 +105,16 @@ permitted operator correction changes a guard. Root decides:
 3. If a later session stops on the same guard shape (a `w481-loaded` guard for a dimension the player has left),
    write the same disposition and continue without waiting for Root. Any other stop follows the runbook as before.
 4. Score, collect, record and seal as the sections above say once the last row has a final disposition.
+
+## R891: dispose and continue without waiting
+
+I06's second session stopped on `W578_GENERATOR_SUPPORT_EMPTY`, and the round has waited for Root since 16:02. For the
+rest of round 21, Root replaces the runbook's wait for review:
+
+1. Write I06's final disposition: stopped on that authored guard, no permitted operator correction, with the stopped
+   summary hash. Continue with I08 under a new tag.
+2. For every later stop, apply the stopped-row procedure yourself: one retry per pre-join timeout, a permitted
+   correction only where the procedure already allows it, otherwise the row's final disposition. Then continue with
+   the next row without waiting for Root. Never change a guard, pose, hand, wait, assertion or timeout.
+3. Record every disposition for Root's later review, then score, collect, record and seal once the last row has a
+   final disposition.
