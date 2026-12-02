@@ -63,3 +63,11 @@ A later round can rerun A13 and B06 only with a proven cause.
 - Your record links only to tracked files. Write paths outside Git as code spans.
 - Commit the record on the branch in the style of AGENTS.md section 6. Do not push.
 - The last line of your answer is the path of the record.
+
+## R875 addition: E01
+
+Round 20 also stopped E01 in its first session: request `e01-w584-s0-s04-craft-machine_casing-2` failed its
+inventory precondition (the silicon wafer in slot 9, the basic circuit in slot 10 and the items after them were not
+all present). Round 13's E01 stop had a different cause (W573: the crafting table was never placed). Find this cause
+in the same three forms, with corrected requests if it lies in the inputs. A02's and G06's first-session stops failed
+W575's target readbacks; Root gives those to a separate task, so leave them out. Your deadline moves to **13:00**.
