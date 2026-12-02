@@ -92,3 +92,16 @@ and `8785d259e254268d0195afcff8a0b20e84ed6fa017a36ab8eb8c9a440e83e652`). Root de
 2. Before the next entry, compare every runtime pin the entry checks with the actual bytes. If any other pin
    mismatches, stop before Java without sealing and report it.
 3. Then run the smoke, wait for Root's qualification and run the rest exactly as the sections above say.
+
+## R890 review: J14's stop and continuation
+
+Root reviewed J14's stop in `j14-w586-s0`. The generated guard `w481-loaded-15184cc5ce288833` requires a Moon chunk to
+be loaded before the next authored group, after the player has returned to the Overworld and the Moon has unloaded.
+That is an authoring defect in the generated cross-dimension load guard (finding F-W591-01), not a C6 defect, and no
+permitted operator correction changes a guard. Root decides:
+
+1. Write J14's final disposition: stopped on F-W591-01, no permitted correction, with the stopped summary hash.
+2. Continue from I06 with a new tag, applying the stopped-row procedure, then I08.
+3. If a later session stops on the same guard shape (a `w481-loaded` guard for a dimension the player has left),
+   write the same disposition and continue without waiting for Root. Any other stop follows the runbook as before.
+4. Score, collect, record and seal as the sections above say once the last row has a final disposition.
