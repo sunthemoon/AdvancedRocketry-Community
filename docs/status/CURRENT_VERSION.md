@@ -157,8 +157,8 @@ restart or real client; those need their own evidence.
   ([W488](../work/v1.8.0-root-queue/records/W488.md), R713) reached 23 of its 34 rows in 107 native sessions, and round 07
   ([W492](../work/v1.8.0-root-queue/records/W492.md), R731) reached all 17 of its rows in 106 native attempts. After the independent visual
   judgments of the frames ([W482](../work/v1.8.0-root-queue/records/W482.md), [W485](../work/v1.8.0-root-queue/records/W485.md), [W490](../work/v1.8.0-root-queue/records/W490.md),
-  [W505](../work/v1.8.0-root-queue/records/W505.md), [W514](../work/v1.8.0-root-queue/records/W514.md), [W526](../work/v1.8.0-root-queue/records/W526.md), [W528](../work/v1.8.0-root-queue/records/W528.md), W564; R703 to R765, R773, R830, R832, R838, R849), and taking each row's latest round, the 394 steps score 109 PASS, 9 FAIL,
-  29 STILL_PENDING (a frame, readback or record to recapture, or a required display cell not yet captured), 168 NOT_RUN
+  [W505](../work/v1.8.0-root-queue/records/W505.md), [W514](../work/v1.8.0-root-queue/records/W514.md), [W526](../work/v1.8.0-root-queue/records/W526.md), [W528](../work/v1.8.0-root-queue/records/W528.md), W564, [W576](../work/v1.8.0-root-queue/records/W576.md), W592; R703 to R765, R773, R830, R832, R838, R849, R892), and taking each row's latest round, the 394 steps score 111 PASS, 9 FAIL,
+  28 STILL_PENDING (a frame, readback or record to recapture, or a required display cell not yet captured), 167 NOT_RUN
   and 79 NOT_COVERED (41 need
   the owner's account in attach mode, 15 a human listener, 12 two signed-in clients, 4 the
   second GPU, 2 the reference node and 1 the owner's own play, and 4 cannot be reached on C6: D03's
