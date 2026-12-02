@@ -163,7 +163,10 @@ class GateTests(Fixture):
         _, records = self.run_requests(backend, ScriptedServer(), [
             {"op": "require_screen", "open": True}, {"op": "click", "x": 5, "y": 5}])
         self.assertIsNone(records[0]["error"])
-        self.assertEqual(3, len([event for event in backend.events if event[0] == "post"]))
+        point = 5 << 16 | 5
+        self.assertEqual([("post", 456, message, word, point) for message, word in
+                          ((0x200, 0), (0x200, 0), (0x201, 1), (0x200, 1), (0x202, 0))],
+                         [event for event in backend.events if event[0] == "post"])
 
     def test_expect_log_reads_only_lines_since_the_request_began(self):
         server = ScriptedServer({"go": [["ARCE_STATION_WARP action=request code=WARP_INSUFFICIENT_ENERGY"]]})

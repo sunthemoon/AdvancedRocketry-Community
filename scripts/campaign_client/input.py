@@ -72,11 +72,14 @@ class Input:
                 if kind == "click":
                     right = op.get("right", False)
                     self.guard()
+                    # GLFW buttons use the last move, not the button's lParam. Refresh after focus/pacing.
+                    self.backend.post(self.handle, 0x200, 0, point)
                     self.backend.post(self.handle, 0x204 if right else 0x201, 2 if right else 1, point)
                     try:
                         self.sleep(hold)
                     finally:
                         self.guard()
+                        self.backend.post(self.handle, 0x200, 2 if right else 1, point)
                         self.backend.post(self.handle, 0x205 if right else 0x202, 0, point)
         elif kind == "resize":
             self.guard()
