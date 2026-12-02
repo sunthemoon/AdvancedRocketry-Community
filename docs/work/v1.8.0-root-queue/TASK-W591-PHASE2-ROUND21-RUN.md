@@ -77,3 +77,18 @@ regeneration step was unnecessary. Root withdraws it:
 3. Continue from step 1's remaining checks: run W589's prescribed checks and the 256 harness tests. If anything fails
    other than a pin of the old harness count, stop before Java without sealing and report.
 4. Then run the smoke, wait for Root's qualification and run the rest exactly as the sections above say.
+
+## R886 follow-up
+
+The smoke entry refused because `profiles/vanilla-1.20.1/dependency-inventory.json` and
+`w512/w501-dependency-inventory.json` no longer match their runtime pins. W586's whitespace compaction
+(`round-21/w586/metadata-compaction.json`) rewrote both; their parsed values are unchanged but the pins bind bytes.
+Sealed round 20 holds both files with exactly the pinned SHA-256 (`9cd63afab3fc50f46d6bc2d156c8917519417fe354a98dc01027d93e61c813b0`
+and `8785d259e254268d0195afcff8a0b20e84ed6fa017a36ab8eb8c9a440e83e652`). Root decides:
+
+1. Copy each of those two files from `phase2/authoring-w584/round-20/` over its round 21 counterpart, after checking
+   that the round 20 copy's SHA-256 equals the pin and that its parsed JSON equals round 21's. Change nothing else.
+   Record both before and after hashes in `round-21/w591/r886-correction.json`. Round 20 stays read only.
+2. Before the next entry, compare every runtime pin the entry checks with the actual bytes. If any other pin
+   mismatches, stop before Java without sealing and report it.
+3. Then run the smoke, wait for Root's qualification and run the rest exactly as the sections above say.
