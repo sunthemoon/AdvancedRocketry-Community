@@ -62,3 +62,18 @@ Root: Claude. Date: 2026-12-02. Read [WORKER-RULES](WORKER-RULES.md) first. You 
   leave no process running when you finish.
 - Commit the record on the branch in the style of AGENTS.md section 6. Do not push.
 - The last line of your answer is the path of the record.
+
+## R885 follow-up
+
+You stopped before Java because the isolated producer `w563/tools/authoring_costs.py` needs a missing sibling input.
+Root accepts your record. Your record also shows that round 21's inputs never contained `w486/action-wait-accounting.json`:
+the main producer created it from nothing. So no round 21 input pins `input.py` through that file, and R884's
+regeneration step was unnecessary. Root withdraws it:
+
+1. Do not run either accounting producer. Remove the main `w486/action-wait-accounting.json` you created, so round 21
+   is again as W589's inventory lists it apart from the `run_matrix.py` count, and record that in
+   `round-21/w591/r885-correction.json`.
+2. Keep the `w586/run_matrix.py` change (246 to 256).
+3. Continue from step 1's remaining checks: run W589's prescribed checks and the 256 harness tests. If anything fails
+   other than a pin of the old harness count, stop before Java without sealing and report.
+4. Then run the smoke, wait for Root's qualification and run the rest exactly as the sections above say.
