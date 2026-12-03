@@ -121,10 +121,13 @@ in the linked task evidence, not additional owner-packet items.
   passed the original `mine-169`, `mine-170`, `mine-176`, `mine-183`
   and `mine-188` checks at their separately measured 0.9-second holds.
   It stopped at the Overworld item-input-hatch stock check (35/146)
-  without a clean export or a second restart. The unchanged `mine-178`
-  cobblestone check passed both the latest diagnostic and full replay.
-  Its earlier intermittent stock stop remains open: the failure-only
-  readbacks did not run. J14's
+  without a clean export or a second restart. Native F3 and server
+  readbacks confirm correct aim and the hatch still present after
+  the original 1.05-second press. The longer trial did not reach
+  the hatch: the earlier `mine-178` stock stop recurred, and the
+  server found one collectible loose cobblestone while slot 10 was
+  one short. A physical collection step needs native verification.
+  J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
