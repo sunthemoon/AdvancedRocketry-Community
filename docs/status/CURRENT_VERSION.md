@@ -122,9 +122,11 @@ in the linked task evidence, not additional owner-packet items.
   placement and fuel checks and the original item input hatch harvest.
   It stopped at the small plate press placement check. The server
   measured the player below the intended stance before the click and
-  later disconnected the client for floating. A grounded placement
-  candidate has been checked against the saved fixture but not tested
-  natively. No clean export or second restart was verified.
+  later disconnected the client for floating. The matched trial on
+  the existing lever foundation passes the original press placement
+  and stock checks without switching the lever. The full replay with
+  that measured input is running. No clean export or second restart
+  was verified.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
