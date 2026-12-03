@@ -120,13 +120,14 @@ in the linked task evidence, not additional owner-packet items.
   the comparison exported no world. The full I08 first restart passed
   `mine-169` and `mine-170` at the separately measured 0.9 seconds and
   stopped at `mine-176` (12/146, no export). The subsequent diagnostics
-  passed `mine-176` and `mine-183` at 0.9 seconds, then stopped at the
-  unchanged `mine-188`. Its longer arm is admitted against the sealed
-  0.7-second baseline but has not run. J14's last full parent passed
-  `mine-154` at 0.9 seconds and stopped at `mine-180` (188/846, no
-  export). The turf diagnostic passed at 0.35 seconds, including the
-  original support checks at `mine-182` and `mine-206`. The complete
-  parent replay with that one additional hold change is now running.
+  passed `mine-176` and `mine-183` at 0.9 seconds. The `mine-188`
+  longer-arm diagnostic stopped earlier, at the original `mine-178`
+  cobblestone stock check (30/67 wire groups); the block was already
+  air. `mine-188` was not reached, and no world was exported. J14's
+  latest full parent passed `mine-180` at 0.35 seconds, including both
+  later original support checks at `mine-182` and `mine-206`. It
+  stopped at the `mine-211` dark-turf air check (219/846), without a
+  clean export or first restart.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
