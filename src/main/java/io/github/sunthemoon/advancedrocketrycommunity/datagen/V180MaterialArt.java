@@ -71,16 +71,22 @@ public final class V180MaterialArt implements DataProvider {
         for (Map.Entry<String, String[]> texture : textures().entrySet()) {
             boolean press = texture.getKey().startsWith("block/small_plate_press");
             byte[] png = png(texture.getValue(), press ? PRESS_TINT : 0xFFFFFF);
-            var path = paths.file(ModIdentity.id(texture.getKey()), "png");
-            writes.add(CompletableFuture.runAsync(() -> {
-                try {
-                    cache.writeIfNeeded(path, png, Hashing.sha1().hashBytes(png));
-                } catch (IOException exception) {
-                    throw new UncheckedIOException(exception);
-                }
-            }));
+            writes.add(writeTexture(cache, paths, texture.getKey(), png));
         }
+        V180OreBaseArt.textures().forEach((name, pixels) -> writes.add(writeTexture(cache, paths, name, png(pixels))));
         return CompletableFuture.allOf(writes.toArray(CompletableFuture[]::new));
+    }
+
+    private static CompletableFuture<Void> writeTexture(
+            CachedOutput cache, PackOutput.PathProvider paths, String name, byte[] png) {
+        var path = paths.file(ModIdentity.id(name), "png");
+        return CompletableFuture.runAsync(() -> {
+            try {
+                cache.writeIfNeeded(path, png, Hashing.sha1().hashBytes(png));
+            } catch (IOException exception) {
+                throw new UncheckedIOException(exception);
+            }
+        });
     }
 
     @Override
@@ -119,7 +125,10 @@ public final class V180MaterialArt implements DataProvider {
 
     /** A deterministic 16 x 16 RGBA PNG (no ancillary chunks, fixed compression). */
     public static byte[] png(String[] grid, int tint) {
-        int[] pixels = pixels(grid, tint);
+        return png(pixels(grid, tint));
+    }
+
+    static byte[] png(int[] pixels) {
         ByteArrayOutputStream raw = new ByteArrayOutputStream();
         for (int y = 0; y < 16; y++) {
             raw.write(0);
