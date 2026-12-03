@@ -39,3 +39,18 @@ Root: Claude. Date: 2026-12-03. Read [WORKER-RULES](WORKER-RULES.md) first. You 
   `scripts/campaign_client/` or `scripts/campaign_observe/`, no qualification file, sleeps of at most 30 minutes, no
   seal without a native session, the refused-removal rule, Python only as `python -B`, and no push.
 - The last line of your answer is the path of the record.
+
+## R904 follow-up
+
+You stopped before Java because the prescribed diagnostic tools regenerated `w575/target-lint.json` before you had
+preserved its delivered bytes. That file is a diagnostic report the checks regenerate, not a gameplay input. Its
+delivered identity is recorded in W596's inventory (SHA-256
+`9d5c9ccd4fda34a0d9f98061f050a47a4d7f5cfaf7848538893f4b8aa0e980ef`), and no sealed round holds those exact bytes.
+Root decides:
+
+1. Record in `round-23/w597/r904-correction.json` the delivered hash from W596's inventory, the regenerated hash, the
+   reason (regenerated diagnostic report, original bytes not preserved by the run worker) and this decision. Keep the
+   regenerated report. Change nothing else.
+2. Rerun your input recheck with that record as the accepted explanation for this one file. If any other delivered
+   member differs without preserved original bytes, stop before Java without sealing and report.
+3. Then run the smoke, wait for Root's qualification and run the rest exactly as the sections above say.
