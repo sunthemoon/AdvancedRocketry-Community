@@ -104,22 +104,25 @@ in the linked task evidence, not additional owner-packet items.
   and I08 travel before their protected Moon access, and I06 aims at its
   intended support block. [W601](../work/v1.8.0-root-queue/records/W601.md)
   admitted the repaired full scenarios after fresh native smoke and
-  structural checks. I06's north-face parent passed all 25 groups, including
-  ordinary charging, generator recovery and the logical drill run. The
-  exact 78-file restart parent was verified. Its child stopped at the
-  physical-mode request: a fast click was rate-limited, and a paced short
-  case exposed a quoted TOML key that Forge ignored. With the corrected
-  key, a fresh native short case passed paced mode and confirmation;
-  the complete powered physical restart remains open. With
-  matched Moon presets, `mine-130` and `mine-131` passed the original air
+  structural checks. I06's paced run passed the 25-group parent and
+  consumed its exact 78-file clean export. The corrected Forge test
+  settings and menu pacing carried through the native restart. The
+  server reported one paid physical layer with nine mined cells and
+  nine output items. The child stopped at 5/6: when the only player
+  moved to the target, the remote controller unloaded and the required
+  beam capture did not run. With matched Moon presets, `mine-130` and
+  `mine-131` passed the original air
   and stock checks using 0.35-second holds. The first corrected I08 full
   run stopped at a generated support before `mine-138`. An independent
   native comparison passed the support and original mining checks when
   the support moved to an air cell three blocks higher, without covering
   the turf. The full replay passed `mine-138` and reached 171/173 groups,
   stopping at the aluminum ore readback in `mine-163`. It did not export
-  a parent. J14's full replay remains open. No whole row, score, or
-  Required Gate changed.
+  a parent. A short matched control has joined; the read-only
+  pre-click comparison and its outcome are still open. J14's full quarry and
+  first restart consumer are structurally admitted with only the two
+  proven shovel holds; its replay has not started. No whole row,
+  score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
