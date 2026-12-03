@@ -113,14 +113,17 @@ in the linked task evidence, not additional owner-packet items.
   or authenticated V2 coverage. On the Moon, the full I08 parent
   passed 173/173 groups, including the raised support and the original
   air and stock checks at `mine-163` with the verified 0.9-second
-  hold. Its first restart passed the raised support and five original
-  mining groups, then stopped at the aluminum-ore air assertion in
-  `mine-169`; there is no child export and the exact parent is intact.
-  J14 passed the original `mine-130` and `mine-131` assertions, then
-  stopped before `mine-148` (156/846, no export) at an occupied support.
-  A new full J14 replay is running with three height-only generated
-  support adjustments from the independent fixture audit. No whole
-  row, score, or Required Gate changed.
+  hold. A matched comparison at the first restart's `mine-169` stop
+  reproduced the aluminum-ore air failure at 0.7 seconds and passed the
+  original air and inventory checks at 0.9 seconds. Both runs were
+  grounded and aimed at the same ore. The exact parent is intact;
+  the comparison exported no world. The 146-group child rechecked
+  `mine-169` successfully and then stopped at `mine-170` (6/146,
+  no export). J14 passed its raised support and mining through
+  `mine-153`, then stopped at the tin-ore air check in `mine-154`
+  (162/846, no export). Its bounded tin comparison is running; the
+  two later J14 supports remain untested. No whole row, score, or
+  Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
