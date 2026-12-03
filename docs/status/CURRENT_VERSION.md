@@ -104,21 +104,22 @@ in the linked task evidence, not additional owner-packet items.
   and I08 travel before their protected Moon access, and I06 aims at its
   intended support block. [W601](../work/v1.8.0-root-queue/records/W601.md)
   admitted the repaired full scenarios after fresh native smoke and
-  structural checks. I06 with verified presets charged to 200,000 FE, but
-  the native side aim hit casing rather than the drill. A short test
-  recovered the crafted generator and opened the drill from the cleared
-  north face with the structure intact. The full charge, operation and
-  physical restart from that route are being tested; the child still
-  needs an exact clean export. J14 and the earlier I08 retry stopped
-  at `mine-130`. On matched Moon presets, a bounded native comparison
-  passed the original air and
-  inventory checks with 0.35-second holds at `mine-130` and `mine-131`
-  only. The full I08 replay with those two changes and its original
-  presets reached 146 of 173 groups. It passed through `mine-137`, then
-  stopped at the generated support check before `mine-138`. The fixture
-  gives a nearby air cell for a separate native check; no clean parent
-  was exported. J14's full replay also remains open. No whole row,
-  score, or Required Gate changed.
+  structural checks. I06's north-face parent passed all 25 groups, including
+  ordinary charging, generator recovery and the logical drill run. The
+  exact 78-file restart parent was verified. Its child stopped at the
+  physical-mode request: a fast click was rate-limited, and a paced short
+  case exposed a quoted TOML key that Forge ignored. With the corrected
+  key, a fresh native short case passed paced mode and confirmation;
+  the complete powered physical restart remains open. With
+  matched Moon presets, `mine-130` and `mine-131` passed the original air
+  and stock checks using 0.35-second holds. The first corrected I08 full
+  run stopped at a generated support before `mine-138`. An independent
+  native comparison passed the support and original mining checks when
+  the support moved to an air cell three blocks higher, without covering
+  the turf. The full replay passed `mine-138` and reached 171/173 groups,
+  stopping at the aluminum ore readback in `mine-163`. It did not export
+  a parent. J14's full replay remains open. No whole row, score, or
+  Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
