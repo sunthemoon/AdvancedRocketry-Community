@@ -104,20 +104,19 @@ in the linked task evidence, not additional owner-packet items.
   and I08 travel before their protected Moon access, and I06 aims at its
   intended support block. [W601](../work/v1.8.0-root-queue/records/W601.md)
   admitted the repaired full scenarios after fresh native smoke and
-  structural checks. I06's paced run passed the 25-group parent and
-  consumed its exact 78-file clean export. The corrected Forge test
-  settings and menu pacing carried through the native restart. The
-  server reported one paid physical layer with nine mined cells and
-  nine output items. The child stopped at 5/6: when the only player
-  moved to the target, the remote controller unloaded and the required
-  beam capture did not run. The two-client successor has started a new
-  parent; its restart keeps a non-op player near the controller and
-  preserves the original beam checks. On the Moon, the full I08 replay
+  structural checks. I06's two-client successor passed its 25-group
+  parent and six original restart groups plus both keeper checks on
+  the exact 78-file export. A non-op player kept the Space controller
+  loaded while the observer captured the visible Overworld beam.
+  The server recorded nine mined cells and nine output items, and
+  subsequent layer progress during capture. This is not whole-row
+  or authenticated V2 coverage. On the Moon, the full I08 replay
   passed the raised support and `mine-138`, then stopped at
   `mine-163` (171/173, no export). Both short cases reproduced that stop.
   The native observer was grounded with the diamond pickaxe and
-  F3 confirmed the requested aluminum ore. The admitted 0.9-second
-  hold comparison has not run. J14's full quarry and
+  F3 confirmed the requested aluminum ore. The matched 0.9-second
+  hold passed 45/45 without supplying a restart world; the new full
+  parent with that sole adjustment is running. J14's full quarry and
   first restart consumer are structurally admitted with only the two
   proven shovel holds; its replay has not started. No whole row,
   score, or Required Gate changed.
