@@ -119,12 +119,15 @@ in the linked task evidence, not additional owner-packet items.
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The full I08 first restart passed
   `mine-169` and `mine-170` at the separately measured 0.9 seconds and
-  stopped at `mine-176` (12/146, no export). Other aluminum groups passed
-  at 0.7 seconds, so the next diagnostic changes only `mine-176` and
-  retains the remaining original quarry actions. J14's full parent
-  replay is running with the separately measured 0.9-second `mine-154`
-  hold. The original support and stock checks and its two later support
-  sites remain required. No whole row, score, or Required Gate changed.
+  stopped at `mine-176` (12/146, no export). The matched diagnostic
+  passed `mine-176` at 0.9 seconds and stopped later at the unchanged
+  `mine-183`. Its verified 0.7-second baseline supports a single-arm
+  follow-up, which is admitted but unrun. J14's full parent passed
+  `mine-154` at 0.9 seconds and stopped at `mine-180` (188/846, no
+  export). The 0.2-second turf control reproduced the stop with the
+  correct shovel and aim; the 0.35-second comparison is running. Its
+  two later support sites remain required. No whole row, score, or
+  Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
