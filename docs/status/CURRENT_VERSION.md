@@ -117,17 +117,14 @@ in the linked task evidence, not additional owner-packet items.
   reproduced the aluminum-ore air failure at 0.7 seconds and passed the
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
-  the comparison exported no world. The 146-group child rechecked
-  `mine-169` successfully and then stopped at `mine-170` (6/146,
-  no export). A separate matched `mine-170` comparison reproduced the
-  air failure at 0.7 seconds and passed the original checks at 0.9
-  seconds; the complete I08 child still needs replay. J14 passed its
-  raised support and mining through `mine-153`, then
-  stopped at `mine-154` (162/846, no export). Its separate tin
-  comparison reproduced the air failure at 0.7 seconds and passed
-  the original air and inventory checks at 0.9 seconds. The complete
-  J14 parent and its two later supports still need native replay. No
-  whole row, score, or Required Gate changed.
+  the comparison exported no world. The full I08 first restart passed
+  `mine-169` and `mine-170` at the separately measured 0.9 seconds and
+  stopped at `mine-176` (12/146, no export). Other aluminum groups passed
+  at 0.7 seconds, so the next diagnostic changes only `mine-176` and
+  retains the remaining original quarry actions. J14's full parent
+  replay is running with the separately measured 0.9-second `mine-154`
+  hold. The original support and stock checks and its two later support
+  sites remain required. No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
