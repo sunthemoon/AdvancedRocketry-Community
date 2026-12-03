@@ -2,7 +2,7 @@
 
 - Version: v1.8.0. Base: `28708acdafe3305fb91a6fb0a56c6826fef955d0`.
 - Owner and integrator: Codex. Worktree: `D:/GitHub/arce-v180-w602`.
-- State: in progress. The frozen C6 acceptance campaign is independent of this work.
+- State: implemented for branch review. The frozen C6 acceptance campaign is independent of this work.
 
 All four shared material ore templates still point their `base` slot at an
 official stone or deepslate texture. Give each one an opaque project-owned
@@ -21,3 +21,15 @@ generated change against its base. Use the unchanged original-art screen
 against the pinned vanilla clients. Review light and dark ore faces with
 their tinted overlays before calling the art ready for a real-client V1
 review. A static preview or a passing art screen is not V1 approval.
+
+The authored source and test are in `893985d2072714885a2b558fcf2465123e6cc63a`.
+The four shared ore models cover nine block/item pairs. The focused Gradle
+test ran four tests with no failures. The first real `runData` reproduced
+every sprite and rewrote the four model files without their handwritten
+final newline; commit the actual generated JSON and verify the resulting
+clean diff on a repeat run. Both pinned vanilla comparisons returned
+CLEAR for all four sprites.
+
+Evidence: `D:/GitHub/ARCE-Task-Evidence/root-queue/W602-ore-integration/`.
+Native V1, human originality and integration into a later acceptance
+candidate remain open. Do not amend or replace evidence for C6.

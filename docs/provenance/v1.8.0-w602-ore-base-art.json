@@ -1,0 +1,180 @@
+{
+  "schema_version": 2,
+  "batch_id": "v1.8.0-w602-original-ore-base-art",
+  "target_version": "v1.8.0",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+  "declaration": "Original art for v1.8 material ore substrates. No human review or Gate approval is claimed.",
+  "origin": {
+    "agent": "gemini-4-carbon-low",
+    "brief_sha256": "f6f44c23130b08ce1c7901c1bea8418005cc6e0818022393a3824f76fcd0aef3",
+    "raw_art_result_sha256": "23bf1c86350eebff7d4036ceb503c44a2759255285bf701eb81edb4c6d082a16",
+    "vanilla_screen_report_sha256": "53653f1bf484032faf7bd7bd1988c74f672d2e71c92a67384777943923839693"
+  },
+  "entries": [
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/block/material/stone_ore_base.png",
+      "target_sha256": "050d0038d6dcd3d40e1e2b92c970e72a1d8d8698ffaeb941fb1cb93a050d0cff",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180OreBaseArt.java",
+      "source_sha256": "ddec03f52af5899b99ba47538b3a5e9c192ae3cdd6a1982ca50817db17dead25",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/block/material/stone_ore_base.png",
+      "transformation": [
+        "Render the original AGY RGB grids through the project PNG encoder, preserving every pixel.",
+        "No vanilla, upstream or third-party image is used as an authoring input."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialArt",
+      "pixel_sha256": "5da2e067db1a3a17493e593880329bf3bd2d1de5f3dbfb9241414c8ec33a07f3"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/block/material/stone_ore.json",
+      "target_sha256": "21d9b37c8d20c33f98e7629d3d9d423b0c6a549a0b1f93dc2b0c1e21bb4fdc6e",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180MaterialModels.java",
+      "source_sha256": "864389a8c60182bd507eb38d1cc38fb817971ad29d2a1798c7e5d14b291fe899",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/block/material/stone_ore.json",
+      "transformation": [
+        "Switch only the base sprite to the new project texture; retain the original overlay and parent."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialModels",
+      "supersedes_target_sha256": "0c36a7dc0749bf5158b439fe1cbd0f7e16a5b0d40bdfa2aa5a85a595bea1e696"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/block/material/stone_crystal_ore_base.png",
+      "target_sha256": "8ed516d45c78bcda2a17b52f0fa4541485d63780a76b59d6645ad40dff51a9c6",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180OreBaseArt.java",
+      "source_sha256": "ddec03f52af5899b99ba47538b3a5e9c192ae3cdd6a1982ca50817db17dead25",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/block/material/stone_crystal_ore_base.png",
+      "transformation": [
+        "Render the original AGY RGB grids through the project PNG encoder, preserving every pixel.",
+        "No vanilla, upstream or third-party image is used as an authoring input."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialArt",
+      "pixel_sha256": "cfa44f6d48521f82e1698c07894416277f5b382f2d60424ca25b8f77259b0981"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/block/material/stone_crystal_ore.json",
+      "target_sha256": "66c77a975b1b6b64685c33089ec3b6edf1222a8aa68339e5d7d8e275303e9e65",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180MaterialModels.java",
+      "source_sha256": "864389a8c60182bd507eb38d1cc38fb817971ad29d2a1798c7e5d14b291fe899",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/block/material/stone_crystal_ore.json",
+      "transformation": [
+        "Switch only the base sprite to the new project texture; retain the original overlay and parent."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialModels",
+      "supersedes_target_sha256": "3e7ad722dd35ec242d356f12100b789a86bb13858d6f8359023d7f285fd6cd96"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/block/material/deepslate_ore_base.png",
+      "target_sha256": "6626e55e3e48d2b88cc1039e8b6c9795c47ee8886cbfc4ff2bbada0dba8a6d99",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180OreBaseArt.java",
+      "source_sha256": "ddec03f52af5899b99ba47538b3a5e9c192ae3cdd6a1982ca50817db17dead25",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/block/material/deepslate_ore_base.png",
+      "transformation": [
+        "Render the original AGY RGB grids through the project PNG encoder, preserving every pixel.",
+        "No vanilla, upstream or third-party image is used as an authoring input."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialArt",
+      "pixel_sha256": "a9937266d13be37b911c7351444255d672dd02c349c3f363573fbb4230354c7e"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/block/material/deepslate_ore.json",
+      "target_sha256": "369e2254bc2cd63d383cd62626585b26dc4cf45d32d033d21db30be47495ebba",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180MaterialModels.java",
+      "source_sha256": "864389a8c60182bd507eb38d1cc38fb817971ad29d2a1798c7e5d14b291fe899",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/block/material/deepslate_ore.json",
+      "transformation": [
+        "Switch only the base sprite to the new project texture; retain the original overlay and parent."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialModels",
+      "supersedes_target_sha256": "9068e5324f07ac4847e9b3ce62826126b8020094e7ba760c311cb2267d28a0e0"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/block/material/deepslate_crystal_ore_base.png",
+      "target_sha256": "78407fbc8673f4ee0f3503c64a09871a0c5246e448bb8c7b91123c466ea09748",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180OreBaseArt.java",
+      "source_sha256": "ddec03f52af5899b99ba47538b3a5e9c192ae3cdd6a1982ca50817db17dead25",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/block/material/deepslate_crystal_ore_base.png",
+      "transformation": [
+        "Render the original AGY RGB grids through the project PNG encoder, preserving every pixel.",
+        "No vanilla, upstream or third-party image is used as an authoring input."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialArt",
+      "pixel_sha256": "f7428f0b18e103aabde09e9573c3d3debcd6324202ed8efed0d6d47461ec6164"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/block/material/deepslate_crystal_ore.json",
+      "target_sha256": "01eda385892f61dcb2b626cd4d601469dd13861d6eb0ca748ac8b4961a8ad294",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w602-ore-art",
+      "source_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180MaterialModels.java",
+      "source_sha256": "864389a8c60182bd507eb38d1cc38fb817971ad29d2a1798c7e5d14b291fe899",
+      "authoring_commit": "893985d2072714885a2b558fcf2465123e6cc63a",
+      "base_commit": "28708acdafe3305fb91a6fb0a56c6826fef955d0",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/block/material/deepslate_crystal_ore.json",
+      "transformation": [
+        "Switch only the base sprite to the new project texture; retain the original overlay and parent."
+      ],
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180MaterialModels",
+      "supersedes_target_sha256": "6062c17a851179ec2b58aff15696feb396a65a7c4f609ac96b920e320f46f56a"
+    }
+  ]
+}
