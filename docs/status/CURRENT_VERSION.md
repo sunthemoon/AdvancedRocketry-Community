@@ -39,6 +39,7 @@ accepted_development_baseline: 55da6a58842762c382edce0a5a842d06bb76ff6e
 runtime_build: 1.20.1-1.8.0-dev
 latest_code_commit: b32a0cb14 (W463 merged, R665: the flight runner's opt-in settled disassembly protocol, with tests; before it W461, R664, the native runner's opt-in exact UNKNOWN expectation; every campaign preparation package is merged, K02 as partial under R667, and the checklists carry every package (W458, R669); scripts, tests and records only, `src/main` equals candidate C6 and stays frozen there, R600). Earlier entries are in the implementation log `docs/work/v1.8.0-implementation-log.md`, section "Commit and hosted regression history (moved 2026-11-10)".
 latest_hosted_regression: run 45195645440 at 60ead06cf passed (W461's and W463's merges and R664, R665); governance run 45195645531 passed. Candidate C6's own run is 44770334930 at `c8fa16e16` (attempt 1). Earlier entries are in the implementation log `docs/work/v1.8.0-implementation-log.md`, section "Commit and hosted regression history (moved 2026-11-10)".
+latest_local_regression: 9a6091e25 on 2026-12-03; clean build, 6766 unit tests, clean runData diff, all 1886 GameTests and log checker passed. Local harness evidence, not a release approval.
 ledger_planned_units: 0
 asset_review_items: 0
 required_gates_approved: none
@@ -98,8 +99,12 @@ in the linked task evidence, not additional owner-packet items.
   Moon prerequisite; I06 stopped at generator placement. Round 22's input
   overlays ([W598](../work/v1.8.0-root-queue/records/W598.md)) were checked
   offline, not qualified on a native replay; G06's exact cause is open.
-  [W600](../work/v1.8.0-root-queue/TASK-W600-ROUND23-BLOCKER-REPRODUCTION.md)
-  scopes targeted native diagnostics before those round-23 rows are retried.
+  [W600](../work/v1.8.0-root-queue/records/W600.md) reproduced all three
+  stops on C6, then passed the same checks on the adjusted prefixes: J14
+  and I08 travel before their protected Moon access, and I06 aims at its
+  intended support block. [W601](../work/v1.8.0-root-queue/TASK-W601-ROUND23-INPUT-REPAIR.md)
+  applies these input corrections to complete successor sessions and retains
+  the restart-parent graph. W600 did not qualify any whole row.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.

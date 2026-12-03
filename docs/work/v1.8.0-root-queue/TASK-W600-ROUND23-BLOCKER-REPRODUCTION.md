@@ -1,6 +1,7 @@
 # W600: isolate the round-23 native stops before the next full queue
 
-Status: **planned**, not dispatched. Root: Codex. Version: v1.8.0.
+Status: **verified at diagnostic scope**; see [W600 results](records/W600.md).
+Root: Codex. Version: v1.8.0.
 Input: frozen candidate C6 and [W597](records/W597.md)'s sealed round 23.
 The round-22 overlay from [W598](records/W598.md) has a separate native
 validation queue; it is not a replacement for the round-23 inputs.
