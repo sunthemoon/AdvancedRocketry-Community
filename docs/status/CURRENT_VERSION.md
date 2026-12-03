@@ -104,15 +104,21 @@ in the linked task evidence, not additional owner-packet items.
   and I08 travel before their protected Moon access, and I06 aims at its
   intended support block. [W601](../work/v1.8.0-root-queue/records/W601.md)
   admitted the repaired full scenarios after fresh native smoke and
-  structural checks. I06 passed placement and charging but stopped at
-  the lens insertion: the newly placed generator blocked the view to the
-  drill. The first side-pose attempt never reached that action because
-  its scene preset was not applied. A fresh attempt with verified presets
-  is running; its restart still needs a verified clean export. J14 and
-  I08 both crossed their former Moon prerequisite, then stopped at the
-  same `mine-130` readback. The I08 retry did not bind the intended
-  presets, so a configuration-matched diagnostic is still required.
-  No whole row, score, or Required Gate changed.
+  structural checks. I06 with verified presets charged to 200,000 FE, but
+  the native side aim hit casing rather than the drill. A short test
+  recovered the crafted generator and opened the drill from the cleared
+  north face with the structure intact. The full charge, operation and
+  physical restart from that route are being tested; the child still
+  needs an exact clean export. J14 and the earlier I08 retry stopped
+  at `mine-130`. On matched Moon presets, a bounded native comparison
+  passed the original air and
+  inventory checks with 0.35-second holds at `mine-130` and `mine-131`
+  only. The full I08 replay with those two changes and its original
+  presets reached 146 of 173 groups. It passed through `mine-137`, then
+  stopped at the generated support check before `mine-138`. The fixture
+  gives a nearby air cell for a separate native check; no clean parent
+  was exported. J14's full replay also remains open. No whole row,
+  score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
