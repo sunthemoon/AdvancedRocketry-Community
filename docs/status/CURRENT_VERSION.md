@@ -117,13 +117,14 @@ in the linked task evidence, not additional owner-packet items.
   reproduced the aluminum-ore air failure at 0.7 seconds and passed the
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
-  the comparison exported no world. The full I08 first restart passed
-  `mine-169` and `mine-170` at the separately measured 0.9 seconds and
-  stopped at `mine-176` (12/146, no export). The subsequent diagnostics
-  passed `mine-176` and `mine-183` at 0.9 seconds. The `mine-188`
-  longer-arm diagnostic stopped earlier, at the original `mine-178`
-  cobblestone stock check (30/67 wire groups); the block was already
-  air. `mine-188` was not reached, and no world was exported. J14's
+  the comparison exported no world. The latest full I08 first restart
+  passed the original `mine-169`, `mine-170`, `mine-176`, `mine-183`
+  and `mine-188` checks at their separately measured 0.9-second holds.
+  It stopped at the Overworld item-input-hatch stock check (35/146)
+  without a clean export or a second restart. The unchanged `mine-178`
+  cobblestone check passed both the latest diagnostic and full replay.
+  Its earlier intermittent stock stop remains open: the failure-only
+  readbacks did not run. J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
