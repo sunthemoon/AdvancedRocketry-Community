@@ -119,11 +119,15 @@ in the linked task evidence, not additional owner-packet items.
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The 146-group child rechecked
   `mine-169` successfully and then stopped at `mine-170` (6/146,
-  no export). J14 passed its raised support and mining through
-  `mine-153`, then stopped at the tin-ore air check in `mine-154`
-  (162/846, no export). Its bounded tin comparison is running; the
-  two later J14 supports remain untested. No whole row, score, or
-  Required Gate changed.
+  no export). A separate matched `mine-170` comparison reproduced the
+  air failure at 0.7 seconds and passed the original checks at 0.9
+  seconds; the complete I08 child still needs replay. J14 passed its
+  raised support and mining through `mine-153`, then
+  stopped at `mine-154` (162/846, no export). Its separate tin
+  comparison reproduced the air failure at 0.7 seconds and passed
+  the original air and inventory checks at 0.9 seconds. The complete
+  J14 parent and its two later supports still need native replay. No
+  whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
