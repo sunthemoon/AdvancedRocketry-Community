@@ -118,15 +118,19 @@ in the linked task evidence, not additional owner-packet items.
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The latest full I08 first restart
-  passed the earlier mining checks, the guarded `mine-178` pickup,
-  and the Overworld hatch harvest and opening with the original
-  stock assertions. It stopped at the placement precondition
-  (37/146), before the right click. The server read the player one
-  block below the authored aim. A scoped native trial then placed
-  the hatch from the grounded aim at the existing blast brick and
-  passed both original postconditions. The placement correction
-  has not yet run in the full first restart. There is no clean
-  export or second restart.
+  passed the earlier mining checks, the guarded `mine-178` pickup
+  and the Overworld input-hatch harvest, opening and placement
+  with the original stock and placed-block assertions. The output
+  hatch also passed harvest and opening. Its placement stopped at
+  the precondition (40/146), before the right click, with the
+  player again one block below the authored aim. The placement
+  diagnostic stopped earlier at the original harvest stock
+  check. A fresh diagnostic then collected the loose output
+  hatch with a guarded approach and placed it with both
+  original postconditions. The full first restart with both
+  output-hatch corrections has started. Its result and clean
+  export have not been verified, and the second restart has
+  not started.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
