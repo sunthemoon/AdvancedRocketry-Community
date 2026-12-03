@@ -110,16 +110,15 @@ in the linked task evidence, not additional owner-packet items.
   loaded while the observer captured the visible Overworld beam.
   The server recorded nine mined cells and nine output items, and
   subsequent layer progress during capture. This is not whole-row
-  or authenticated V2 coverage. On the Moon, the full I08 replay
-  passed the raised support and `mine-138`, then stopped at
-  `mine-163` (171/173, no export). Both short cases reproduced that stop.
-  The native observer was grounded with the diamond pickaxe and
-  F3 confirmed the requested aluminum ore. The matched 0.9-second
-  hold passed 45/45 without supplying a restart world; the new full
-  parent with that sole adjustment is running. J14's full quarry and
-  first restart consumer are structurally admitted with only the two
-  proven shovel holds; its replay has not started. No whole row,
-  score, or Required Gate changed.
+  or authenticated V2 coverage. On the Moon, the full I08 parent
+  passed 173/173 groups, including the raised support and the original
+  air and stock checks at `mine-163` with the verified 0.9-second
+  hold. The first restart used its exact 78-file export but stopped
+  before `mine-164`: the generated support position is stone. The
+  clean parent remains intact and the child exported nothing. The
+  higher support is modeled, not tested. J14's separately admitted
+  full quarry has joined and started Moon mining with its two proven
+  shovel holds. No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
