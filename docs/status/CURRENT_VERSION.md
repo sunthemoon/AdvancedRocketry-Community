@@ -106,10 +106,13 @@ in the linked task evidence, not additional owner-packet items.
   admitted the repaired full scenarios after fresh native smoke and
   structural checks. I06 passed placement and charging but stopped at
   the lens insertion: the newly placed generator blocked the view to the
-  drill. I08 timed out before joining; the original scenario did not run.
-  J14 passed the repaired Moon prerequisite and continues mining. No
-  restart child can run without its own parent's clean export. No whole
-  row, score, or Required Gate changed.
+  drill. The first side-pose attempt never reached that action because
+  its scene preset was not applied. A fresh attempt with verified presets
+  is running; its restart still needs a verified clean export. J14 and
+  I08 both crossed their former Moon prerequisite, then stopped at the
+  same `mine-130` readback. The I08 retry did not bind the intended
+  presets, so a configuration-matched diagnostic is still required.
+  No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
