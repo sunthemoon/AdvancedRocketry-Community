@@ -123,10 +123,13 @@ in the linked task evidence, not additional owner-packet items.
   stopped at `g291`: the iron input was placed, but the click aimed
   at the lever's support and the press did not consume the input.
   A focused replay encountered a missed drop at `mine-181`. The
-  current focused run passed the original stock check after walking
+  passing focused run verified the original stock check after walking
   the side lane; in that run the drop was already collected before
-  the walk. Activation at `g291` remains unverified. The original parent
-  is intact; no clean export or second restart was verified.
+  the walk. In the same focused run, the grounded `g291` activation
+  consumed the iron input, collected four plates and reset the lever.
+  A full replay with both measured corrections is running. The
+  original parent is intact; no clean export or second restart was
+  verified.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
