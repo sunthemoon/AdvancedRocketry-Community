@@ -110,16 +110,14 @@ in the linked task evidence, not additional owner-packet items.
   server reported one paid physical layer with nine mined cells and
   nine output items. The child stopped at 5/6: when the only player
   moved to the target, the remote controller unloaded and the required
-  beam capture did not run. With matched Moon presets, `mine-130` and
-  `mine-131` passed the original air
-  and stock checks using 0.35-second holds. The first corrected I08 full
-  run stopped at a generated support before `mine-138`. An independent
-  native comparison passed the support and original mining checks when
-  the support moved to an air cell three blocks higher, without covering
-  the turf. The full replay passed `mine-138` and reached 171/173 groups,
-  stopping at the aluminum ore readback in `mine-163`. It did not export
-  a parent. A short matched control has joined; the read-only
-  pre-click comparison and its outcome are still open. J14's full quarry and
+  beam capture did not run. The two-client successor has started a new
+  parent; its restart keeps a non-op player near the controller and
+  preserves the original beam checks. On the Moon, the full I08 replay
+  passed the raised support and `mine-138`, then stopped at
+  `mine-163` (171/173, no export). Both short cases reproduced that stop.
+  The native observer was grounded with the diamond pickaxe and
+  F3 confirmed the requested aluminum ore. The admitted 0.9-second
+  hold comparison has not run. J14's full quarry and
   first restart consumer are structurally admitted with only the two
   proven shovel holds; its replay has not started. No whole row,
   score, or Required Gate changed.
