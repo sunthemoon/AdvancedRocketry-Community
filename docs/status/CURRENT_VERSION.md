@@ -126,9 +126,10 @@ in the linked task evidence, not additional owner-packet items.
   runs but does not put it at the required cell, stopping at
   56/146. The saved source and native player readback support
   an offset aim candidate that clears the precision assembler.
-  A scoped native trial has started with that candidate and the
-  original follow-up fueling request. There is no clean export
-  or second restart.
+  The scoped native trial stopped earlier at the `mine-191`
+  inventory assertion even though the cobblestone was mined.
+  The offset placement and its follow-up fueling remain
+  unverified. There is no clean export or second restart.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
