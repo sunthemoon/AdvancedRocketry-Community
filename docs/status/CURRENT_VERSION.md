@@ -118,23 +118,20 @@ in the linked task evidence, not additional owner-packet items.
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The latest full I08 first restart
-  passed the earlier mining checks, the guarded `mine-178` pickup
-  and both Overworld hatches' harvest, opening and placement,
-  with the original stock and placed-block assertions. The
-  first combustion generator's placement and fueling also pass
-  in the full replay. The second generator's placement click
-  runs but does not put it at the required cell, stopping at
-  56/146. The saved source and native player readback support
-  an offset aim candidate that clears the precision assembler.
-  The scoped native trial stopped earlier at the `mine-191`
-  inventory assertion even though the cobblestone was mined.
-  The matched trial passes that stock check and proves the
-  offset placement including north-facing orientation. A
-  corrected-menu-target trial also passes the original fuel
-  inventory assertion and reads back active burn and energy
-  at the placed generator. The full replay now includes these
-  corrections and the safe approach at `mine-191`. It has
-  started; no clean export or second restart is verified.
+  passed the earlier mining checks and stopped at 35/146 on the
+  original Overworld item input hatch harvest stock check. The
+  failure frame shows the input hatch still under the crosshair.
+  A previous full replay proved the first generator's placement and
+  fueling; a separate diagnostic proved the second generator's
+  placement, original fuel inventory check, active burn and stored
+  energy. The latest full replay did not reach either generator.
+  A scoped run verifies that horizontal mining removes the input
+  hatch without breaking the output hatch. The server finds the loose
+  input hatch off to one side; the original inventory check still
+  fails. A matched run passes the original inventory check and a
+  guarded walk, though the hatch was already collected before walking.
+  A full replay with the measured harvest inputs is running. Neither
+  a clean export nor a second restart has been verified.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
