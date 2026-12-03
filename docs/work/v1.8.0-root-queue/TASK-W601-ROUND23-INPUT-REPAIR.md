@@ -1,6 +1,7 @@
 # W601: restore the stopped round-23 session chains
 
-Status: **planned**, not dispatched. Root: Codex. Version: v1.8.0.
+Status: **in progress**. Root: Codex. Version: v1.8.0.
+Execution and evidence: [W601 record](records/W601.md).
 Depends on [W600](records/W600.md) and the sealed [W597 round](records/W597.md).
 Keep C6 frozen. Write only in a fresh external successor-input package and
 the assigned task record. Use a dedicated worktree for any tracked test-tool

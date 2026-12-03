@@ -102,9 +102,14 @@ in the linked task evidence, not additional owner-packet items.
   [W600](../work/v1.8.0-root-queue/records/W600.md) reproduced all three
   stops on C6, then passed the same checks on the adjusted prefixes: J14
   and I08 travel before their protected Moon access, and I06 aims at its
-  intended support block. [W601](../work/v1.8.0-root-queue/TASK-W601-ROUND23-INPUT-REPAIR.md)
-  applies these input corrections to complete successor sessions and retains
-  the restart-parent graph. W600 did not qualify any whole row.
+  intended support block. [W601](../work/v1.8.0-root-queue/records/W601.md)
+  admitted the repaired full scenarios after fresh native smoke and
+  structural checks. I06 passed placement and charging but stopped at
+  the lens insertion: the newly placed generator blocked the view to the
+  drill. I08 timed out before joining; the original scenario did not run.
+  J14 passed the repaired Moon prerequisite and continues mining. No
+  restart child can run without its own parent's clean export. No whole
+  row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
