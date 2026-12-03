@@ -120,17 +120,15 @@ in the linked task evidence, not additional owner-packet items.
   the comparison exported no world. The latest full I08 first restart
   passed the earlier mining checks, the guarded `mine-178` pickup
   and both Overworld hatches' harvest, opening and placement,
-  with the original stock and placed-block assertions. It
-  stopped after the generator place click (47/146): the
-  combustion generator was not at its required destination.
-  A scoped diagnostic then placed it at the right cell, with
-  both original postconditions and the intended north-facing
-  state. The unchanged fueling step hit blast brick instead
-  of opening the generator menu. The corrected-target diagnostic
-  passes both the placement and the original fueling check; the
-  server readback shows the generator burning and storing energy.
-  The full first restart with both generator corrections has
-  started. There is no verified clean export or second restart.
+  with the original stock and placed-block assertions. The
+  first combustion generator's placement and fueling also pass
+  in the full replay. The second generator's placement click
+  runs but does not put it at the required cell, stopping at
+  56/146. The saved source and native player readback support
+  an offset aim candidate that clears the precision assembler.
+  A scoped native trial has started with that candidate and the
+  original follow-up fueling request. There is no clean export
+  or second restart.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
