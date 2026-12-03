@@ -113,12 +113,14 @@ in the linked task evidence, not additional owner-packet items.
   or authenticated V2 coverage. On the Moon, the full I08 parent
   passed 173/173 groups, including the raised support and the original
   air and stock checks at `mine-163` with the verified 0.9-second
-  hold. The first restart used its exact 78-file export but stopped
-  before `mine-164`: the generated support position is stone. The
-  clean parent remains intact and the child exported nothing. The
-  higher support is modeled, not tested. J14's separately admitted
-  full quarry has joined and started Moon mining with its two proven
-  shovel holds. No whole row, score, or Required Gate changed.
+  hold. Its first restart passed the raised support and five original
+  mining groups, then stopped at the aluminum-ore air assertion in
+  `mine-169`; there is no child export and the exact parent is intact.
+  J14 passed the original `mine-130` and `mine-131` assertions, then
+  stopped before `mine-148` (156/846, no export) at an occupied support.
+  A new full J14 replay is running with three height-only generated
+  support adjustments from the independent fixture audit. No whole
+  row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
