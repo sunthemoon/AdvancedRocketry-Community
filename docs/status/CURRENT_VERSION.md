@@ -117,21 +117,13 @@ in the linked task evidence, not additional owner-packet items.
   reproduced the aluminum-ore air failure at 0.7 seconds and passed the
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
-  the comparison exported no world. The latest full I08 first restart
-  passed the earlier mining checks and stopped at 35/146 on the
-  original Overworld item input hatch harvest stock check. The
-  failure frame shows the input hatch still under the crosshair.
-  A previous full replay proved the first generator's placement and
-  fueling; a separate diagnostic proved the second generator's
-  placement, original fuel inventory check, active burn and stored
-  energy. The latest full replay did not reach either generator.
-  A scoped run verifies that horizontal mining removes the input
-  hatch without breaking the output hatch. The server finds the loose
-  input hatch off to one side; the original inventory check still
-  fails. A matched run passes the original inventory check and a
-  guarded walk, though the hatch was already collected before walking.
-  A full replay with the measured harvest inputs is running. Neither
-  a clean export nor a second restart has been verified.
+  the comparison exported no world. The running full I08 first restart
+  has verified the first 59/146 groups, including the original item
+  input hatch harvest stock check and both combustion generators'
+  placement and fuel inventory checks. Horizontal mining leaves the
+  lower output hatch intact. The hatch was already collected before
+  the guarded walk; no recovery of a distant drop was demonstrated.
+  Neither a clean export nor a second restart has been verified.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
