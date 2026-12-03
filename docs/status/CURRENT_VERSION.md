@@ -118,12 +118,13 @@ in the linked task evidence, not additional owner-packet items.
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The latest full I08 first restart
-  passed 52/146 groups and stopped before the press at the copper coil
-  stock check. A matched single-stack trial filled the complete ring,
-  produced a coil and passed both original stock checks. The separate
-  grounded press trial passed its original checks without switching
-  the lever. A full replay is running with both measured inputs;
-  no clean export or second restart was verified.
+  passed 65/146 groups, including the measured copper coil craft and
+  the grounded press placement in the same run. It stopped at the
+  unloaded-chunk guard before either gallery floor was written. A
+  matched trial passed both original fills after bounded arrival and
+  load checks, then restored the press-bed pose and stock. A full
+  replay with that schedule is running; no clean export or second
+  restart was verified.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
