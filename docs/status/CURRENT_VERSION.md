@@ -117,13 +117,14 @@ in the linked task evidence, not additional owner-packet items.
   reproduced the aluminum-ore air failure at 0.7 seconds and passed the
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
-  the comparison exported no world. The running full I08 first restart
-  has verified the first 59/146 groups, including the original item
-  input hatch harvest stock check and both combustion generators'
-  placement and fuel inventory checks. Horizontal mining leaves the
-  lower output hatch intact. The hatch was already collected before
-  the guarded walk; no recovery of a distant drop was demonstrated.
-  Neither a clean export nor a second restart has been verified.
+  the comparison exported no world. The latest full I08 first restart
+  passed 63/146 groups, including both combustion generators'
+  placement and fuel checks and the original item input hatch harvest.
+  It stopped at the small plate press placement check. The server
+  measured the player below the intended stance before the click and
+  later disconnected the client for floating. A grounded placement
+  candidate has been checked against the saved fixture but not tested
+  natively. No clean export or second restart was verified.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
