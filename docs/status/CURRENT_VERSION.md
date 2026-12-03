@@ -118,15 +118,15 @@ in the linked task evidence, not additional owner-packet items.
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The latest full I08 first restart
-  passed the original `mine-169`, `mine-170`, `mine-176`, `mine-183`
-  and `mine-188` checks at their separately measured 0.9-second holds.
-  It stopped at the Overworld item-input-hatch stock check (35/146)
-  without a clean export or a second restart. Native F3 and server
-  readbacks confirm correct aim and the hatch still present after
-  the original 1.05-second press. The longer trial did not reach
-  the hatch: the earlier `mine-178` stock stop recurred, and the
-  server found one collectible loose cobblestone while slot 10 was
-  one short. A physical collection step needs native verification.
+  passed the earlier mining checks, the guarded `mine-178` pickup,
+  and the Overworld hatch harvest and opening with the original
+  stock assertions. It stopped at the placement precondition
+  (37/146), before the right click. The server read the player one
+  block below the authored aim. A scoped native trial then placed
+  the hatch from the grounded aim at the existing blast brick and
+  passed both original postconditions. The placement correction
+  has not yet run in the full first restart. There is no clean
+  export or second restart.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
