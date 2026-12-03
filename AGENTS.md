@@ -261,7 +261,7 @@ Codex 不得自行把版本标记为通过；只能生成证据并建议人工�
 
 ## 11. 多代理协作
 
-- 多个代理（如 Codex、Claude）可在同一仓库协作，目的是获得独立观点：一个代理的
+- 多个代理（如 Codex、Claude、Antigravity CLI）可在同一仓库协作，目的是获得独立观点：一个代理的
   实现或记录由另一个代理独立审查，审查者只读、在自己的 Temp 目录工作并复跑关键检查。
 - 开始写入前检查 `git status`、`git worktree list` 和正在运行的其他代理。存在他人
   未提交的工作时，不得修改、暂存、提交、删除或接手，先请所有者分配。
@@ -272,7 +272,7 @@ Codex 不得自行把版本标记为通过；只能生成证据并建议人工�
 
 ## 12. 代理间命令行派活与追问
 
-Codex 和 Claude 可以直接调用对方的无界面命令行来派活和追问，不需要所有者转述会话。
+Root 可以通过 Codex、Claude 或 Antigravity CLI 的无界面命令派活和追问，不需要所有者转述会话。
 派活、追问、分叉命令和返回字段于 2026-10-08 在本机实际运行验证（Claude Code 2.1.292，
 codex-cli 0.160.1）；`--allowedTools`、`--add-dir` 和 `workspace-write` 只核对了帮助文本。
 
@@ -326,45 +326,68 @@ codex exec --json -s read-only -C <分配的目录> -o <输出文件> \
   `resume` 没有 `-C` 和 `-s` 选项，沙箱用 `-c sandbox_mode=...` 显式指定。
 - 沿用已有会话的上下文另开会话：`codex exec fork <thread_id> "<提示词>"`。
 
-## 13. Root 与简化流程（2026-10-11 起）
+### 12.3 Root 使用 Antigravity CLI（`agy`）
 
-所有者于 2026-10-11 在 Claude Code 交互会话中决定由 Claude 接任 Root，原话依次为：
+先用 `agy --version`、`agy --help` 核对本机参数；需指定模型时用 `agy models` 查询可用名称。
+无头模式复用本机登录状态；未认证时不要在后台等待或处理凭据，由账户所有者在交互式
+`agy` 中登录后再用。用法见 Google 的 [无头模式](https://antigravity.google/docs/cli/headless/)、
+[CLI 参数](https://antigravity.google/docs/cli/reference/)和
+[权限设置](https://antigravity.google/docs/permissions?tab=cli)。
 
-1. "考虑root换人，我安排codex完成手动工作，记录情况然后 由你确认进度后主导 可以并发多个codex以加块推进mod开发进度"
-2. "授权范围全部，提及的这些都由你处理 root 相关启动 流程需要简化"
-3. "完成后可以并发处理bug等等问题，但是如果进度没有完成，那么还是会被卡进程，所以考虑优先推进进度"
+先用于独立审核、失败归因和测试设计。只传任务所需的脱敏摘要或隔离目录里的副本；
+不得传凭据、真实账号/UUID、完整存档或未经检查的日志。最小权限、单轮文本审核示例
+（PowerShell；从隔离目录运行，`$profilePath` 指向本次任务的临时配置，`$brief` 是脱敏文本，
+`$model` 取自本机 `agy models`）：
 
-前任 Root 的交接记录是 `docs/work/v1.8.0-session-handoff-20261008.md` 中 2026-10-11 的快照
-（提交 `0fcd67b4`）。本节与前文或其他记录冲突时，以本节为准。
+```powershell
+@'
+{"toolPermission":"strict","enableTerminalSandbox":true,"permissions":{"deny":["command(*)","unsandboxed(*)","read_file(*)","write_file(*)","read_url(*)","mcp(*)"]}}
+'@ | Set-Content -LiteralPath $profilePath -Encoding utf8NoBOM
+agy --mode plan --sandbox --settings $profilePath --model $model -p $brief --output-format json --print-timeout 2m 1> agy-result.json 2> agy-stderr.log
+$agyExit = $LASTEXITCODE
+```
 
-- **Root（Claude）**：维护任务队列，派活，审核实际 diff，复跑定向测试，合入共享分支并正常
+- 保存退出码、标准错误及 JSON 的 `conversation_id`、`status`、`response` 和失败时的 `error`；
+  `stream-json` 用于持续观察，须等终止的 `result` 事件。退出码 0 或 `SUCCESS` 都不能
+  证明权限申请成功、测试实际执行或验收通过，Root 还须核对命令、日志及产物。
+- 追问使用 `--conversation <conversation_id>`，不要用 `--continue` 猜会话。新任务开新会话。
+  本机 `agy 1.5.22` 的 `--settings` 仅覆盖本次运行；该版本会提示 `--disable-slash-commands`
+  使 `--mode plan` 无效，不把两者组合成只读配置。
+- 计划模式不是写保护，终端沙箱在不可用的机器上不会提供隔离。需执行命令或写入时另发 TASK，
+  只在独立 worktree 内按本次任务的精确权限运行；隔离或权限无法确认就仅返回建议。
+  禁用 `--dangerously-skip-permissions`；禁止再派活、修改封存证据或中央文件、合并、推送、
+  使用所有者账号或自行启动占用桌面的测试。Root 复核差异和关键测试，并按同一机器锁安排重任务。
+
+## 13. Root 与简化流程（2026-12-03 起由 Codex 主责）
+
+所有者于 2026-12-03 在 Codex 交互会话中决定：“agents.md中可以将主要负责人重新调回codex,遇到问题都由你决策”。
+这取代 2026-10-11 起由 Claude 担任 Root 的安排（历史授权见 `bd3656d5d` 中本文件的第 13 节
+及 [当时的交接](docs/work/v1.8.0-session-handoff-20261008.md)）。历史证据中的 Root 名称保持不变。
+
+- **Root（Codex）**：决定 v1.8 测试顺序、失败处置、修复安排和证据是否足以合入；维护任务队列，
+  可以直接测试，不必等待 Claude 恢复额度。审核实际 diff，复跑定向测试，合入开发共享分支并正常
   推送，维护状态文件和台账，可以运行 JVM、Gradle 和 GameTest。打标签、合入 main、强制推送
-  和标记版本或 Gate 通过，仍由所有者决定。
-- **实现者（Codex 工作会话）**：
+  、发布和标记版本或 Gate 通过，仍由所有者决定。第 5 节的规定不变。
+- **实现者（Codex、Claude 或 `agy`）**：
   - 每个任务开一个新会话，使用一个 worktree 和一个分支，用
-    `codex exec --json -s danger-full-access -C <worktree> -o <输出文件> "<提示词>"` 启动；
+    第 12 节中对应客户端的入口启动；
   - 只修改 TASK 列出的范围，提交到自己的本地分支；
   - 不推送，不合入共享分支，不再向其他代理派活。
   - 本机的 `workspace-write` 沙箱在启动任何命令前就失败
     （`CryptUnprotectData failed: 2148073483`，2026-10-11 实测）。所有者在同日的会话中
     选择了"完全访问加防护"，即与其日常 Codex 配置相同。防护措施：
     - 每个实现者只在自己的 worktree 中工作；
-    - Root 在每次运行结束后检查共享工作区和其他 worktree 的 `git status`，
-      并撤销超出范围的改动；
+    - Root 在每次运行结束后检查共享工作区和其他 worktree 的 `git status`；
+      对非本任务、归属不明的改动先隔离报告，不自动撤销；
     - 推送和合入只由 Root 进行。
 
     第 12.2 节对沙箱的要求，在此范围内由本条取代。
-  - **Codex 与 Claude 混合（2026-10-12 起）**：
-    - 起因：所有者配置的中转服务 `sub2.maybe404.win` 在多个 Codex 会话并发时，
-      反复返回 `502 Bad Gateway` 和 `Upstream request failed`。
-    - 所有者在 Claude Code 会话中选择了"Codex + Claude 混合"：
-      - 同时最多两个 Codex 会话，重连次数提高到 10；
-      - 另由一到两个无界面 Claude 会话（`claude -p`，走所有者的 Claude 账户）承担
-        实现或审核。
-    - 独立审核优先由与实现者不同的一方完成。
-    - 所有会话都用 `D:/GitHub/ARCE-Task-Evidence/root-queue/launch_worker.ps1` 以独立
-      进程启动（WMI `Win32_Process.Create`），关闭 Root 会话不会中断它们。
-    - 被中断的会话用 `codex exec resume` 在原会话中继续，属于本节允许的例外。
+    只在本机满足上述约束的 Codex 实现任务中，才可用
+    `codex exec --json -s danger-full-access -C <worktree> -o <输出文件> "<提示词>"`；不适用于 `agy`。
+  - 独立审核优先由与实现者不同的会话执行。Claude 的额度不足时切换到可用的审核者，
+    不把后台等待退出当成交付；先检查工作分支、报告、工具终止状态和原始证据。
+  - 长任务用本机已核对的隐藏窗口入口独立启动，记录 PID、超时和退出状态；
+    不假定历史 `launch_worker.ps1` 支持 `agy`，须先检查实际入口。
 - **普通切片的流程**：
   1. Root 写 TASK，写明目标、写入范围、验收测试和不做的事；
   2. 实现者实现，跑定向测试，提交；
@@ -378,11 +401,12 @@ codex exec --json -s read-only -C <分配的目录> -o <输出文件> \
 - **中央文件**：TASK 可以允许实现者在注册类、语言文件和数据生成入口追加本切片的条目，
   合并冲突由 Root 解决。状态文件、台账、构建脚本和工作流只由 Root 修改。
 - **本机资源**：
-  - 通常最多同时运行三个实现者；关键路径上的修复任务可以临时作为第四个。每个实现者
-    自行运行编译和定向单元测试。
+  - 同时最多两个 Codex 会话；通常最多三个实现者，关键路径上的修复任务可以临时作为第四个。
+    每个实现者自行运行编译和定向单元测试。
   - 完整 GameTest、runData、完整构建和原生服务器同一时间只运行一个，用机器锁
     `D:/GitHub/ARCE-Task-Evidence/locks/heavy-jvm` 串行（做法见
     `docs/work/v1.8.0-root-queue/WORKER-RULES.md`）。
   - 合入后的完整回归以托管 CI 为准。
-- **优先级**：先推进 v1.8 的内容进度；bug 修复只在不拖慢进度时并行。
+- **优先级**：先推进 v1.8 测试与问题归因。固定候选的重复失败先验证修正输入或独立小样，
+  不盲重跑整轮；候选修复、视觉复核与发布批准分别留证。
 - 第 5 节的规定不变：不删测试、不放宽断言，豁免必须写 ADR。

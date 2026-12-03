@@ -31,7 +31,7 @@ active_development_version: v1.8.0
 active_development_branch: codex/v1.8.0-classic-content
 status: IN_PROGRESS
 phase: IMPLEMENTING
-root: Claude (AGENTS.md section 13, since 2026-10-11)
+root: Codex (AGENTS.md section 13, since 2026-12-03)
 task_queue: docs/work/v1.8.0-root-queue/QUEUE.md
 completion_plan: docs/status/COMPLETION-PLAN.md
 development_log: docs/work/v1.8.0-implementation-log.md
@@ -42,7 +42,7 @@ latest_hosted_regression: run 45195645440 at 60ead06cf passed (W461's and W463's
 ledger_planned_units: 0
 asset_review_items: 0
 required_gates_approved: none
-last_updated: 2026-11-25
+last_updated: 2026-12-03
 ```
 
 ## Current state
@@ -92,6 +92,14 @@ in the linked task evidence, not additional owner-packet items.
   delegation. The bay, the cargo loading/unloading switches for items and fluids, and the separate
   fuel loader stay off in v1.8 (R682); the final real-client/reference-node campaign, remaining
   evidence, P11 and release documentation are still required, and no Required Gate is approved.
+- **Latest campaign execution.** Round 23 is sealed with stopped rows, not
+  passed. [W597](../work/v1.8.0-root-queue/records/W597.md) records seven native
+  attempts and 102 selected sessions not run. J14 and I08 stopped at their
+  Moon prerequisite; I06 stopped at generator placement. Round 22's input
+  overlays ([W598](../work/v1.8.0-root-queue/records/W598.md)) were checked
+  offline, not qualified on a native replay; G06's exact cause is open.
+  [W600](../work/v1.8.0-root-queue/TASK-W600-ROUND23-BLOCKER-REPRODUCTION.md)
+  scopes targeted native diagnostics before those round-23 rows are retried.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
 the artifact audit, two clean-tree `runData` runs, every GameTest and the GameTest log checker.
@@ -157,12 +165,14 @@ restart or real client; those need their own evidence.
   ([W488](../work/v1.8.0-root-queue/records/W488.md), R713) reached 23 of its 34 rows in 107 native sessions, and round 07
   ([W492](../work/v1.8.0-root-queue/records/W492.md), R731) reached all 17 of its rows in 106 native attempts. After the independent visual
   judgments of the frames ([W482](../work/v1.8.0-root-queue/records/W482.md), [W485](../work/v1.8.0-root-queue/records/W485.md), [W490](../work/v1.8.0-root-queue/records/W490.md),
-  [W505](../work/v1.8.0-root-queue/records/W505.md), [W514](../work/v1.8.0-root-queue/records/W514.md), [W526](../work/v1.8.0-root-queue/records/W526.md), [W528](../work/v1.8.0-root-queue/records/W528.md), W564, [W576](../work/v1.8.0-root-queue/records/W576.md), W592; R703 to R765, R773, R830, R832, R838, R849, R892), and taking each row's latest round, the 394 steps score 111 PASS, 9 FAIL,
-  28 STILL_PENDING (a frame, readback or record to recapture, or a required display cell not yet captured), 167 NOT_RUN
+  [W505](../work/v1.8.0-root-queue/records/W505.md), [W514](../work/v1.8.0-root-queue/records/W514.md), [W526](../work/v1.8.0-root-queue/records/W526.md), [W528](../work/v1.8.0-root-queue/records/W528.md), W564, [W576](../work/v1.8.0-root-queue/records/W576.md), W592, [W599](../work/v1.8.0-root-queue/records/W599.md); R703 to R765, R773, R830, R832, R838, R849, R892, R909), the 394 steps score 111 PASS, 10 FAIL,
+  27 STILL_PENDING (a frame, readback or record to recapture, or a required display cell not yet captured), 167 NOT_RUN
   and 79 NOT_COVERED (41 need
   the owner's account in attach mode, 15 a human listener, 12 two signed-in clients, 4 the
   second GPU, 2 the reference node and 1 the owner's own play, and 4 cannot be reached on C6: D03's
-  rejected-provider steps and J18's callback controls). D04 is the first row whose every step passes: W564's independent judgment passed its restart frames and Root's run of W534's comparator found both restart pairs within their bounds (R830, R832). W573 traced round 13's two readback failures, A02 step 9 and E01 step 3, to round 13's own inputs, so they stay NOT_RUN. It also found that C6's fuel loader is not tagged as pickaxe-mineable, finding candidate F-W573-01 (R838). W576's judgment of round 13 passed nine more A02 steps and failed C04 step 7, whose hull is drawn beside the formed structure like step 1's (R849). Four failures are product findings F-W482-01 to F-W482-04, among them
+  rejected-provider steps and J18's callback controls). W599 converted A13 step 5 from STILL_PENDING to
+  FAIL after confirming W487 P07 at windowed scale 3 in both languages on C6. Its existing unmerged fix
+  still needs native recaptures. D04 is the first row whose every step passes: W564's independent judgment passed its restart frames and Root's run of W534's comparator found both restart pairs within their bounds (R830, R832). W573 traced round 13's two readback failures, A02 step 9 and E01 step 3, to round 13's own inputs, so they stay NOT_RUN. It also found that C6's fuel loader is not tagged as pickaxe-mineable, finding candidate F-W573-01 (R838). W576's judgment of round 13 passed nine more A02 steps and failed C04 step 7, whose hull is drawn beside the formed structure like step 1's (R849). Four failures are product findings F-W482-01 to F-W482-04, among them
   the precision assembler's hull drawn beside its structure and a data-pack test body shown as a raw
   identifier; round 06 shows F-W482-02 again. Round 08 adds two visual failures, long strings drawn over the labels beside them (C06 step 6) and the Station Orientation Controller's clipped button signs (I08 step 5), and C07 steps 4 and 5, where the precision assembler's second input did not arrive and no operator cause is proved, though [W518](../work/v1.8.0-root-queue/records/W518.md) found a likely race between the operator's posted clicks and the real pointer (R747, R748, R751). [W487](../work/v1.8.0-root-queue/records/W487.md) (R709) traced them and nine more product defects to
   C6's code with fix sketches, and found that all six formed hulls mismatch their redesigned patterns
