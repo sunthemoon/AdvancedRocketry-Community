@@ -117,18 +117,17 @@ in the linked task evidence, not additional owner-packet items.
   reproduced the aluminum-ore air failure at 0.7 seconds and passed the
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
-  the comparison exported no world. The latest finished full I08 first restart
-  passed 125/146 groups. Both copper coils and the grounded press
-  activation, four-plate stock check and lever reset passed in that
-  same run. It stopped at the first arc-furnace input's original
-  inventory assertion (`g295`) before the processing waits.
-  Native diagnostics separated the old ray miss from the continuing
-  refusal at the correctly targeted input hatch. The rear generator
-  occupied arc-furnace clearance: the matched control lost formation,
-  while placing it above the power plug restored formation, downward
-  power, both inputs, and one steel ingot after the original 302 seconds.
-  The corrected full first restart is running from the unchanged
-  parent. It has no terminal export yet; the second restart did not run.
+  the comparison exported no world. I08's scoped native arc test
+  restored formation by placing the rear generator above the plug,
+  then verified downward power, both inputs and one steel ingot
+  after the original 302 seconds. The latest finished full first
+  restart stopped at `g217` (47/146): the new generator placement
+  and item stock checks passed, but a legacy setup command set
+  iron in a cell the furnace requires to be air. The new full
+  replay retains the measured positions and replaces only the
+  two fallback block writes with checks for the real shell and
+  empty interior. It runs from the unchanged parent; there is
+  no terminal first export or second restart yet.
   J14's latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
