@@ -202,7 +202,10 @@ in the linked task evidence, not additional owner-packet items.
   job. The S6 dispatcher now binds that export and both
   original wire payloads, with staging, waits and the
   cross-restart advanced circuit plate check preserved.
-  It refuses the live C6 coordinator; S6 has not run.
+  S6 takes the verified C6 release window and passes native
+  startup on its own W604 source. The saved arc job produces
+  the first steel ingot and the original extraction stock
+  check passes. Its full result and continuation remain open.
   This closes W604's S2–S5 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
@@ -250,8 +253,15 @@ in the linked task evidence, not additional owner-packet items.
   cobblestone and inventory only upon the original post-air
   `mine-308` or `mine-309` stock failure. Both original
   `mine-54` and `mine-149` requests pass again with the air and
-  stock predicates unchanged. The comparison checkpoint and
-  its arms are still open.
+  stock predicates unchanged. Both original stock checks
+  pass as well; their failure-only observer does not run.
+  The 357-group diagnostic checkpoint passes and exports a
+  temporary world. All three matched arms then pass the
+  original air and stock checks with the same intended
+  moon-turf target at `40 19 34`. Neither changing the
+  hold nor changing the aim was shown necessary. Cleanup
+  removes the diagnostic world; the full J14 export and r17
+  source still remain open.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
