@@ -159,46 +159,26 @@ in the linked task evidence, not additional owner-packet items.
   hotbar slot fails the expected item-and-count check. Its actual
   contents were not read. The frozen candidate contains separate
   `solar_panel` and `solar_array_panel` recipes with the same shaped
-  input and different outputs. The confirmed collision needs a
-  separate product fix. S2 supplied no clean export, so its original
-  16-group continuation remains unrun.
-  J14's matched `mine-211` diagnostic reproduces the air-check
-  stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
-  The full retry passes `mine-211`'s original air and inventory
-  assertions, then stops at the next air check, `mine-212`
-  (220/846), without changing the fixture or exporting a restart.
-  The matched `mine-212` control reproduces the original 0.20-second
-  air failure, with the player grounded, holding the intended shovel
-  and aiming at dark moon turf at `36 19 28`. The matched 0.35-second
-  arm passes all 188 wire groups, including the original air and stock
-  assertions at the same aim. The next full replay keeps all 846
-  groups and changes only this one hold. It passes the original
-  `mine-212` air and inventory checks and stops at `mine-213`
-  (221/846), whose original 0.20-second click leaves the block in
-  place. The bounded `mine-213` control reproduces the 0.20-second
-  air stop with verified aim, grounded stance and shovel. The matched
-  0.35-second `mine-213` arm passes both original checks, and the same
-  run passes `mine-220` at its unchanged 0.20 seconds. Only `mine-213`
-  is qualified for a new duration in the full replay. Both compiled
-  846-group variants and the unchanged first restart verify offline.
-  The full retry passes `mine-213`'s original air and stock checks,
-  then stops at `mine-214` (222/846) without exporting a world. The
-  same `mine-214` request and server pose passed in the short window.
-  An offline-qualified diagnostic preserves the preceding 222
-  groups and original 0.20-second hold, and adds only pre-click
-  ground, held-stack and target observations. The first native
-  attempt aborts on an isolated child import before any authored
-  group. With the corrected import, the observation reproduces the
-  original-duration air failure with the verified target, grounded
-  player and diamond shovel. The matched 0.35-second arm passes
-  both original predicates on the same target and pose. Both full
-  replay inputs verify offline with only that one hold changed.
-  Both predecessor-release routes and the full terminal auditor
-  verify offline. The full quarry has started after the actual S2
-  release. Its exact original K16/v2 identity, Moon travel and
-  loaded check pass. The original 352-group r17 restart and its
-  video span are prepared, but require an audited clean full quarry.
-  Neither diagnostic exports a restart.
+  input and different outputs. The separate W604 development branch
+  changes only the array panel's arrangement and passes deterministic
+  generation and the full 1,888-test hosted regression. Its full S2 replay starts
+  from the original 91-file checkpoint, passes both native solar stock
+  predicates and completes all 112 original groups. The clean 94-file
+  W604 export restarts in the original 16-group continuation and its
+  native identity passes; the continuation is still running.
+  This closes the W604 S2 session, not C6 or the whole I08 row.
+
+  J14's full C6 replay passes the original predicates for `mine-211`
+  through `mine-214` with the separately qualified holds, and for
+  `mine-220` with its unchanged hold. It stops at 316/846 groups:
+  the original `mine-308` air check passes, but the stock check fails
+  after the original one-second wait. The immediately preceding stock
+  receipt expects 15 cobblestone in slot 15; this action expects 16.
+  Its actual post-action stock and nearby drops were not read. The
+  unchanged full replay is qualified with a read-only post-failure
+  observation, and its launcher requires the actual released W604
+  window. The original 352-group r17 restart and video remain unrun
+  because there is no clean J14 export.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
