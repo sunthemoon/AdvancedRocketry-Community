@@ -222,16 +222,17 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S10 sessions pass. The representative S9 and the
-  original S10 GUI scale 3 cell each pass 63 authored groups and 140
-  wire requests. The monitoring station menu, same-beacon finder
-  check, empty-chip refusal and final identity pass; both sets of
-  finder frames are visually reviewed. The sixteen remaining machine
-  matrix cells have offline admissions only. The eighteen separate
-  production/presentation successors and the independent S27–S45
-  survey restart chain remain open. See
-  [R1232](../work/v1.8.0-root-queue/records/W601.md#r1232-complete-the-original-s10-gui-scale-3-matrix-cell)
-  and [R1236–R1237](../work/v1.8.0-root-queue/records/W601.md#r1236-admit-all-sixteen-remaining-machine-matrix-cells-offline).
+  disk. W604's S2–S12 sessions pass. The four S9–S12 cells each pass
+  63 authored groups and 140 wire requests. S11's original fullscreen
+  coordinates failed against a windowed client. Its corrected Options
+  test verifies the live 1920×1080 to 2560×1440 mode switch and the
+  return to 1920×1080; the other requests are unchanged. The original
+  Simplified Chinese scale 2 S12 also passes. Fourteen machine matrix
+  cells (S13–S26) remain, including five fullscreen-template cells
+  whose startup mode must be checked. The separate S46–S63
+  production/presentation successors and independent S27–S45 survey
+  restart chain remain open. See
+  [R1240–R1241](../work/v1.8.0-root-queue/records/W601.md#r1240-run-the-original-w604-s11-and-s12-cells-serially).
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -318,11 +319,17 @@ in the linked task evidence, not additional owner-packet items.
   expected 16; other monitored slots match. The adjacent survival
   walk now collects the staged drop in a reconstructed native pocket
   and passes the original stock assertion. The continuous diagnostic
-  with only that added walk starts on the original C6 save and passes
-  identity and the original `mine-149` air and inventory checks. The
-  complete route, `mine-348` diagnosis and r17 remain open. See
-  [R1234](../work/v1.8.0-root-queue/records/W601.md#r1234-verify-the-normal-pickup-in-the-observed-moon-corridor)
-  and [R1235](../work/v1.8.0-root-queue/records/W601.md#r1235-replay-the-original-c6-quarry-with-only-the-verified-pickup-walk).
+  then verifies that same pickup and the unchanged `mine-309` on
+  the original C6 save. At `mine-348`, the diamond shovel starts on
+  the correct block, then the server records an abort four ticks later
+  with no break. The original air check fails and no save is exported.
+  The rehomed clean replay runs from the original fixture without the
+  observer and has passed startup and its first authored baseline.
+  It retains the proved pickup and uses the same-aim 0.35-second
+  `mine-348` hold, with all stock and air assertions unchanged.
+  The full quarry and r17 are not yet complete. See
+  [R1238–R1239](../work/v1.8.0-root-queue/records/W601.md#r1238-verify-mine-308-pickup-in-the-continuous-c6-quarry)
+  and [R1242–R1243](../work/v1.8.0-root-queue/records/W601.md#r1242-preserve-the-clean-retrys-pre-java-dispatch-refusal).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
