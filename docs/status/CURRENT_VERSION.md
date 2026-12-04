@@ -160,8 +160,10 @@ in the linked task evidence, not additional owner-packet items.
   groups and changes only this one hold. It passes the original
   `mine-212` air and inventory checks and stops at `mine-213`
   (221/846), whose original 0.20-second click leaves the block in
-  place. The new pose needs its own bounded observation before any
-  adjustment. The fixture is unchanged and no restart is exported.
+  place. A bounded `mine-213` comparison is ready offline. Its
+  conditional longer arm also observes `mine-220` at the original
+  duration without changing the six intervening groups. The fixture
+  is unchanged and no restart or new native comparison is claimed.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
