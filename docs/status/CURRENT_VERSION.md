@@ -202,13 +202,16 @@ in the linked task evidence, not additional owner-packet items.
   job. The S6 dispatcher now binds that export and both
   original wire payloads, with staging, waits and the
   cross-restart advanced circuit plate check preserved.
-  S6 takes the verified C6 release window and passes native
-  startup on its own W604 source. The saved arc job produces
-  the first steel ingot. The live run verifies the first five
-  one-ingot outputs and their original extraction stock checks
-  through 35 groups and 44 wire requests. Its full result
-  and continuation remain open.
-  This closes W604's S2–S5 sessions, not C6 or I08.
+  S6 and its original restart pass on W604: 82 groups and
+  106 wire requests, then six groups and nine wire requests.
+  The arc and press stock predicates pass. The first
+  precision plate is already in the saved machine on exit;
+  the restart reads and extracts it, and preserves exactly
+  one in player slot 11. The 94-file continuation export
+  supplies the second advanced-plate job, still active at
+  49 of 900 ticks, and the original station support for the
+  offline-qualified S7 source. S7 has not run.
+  This closes W604's S2–S6 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -263,12 +266,12 @@ in the linked task evidence, not additional owner-packet items.
   moon-turf target at `40 19 34`. Neither changing the
   hold nor changing the aim was shown necessary. Cleanup
   removes the diagnostic world. The new full 846-group replay
-  is qualified offline on the original K16/v2 fixture with
-  the original `mine-348` aim, hold and predicates. It waits
-  for the W604 S6 chain to release the desktop. The original
-  352-group r17 inputs and clip plan are also qualified offline;
-  the restart still requires a clean export from that full replay.
-  See [R1178](../work/v1.8.0-root-queue/records/W601.md#r1178-qualify-the-full-c6-quarry-replay-and-original-r17).
+  starts after the W604 S6 continuation release and cooldown
+  and passes the 12 native identity operations on its original
+  K16/v2 fixture. `mine-348` retains the original aim, hold and
+  predicates. The original 352-group r17 restart and clip
+  have not run; they still require a clean full J14 export.
+  See [R1185](../work/v1.8.0-root-queue/records/W601.md#r1185-start-the-exact-full-c6-quarry-after-w604).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
