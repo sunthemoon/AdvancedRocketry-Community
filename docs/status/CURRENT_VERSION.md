@@ -126,8 +126,10 @@ in the linked task evidence, not additional owner-packet items.
   iron in a cell the furnace requires to be air. The new full
   replay retains the measured positions and replaces only the
   two fallback block writes with checks for the real shell and
-  empty interior. It runs from the unchanged parent; there is
-  no terminal first export or second restart yet.
+  empty interior. The new run passes both checks, the physical
+  placement, the original stock assertion and the first generator
+  fueling. It is still running from the unchanged parent; there
+  is no terminal first export or second restart yet.
   J14's latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
