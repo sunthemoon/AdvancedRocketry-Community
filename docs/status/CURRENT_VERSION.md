@@ -43,7 +43,7 @@ latest_local_regression: 9a6091e25 on 2026-12-03; clean build, 6766 unit tests, 
 ledger_planned_units: 0
 asset_review_items: 0
 required_gates_approved: none
-last_updated: 2026-12-04
+last_updated: 2026-12-05
 ```
 
 ## Current state
@@ -192,18 +192,17 @@ in the linked task evidence, not additional owner-packet items.
   94-file export. S5 and its continuation pass offline wire
   checks with the original staging and support unchanged; the
   separate S5 dispatcher binds that actual continuation export.
-  After C6's verified release and cooldown, S5 verifies the
-  94-file source and native startup, then passes the original
-  preload support, adjusted same-chunk guard and first arc
-  input predicates. Its first six arc input and output
-  cycles pass the original stock predicates. The S5
-  terminal and continuation remain open. S6's two disabled
-  specs retain the original staging, waits and cross-restart
-  advanced circuit plate check. The packaged recipe and menu
-  slots agree with the authored clicks. Only a verified S5
-  continuation, not the older geometry comparison or C6,
-  can supply the S6 world. This closes W604's S2–S4
-  sessions, not C6 or I08.
+  After C6's verified release and cooldown, S5 completes 86
+  groups and 117 wire requests, with the original press
+  stock and gravity controller crafting and placement
+  checks. Its original four-group/six-wire continuation
+  restarts the exact main save and produces a new verified
+  94-file export. It supplies the qualified S6 world with
+  both persisted station controls and an in-flight steel
+  job. S6's two offline specs retain the original staging,
+  waits and cross-restart advanced circuit plate check.
+  S6 has not run. This closes W604's S2–S5 sessions, not C6
+  or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -244,11 +243,12 @@ in the linked task evidence, not additional owner-packet items.
   control passed; the quieter run did not read actual stock
   or nearby drops. It releases without an export, and none
   of the matched `mine-348` arms ran. The earlier window-check
-  failure remains unexplained. The next C6 package is qualified
-  offline to sample nearby cobblestone and inventory only on
-  the original post-air `mine-308` or `mine-309` stock failure.
-  It preserves the requests and refuses to start while W604
-  S5 or its bound continuation owns the native window.
+  failure remains unexplained. The stock-observed C6 package
+  starts on its own fixture after W604's original S5 continuation
+  releases. It preserves the requests and samples nearby
+  cobblestone and inventory only upon the original post-air
+  `mine-308` or `mine-309` stock failure. The comparison
+  checkpoint and its arms are still open.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
