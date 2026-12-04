@@ -23,8 +23,8 @@ Verify the non-collision and unchanged material costs in the data tests.
 The GameTest must exercise first-match and all-matches lookup in the loaded
 crafting registry, with both complete inputs and exact ordinary outputs.
 Run the v1.8 clean build, deterministic DataGen and GameTest regression on
-the fix branch. The original I08 g90 stock oracle still needs to pass with a
-new, explicitly bound JAR and an input differing only in ingredient placement.
+the fix branch. The original I08 g90 and g99 stock oracles still need to pass
+with a new, explicitly bound JAR and an input differing only in ingredient placement.
 Only a fully clean S2 may supply its original continuation.
 
 For the distinction between the first matching recipe and all matching
@@ -46,3 +46,11 @@ recipes, see [Forge 1.20.1 Recipe Manager](https://docs.minecraftforge.net/en/1.
   conditions intact. `observed-input-overlay/SHA256SUMS.txt` is
   `e91f4e040f49ffdbfe949247f04a8346bb93eb331e60e946e52e931490ffdc3c`.
   The overlay is not yet bound to a native successor run.
+- S2 contains a second array-panel craft at g99. The full overlay also swaps
+  its two placement targets, without changing the stock checks for the
+  second panel and the wafer left over. No observed C6 pass at g99 is implied.
+  `complete-s2-overlay/SHA256SUMS.txt` is
+  `50a0140c79c8ed930f83b0a6cc8fdb2ea19c95cc830e8509de62e64e88e6fef1`.
+- The first `runData` at `65d9c478c` completed but the clean-diff check caught
+  a final newline that the provider does not emit. The generated file now
+  uses the provider's actual output; the failed diff is retained outside Git.
