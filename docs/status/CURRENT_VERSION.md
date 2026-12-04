@@ -43,7 +43,7 @@ latest_local_regression: 9a6091e25 on 2026-12-03; clean build, 6766 unit tests, 
 ledger_planned_units: 0
 asset_review_items: 0
 required_gates_approved: none
-last_updated: 2026-12-03
+last_updated: 2026-12-04
 ```
 
 ## Current state
@@ -120,21 +120,24 @@ in the linked task evidence, not additional owner-packet items.
   the comparison exported no world. I08's scoped native arc test
   restored formation by placing the rear generator above the plug,
   then verified downward power, both inputs and one steel ingot
-  after the original 302 seconds. The latest finished full first
-  restart stopped at `g217` (47/146): the new generator placement
-  and item stock checks passed, but a legacy setup command set
-  iron in a cell the furnace requires to be air. The new full
-  replay retains the measured positions and replaces only the
-  two fallback block writes with checks for the real shell and
-  empty interior. The new run passes both checks, the physical
-  placement, the original stock assertion and the first generator
-  fueling. It is still running from the unchanged parent; there
-  is no terminal first export or second restart yet.
+  after the original 302 seconds. The complete first restart
+  retains the measured positions and replaces the two legacy
+  shell and cavity writes with exact read-only checks. It passes
+  146/146 groups and exports 91 files cleanly from the unchanged
+  parent. Both original steel-output groups pass their slot and
+  stock checks. The unchanged second restart verifies the exact
+  export and reads one steel ingot, then stops at `g316` (1/14):
+  the old aim clicks the brick beneath the output hatch. It makes
+  no second export; the original 91-file export remains intact.
+  The measured-aim retry is running on an exact copy with the
+  original clicks, assertions and waits. It has no terminal result.
   J14's latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
   clean export or first restart. The matched `mine-211` diagnostic
-  has been checked offline only; no new J14 client has run it.
+  and its launcher have passed offline checks. The original-hold
+  control waits for the sealed I08 second restart. No new J14 client
+  has run it.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
