@@ -165,10 +165,15 @@ in the linked task evidence, not additional owner-packet items.
   from the original 91-file checkpoint, passes both native solar stock
   predicates and completes all 112 original groups. The clean 94-file
   W604 export passes all 16 native continuation groups, with the source
-  unchanged and a separate clean export. The original 75-group S3
-  passes offline admission on that export; the pending steel job is
-  present in the saved data, but S3 production has not been tested.
-  This closes W604's S2 sessions, not C6 or the whole I08 row.
+  unchanged and a separate clean export. S3 restarts that export and
+  produces the first steel ingot, but the first extraction stock
+  check stops after the authored camera lands one block lower and
+  aims below the output hatch. The original stop exports nothing.
+  The corrected S3 rerun uses the hatch approach that passed on both
+  sides in the continuation, with all stock predicates unchanged.
+  On the same export it passes the first extraction and both actions
+  of the first input group. The complete S3 result is open. This
+  closes W604's S2 sessions, not C6 or the whole I08 row.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -182,10 +187,12 @@ in the linked task evidence, not additional owner-packet items.
   passes identity, Moon travel, the loaded guard and the unchanged
   `mine-308` air and stock predicates. The failure-only reader does
   not trigger on this repeat; the earlier intermittent stop remains
-  unexplained. A terminal for the full replay is still open. The
-  unchanged 352-group r17 restart and video require a clean J14
-  export. If J14 stops explicitly, the next window can instead run
-  W604 S3 on its own export. See [R1130](../work/v1.8.0-root-queue/records/W601.md#r1130-pass-the-original-mine-308-predicates-on-the-repeated-c6-run).
+  unexplained. The repeat stops at `mine-348` after 356 of 846 groups:
+  the original post-click air predicate fails, so the stock predicate
+  does not run. Offline geometry reaches the turf but does not establish
+  the actual hit or cause. Two isolated diagnostic drafts are unrun.
+  The original 352-group r17 restart and video remain blocked without
+  a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
