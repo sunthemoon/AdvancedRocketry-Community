@@ -125,19 +125,18 @@ in the linked task evidence, not additional owner-packet items.
   shell and cavity writes with exact read-only checks. It passes
   146/146 groups and exports 91 files cleanly from the unchanged
   parent. Both original steel-output groups pass their slot and
-  stock checks. The unchanged second restart verifies the exact
-  export and reads one steel ingot, then stops at `g316` (1/14):
-  the old aim clicks the brick beneath the output hatch. It makes
-  no second export; the original 91-file export remains intact.
-  The measured-aim retry is running on an exact copy with the
-  original clicks, assertions and waits. It has no terminal result.
+  stock checks. The second restart's measured-aim retry passes
+  14/14, including both original steel extractions and the
+  checkpoint. Its 91-file clean export is verified; the first
+  export and stopped-attempt evidence remain intact. Later I08
+  sessions have not been run from this export.
   J14's latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
   clean export or first restart. The matched `mine-211` diagnostic
   and its launcher have passed offline checks. The original-hold
-  control waits for the sealed I08 second restart. No new J14 client
-  has run it.
+  control is running after the sealed I08 second restart;
+  no new J14 terminal result exists.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
