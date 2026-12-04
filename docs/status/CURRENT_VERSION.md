@@ -152,14 +152,14 @@ in the linked task evidence, not additional owner-packet items.
   The original one-group checkpoint restarts that exact export,
   verifies its client identity and save/visual group, and seals the
   clean 91-file S2 input. Its arc and press approaches are checked
-  against that export and the original stock oracles. The S2 overlay
-  passes offline checks. S2 starts from the exact checkpoint export
-  after the released G06 observation and passes client identity and
-  the first original arc output and input checks. The `g38` steel
-  press and reset also pass in the 39-group native prefix, with
-  the original eight-plate stock check and no hand swap. The original
-  16-group continuation verifies offline and still needs a clean
-  S2 export. The S2 terminal and the rest of I08 remain open.
+  against that export and the original stock oracles. The S2 replay
+  verifies arc stocks, the no-swap steel reset and the guarded copper
+  dust swap, then stops at 70/112 groups on an early generated loaded
+  check, before the original travel. It preserves the source and
+  makes no export. The retry passes offline with the same two loaded
+  checks moved after their authored travel, without changing the
+  actual actions or stock checks. It requires the exact J14 release.
+  The 16-group continuation still requires a clean full S2 export.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -179,8 +179,9 @@ in the linked task evidence, not additional owner-packet items.
   run passes `mine-220` at its unchanged 0.20 seconds. Only `mine-213`
   is qualified for a new duration in the full replay. Both compiled
   846-group variants and the unchanged first restart verify offline.
-  The full retry waits for the exact S2 release; the quarry restart
-  remains open.
+  The full retry starts after the actual S2 release and passes client
+  identity on the original fixture. Its terminal and the quarry
+  restart remain open.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
