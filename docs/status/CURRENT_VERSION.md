@@ -152,16 +152,16 @@ in the linked task evidence, not additional owner-packet items.
   The original one-group checkpoint restarts that exact export,
   verifies its client identity and save/visual group, and seals the
   clean 91-file S2 input. Its arc and press approaches are checked
-  against that export and the original stock oracles. The S2 retry
-  passes both repaired loaded-check orders and physically places the
-  item loader and satellite bay, and also passes the aluminum
-  press reset. It stops at 90/112 on the original solar-array
-  after-stock predicate. The failure frame shows the transfer in the
-  client, but does not identify the server-side mismatch. The full
-  replay with failure-only stock sampling has started on the exact
-  original checkpoint and passes identity. It has not reached the
-  sampled failure or supplied a clean export for the original
-  16-group continuation.
+  against that export and the original stock oracles. Both full S2
+  attempts pass the repaired loaded checks and placements but stop at
+  90/112 groups on the original solar-array stock predicate. In the
+  sampled retry, 17 of 18 inspected slots match; only the third
+  hotbar slot fails the expected item-and-count check. Its actual
+  contents were not read. The frozen candidate contains separate
+  `solar_panel` and `solar_array_panel` recipes with the same shaped
+  input and different outputs. The confirmed collision needs a
+  separate product fix. S2 supplied no clean export, so its original
+  16-group continuation remains unrun.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -192,9 +192,13 @@ in the linked task evidence, not additional owner-packet items.
   original-duration air failure with the verified target, grounded
   player and diamond shovel. The matched 0.35-second arm passes
   both original predicates on the same target and pose. Both full
-  replay inputs now verify offline with only that one hold changed;
-  they wait for the released S2 slot. Neither diagnostic exports
-  a restart.
+  replay inputs verify offline with only that one hold changed.
+  Both predecessor-release routes and the full terminal auditor
+  verify offline. The full quarry has started after the actual S2
+  release. Its exact original K16/v2 identity, Moon travel and
+  loaded check pass. The original 352-group r17 restart and its
+  video span are prepared, but require an audited clean full quarry.
+  Neither diagnostic exports a restart.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
