@@ -99,7 +99,9 @@ in the linked task evidence, not additional owner-packet items.
   Moon prerequisite; I06 stopped at generator placement. Round 22's input
   overlays ([W598](../work/v1.8.0-root-queue/records/W598.md)) now have
   offline-qualified replay inputs for 30 original B06, A02, E01
-  and I07 sessions. None has run natively; G06's exact cause is open.
+  and I07 sessions. None has run natively. A separate G06
+  crafting-window observation is prepared offline; the
+  input cause remains open.
   [W600](../work/v1.8.0-root-queue/records/W600.md) reproduced all three
   stops on C6, then passed the same checks on the adjusted prefixes: J14
   and I08 travel before their protected Moon access, and I06 aims at its
