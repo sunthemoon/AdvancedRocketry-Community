@@ -157,10 +157,11 @@ in the linked task evidence, not additional owner-packet items.
   item loader and satellite bay, and also passes the aluminum
   press reset. It stops at 90/112 on the original solar-array
   after-stock predicate. The failure frame shows the transfer in the
-  client, but does not identify the server-side mismatch. The next
-  full input verifies offline with an exact read-only stock sample
-  that runs only after the original failure. S2 has no clean export,
-  so the qualified original 16-group continuation still cannot start.
+  client, but does not identify the server-side mismatch. The full
+  replay with failure-only stock sampling has started on the exact
+  original checkpoint and passes identity. It has not reached the
+  sampled failure or supplied a clean export for the original
+  16-group continuation.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -189,9 +190,11 @@ in the linked task evidence, not additional owner-packet items.
   attempt aborts on an isolated child import before any authored
   group. With the corrected import, the observation reproduces the
   original-duration air failure with the verified target, grounded
-  player and diamond shovel. A matched test has started with only
-  that one click held for 0.35 seconds. Neither diagnostic exports
-  a restart; no new hold is qualified.
+  player and diamond shovel. The matched 0.35-second arm passes
+  both original predicates on the same target and pose. Both full
+  replay inputs now verify offline with only that one hold changed;
+  they wait for the released S2 slot. Neither diagnostic exports
+  a restart.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
