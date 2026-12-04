@@ -152,15 +152,15 @@ in the linked task evidence, not additional owner-packet items.
   The original one-group checkpoint restarts that exact export,
   verifies its client identity and save/visual group, and seals the
   clean 91-file S2 input. Its arc and press approaches are checked
-  against that export and the original stock oracles. The retry
-  starts from the original S1 checkpoint and passes client identity,
-  arc stocks, the no-swap steel reset and the guarded copper dust
-  swap. After the first repaired travel, both loaded checks pass in
-  order and the client places the crafted rocket item loader with
-  the original stock checks (sealed prefix: 72/112 groups).
-  The second repaired location and clean export remain open.
-  The original 16-group continuation launcher verifies its inputs
-  offline and still requires that verified export.
+  against that export and the original stock oracles. The S2 retry
+  passes both repaired loaded-check orders and physically places the
+  item loader and satellite bay, and also passes the aluminum
+  press reset. It stops at 90/112 on the original solar-array
+  after-stock predicate. The failure frame shows the transfer in the
+  client, but does not identify the server-side mismatch. The next
+  full input verifies offline with an exact read-only stock sample
+  that runs only after the original failure. S2 has no clean export,
+  so the qualified original 16-group continuation still cannot start.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -185,9 +185,13 @@ in the linked task evidence, not additional owner-packet items.
   same `mine-214` request and server pose passed in the short window.
   An offline-qualified diagnostic preserves the preceding 222
   groups and original 0.20-second hold, and adds only pre-click
-  ground, held-stack and target observations. It still needs a
-  native run; no new hold is qualified and the quarry restart
-  remains open.
+  ground, held-stack and target observations. The first native
+  attempt aborts on an isolated child import before any authored
+  group. With the corrected import, the observation reproduces the
+  original-duration air failure with the verified target, grounded
+  player and diamond shovel. A matched test has started with only
+  that one click held for 0.35 seconds. Neither diagnostic exports
+  a restart; no new hold is qualified.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
