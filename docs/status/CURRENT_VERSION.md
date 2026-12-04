@@ -212,9 +212,9 @@ in the linked task evidence, not additional owner-packet items.
   49 of 900 ticks, and the original station support for S7.
   S7 starts from that exact export after the verified C6
   release. The original second plate, three press cycles,
-  orientation-controller placement and first arc steel output
-  pass through 41 groups and 58 wire requests. The full S7
-  run and continuation are open.
+  orientation-controller placement and the first five arc
+  steel outputs pass through 73 groups and 98 wire requests.
+  The full S7 run and continuation are open.
   This closes W604's S2–S6 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
@@ -277,12 +277,13 @@ in the linked task evidence, not additional owner-packet items.
   steps, then stops at `mine-302`: the stone becomes air,
   but the original post-action cobblestone stock predicate
   fails. The actual inventory and nearby item were not read.
-  The failure-only corridor reader is validated offline,
-  not yet dispatched. The replay never reaches
-  `mine-348`, exports nothing, and cannot admit the original
+  The unchanged full quarry and r17 inputs are assembled
+  with the failure-only corridor reader in a new sealed lane.
+  Its dispatcher refuses the live S7 chain. The stopped
+  replay never reaches `mine-348`, exports nothing, and cannot admit the original
   352-group r17 restart or clip. See
   [R1189](../work/v1.8.0-root-queue/records/W601.md#r1189-record-the-full-c6-mine-302-stock-stop)
-  and [R1191](../work/v1.8.0-root-queue/records/W601.md#r1191-qualify-the-corridor-stock-reader-without-a-new-attempt).
+  and [R1194](../work/v1.8.0-root-queue/records/W601.md#r1194-admit-the-unchanged-full-corridor-replay-offline).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
