@@ -191,9 +191,9 @@ in the linked task evidence, not additional owner-packet items.
   original continuation also passes and produces a clean
   94-file export. S5 and its continuation pass offline wire
   checks with the original staging and support unchanged; the
-  S5 source verifier accepts that actual continuation export.
-  S5 has not run. This closes W604's S2–S4 sessions, not C6
-  or I08.
+  separate S5 dispatcher binds that actual continuation export.
+  It refuses the live C6 coordinator and has not run either
+  session. This closes W604's S2–S4 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -223,9 +223,12 @@ in the linked task evidence, not additional owner-packet items.
   Escape post, then stops at `mine-149` after 157 groups: the
   click's window/foreground guard fails before either post-click
   predicate runs. There is no export and the three matched arms
-  remain unrun. The quiet retry adds failure-only tracing,
-  receives only W604's released window and passes native
-  startup on the same C6 fixture. Its checkpoint and
+  did not run in that attempt. The quiet retry adds failure-only
+  tracing, receives only W604's released window and uses the
+  same C6 fixture. It passes the identical requests at
+  `mine-54` and `mine-149`, including the original air and
+  inventory predicates. The earlier window-check failure
+  remains unexplained; the quiet run's checkpoint and
   comparison results are still open.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
