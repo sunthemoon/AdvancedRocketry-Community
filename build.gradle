@@ -210,6 +210,18 @@ def supersededSpaceflightItemModels = [
                 'assets/advancedrocketrycommunity/models/item/satellite_cargo_hold.json'
         ] as Set
 ]
+// Use the same exact exclusions for the binary and source artifacts.
+['processResources', 'sourcesJar'].each { taskName ->
+    tasks.named(taskName) {
+        eachFile { details ->
+            supersededSpaceflightItemModels.each { root, paths ->
+                if (details.file.toPath().startsWith(file(root).toPath()) && paths.contains(details.path)) {
+                    details.exclude()
+                }
+            }
+        }
+    }
+}
 // ADR-066 section 7.3 (W49F, closure batches N2 and N3): the v1.8 models bind W49's NEW art and supersede these
 // historical copies, which stay byte-identical with their sealed provenance records.
 def supersededW49Models = [
@@ -339,11 +351,6 @@ tasks.named('processResources') {
             details.exclude()
         }
         supersededK6ItemModels.each { root, paths ->
-            if (details.file.toPath().startsWith(file(root).toPath()) && paths.contains(details.path)) {
-                details.exclude()
-            }
-        }
-        supersededSpaceflightItemModels.each { root, paths ->
             if (details.file.toPath().startsWith(file(root).toPath()) && paths.contains(details.path)) {
                 details.exclude()
             }
