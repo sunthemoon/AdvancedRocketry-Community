@@ -174,14 +174,18 @@ in the linked task evidence, not additional owner-packet items.
   On the same export it passes the first extraction and both actions
   of the first input group and stops after 54 of 75 groups. The
   press block is placed, but the unsupported lever aim lands on the
-  iron support and the original consumption predicate fails. No
-  export or S3 checkpoint runs. The next replay binds the two lever
+  iron support and the original consumption predicate fails. That
+  attempt exports nothing. The next replay binds the two lever
   aims to the grounded approach already seen in S2, keeps the
-  original predicates, and passes native identity. Its complete
-  result is open. The original save checkpoint is queued behind
-  this exact replay and will refuse a stopped or unsealed source.
-  S4's repeated approach comparison is offline only. This closes
-  W604's S2 sessions, not C6 or I08.
+  original predicates, and passes native identity, pressure-block
+  placement, press consumption and stock checks at the previous
+  `g54` stop. All 75 authored groups and 96 wire requests pass,
+  and the original restart checkpoint passes on its clean 94-file
+  source, retaining a separate verified export and native frame.
+  Both S4 specs pass offline wire checks after regenerating eight
+  same-chunk loaded representatives. The S4 source check passes on
+  the actual checkpoint export; S4 has not run. This closes W604's
+  S2 and S3 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -206,8 +210,10 @@ in the linked task evidence, not additional owner-packet items.
   `mine-54` screen sample is delayed and shows a released pointer
   in the stopped run. The cause is open; the new diagnostic
   observer distinguishes focus, pointer capture and key posts
-  without changing the original requests or timeouts. It passed
-  offline checks only.
+  without changing the original requests or timeouts. The new
+  observed lane restarts the same 64-file fixture after W604's
+  release and passes native identity. Its checkpoint and
+  comparison results are still open.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
