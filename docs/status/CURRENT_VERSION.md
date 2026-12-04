@@ -216,19 +216,17 @@ in the linked task evidence, not additional owner-packet items.
   job is saved at 2,045 of 6,000 ticks and produces its ingot
   after the restart. The station orientation persists. S8's
   source audit uses the exact S7 export, with the next job saved
-  at 40 of 6,000 ticks and six corrected placement approaches
-  from the existing south floor. After C6 releases and cools down,
-  S8 starts using only its own exact S7 continuation. All twelve
-  identity operations pass, followed by the ninth steel job and
-  three presses. The corrected S8 retry passes all six tower
-  returns and all twelve placements. It stops after 70 groups and
-  118 wire requests: ordinary rocket validation passes, but the
-  final `g70` post-Shift lookup does not find a rocket. The
-  empty-hand correction is checked offline, not yet natively.
-  There is no S8 export or successor start. W604's S2–S7 sessions
-  remain complete; I08 is open. See
-  [R1212](../work/v1.8.0-root-queue/records/W601.md#r1212-pass-all-six-s8-returns-and-identify-the-final-assembly-stop)
-  and [R1213](../work/v1.8.0-root-queue/records/W601.md#r1213-qualify-the-bounded-empty-hand-assembly-input-offline).
+  at 40 of 6,000 ticks. The full empty-hand S8 retry passes 71
+  authored groups and 119 wire requests, including the ninth steel
+  job, all six tower returns, twelve placements, `SUCCESS`,
+  `ASSEMBLED` and the original flush. The independent audit of the
+  clean 98-file export reads the five-block assembled rocket, all
+  twelve tower blocks and the station orientation controller from
+  disk. W604's S2–S8 sessions pass. S9's offline checks verify 27
+  saved targets and identify the elevator ray obstruction. None of
+  the 36 direct S8 successors has run. I08 remains
+  open. See [R1216](../work/v1.8.0-root-queue/records/W601.md#r1216-verify-the-completed-s8-run-and-persisted-rocket)
+  and [R1219](../work/v1.8.0-root-queue/records/W601.md#r1219-verify-s9-devices-and-the-elevator-aim-against-the-saved-s8-source).
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -304,6 +302,9 @@ in the linked task evidence, not additional owner-packet items.
   r17 restart and clip remain blocked without a clean parent. See
   [R1204](../work/v1.8.0-root-queue/records/W601.md#r1204-pass-the-original-c6-stock-corridor-in-the-full-replay)
   and [R1205](../work/v1.8.0-root-queue/records/W601.md#r1205-record-the-repeated-full-route-mine-348-stop).
+  [R1218](../work/v1.8.0-root-queue/records/W601.md#r1218-build-the-isolated-c6-diagnostic-jar)
+  builds the separately packaged diagnostic; the server still needs
+  to observe the paired mining attempts.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
