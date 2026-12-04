@@ -1,0 +1,333 @@
+{
+  "schema_version": 2,
+  "batch_id": "v1.8.0-w603-original-spaceflight-item-art",
+  "target_version": "v1.8.0",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+  "declaration": "Original spaceflight icons for v1.8. No human review or Gate approval is claimed.",
+  "origin": {
+    "agent": "gemini-4-carbon-low",
+    "conversation_id": "67bdcda6-3b56-4671-a6e8-c1ba04452ca2",
+    "brief_sha256": "c6d6c9624da15367be6a8453169f1554cf99ff1863dc1df86a419ee713e1c771",
+    "raw_art_result_sha256": "d928e09cad0296e4efcb9c8a2646cef71bedc5fda4706a1248d4951f77abb92d",
+    "pixel_screen_report_sha256": "2db68178843d4eb5f7683d618ce713d88564ad60c7a6a889eaf8436a1c9dbe3f",
+    "draft_evidence_manifest_sha256": "07e0dd12a1e6a12b01fa8938366fdf8190fd441d8ff9a7a47e491da4bc63b29e"
+  },
+  "entries": [
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/item/asteroid_drill_module.png",
+      "target_sha256": "d2e3585f1b194f5a6e97b8d864437c9f982359ecef56fa7ec1e8567dcb685107",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/item/asteroid_drill_module.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Render the original AGY grid through the project PNG encoder, preserving every RGBA pixel.",
+        "No Minecraft, legacy or third-party bitmap is an authoring input."
+      ],
+      "pixel_sha256": "cb28a3b5d809bbea575875aa92de7c0b8f31cdf202736df06c8797c222c5abac"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/item/asteroid_drill_module.json",
+      "target_sha256": "b69d152e0b3a1a16c14dc5cec2757acb4b8d0e3a20737b4a6168fa38f6ffbf72",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/item/asteroid_drill_module.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Bind only the matching project icon using Minecraft's generic generated item geometry.",
+        "Keep the cited historical model unchanged in Git and exclude its exact path when packing."
+      ],
+      "excluded_historical_model": {
+        "path": "src/generated/v1.6/resources/assets/advancedrocketrycommunity/models/item/asteroid_drill_module.json",
+        "sha256": "69d31332cdd3a0d8b99f27367735f1811cb0553ed1e8a28537de5593223a85af"
+      }
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/item/gas_intake_module.png",
+      "target_sha256": "fd5bf3e5b5187ce18f455cd4c53f4444e18cb94dbeb42becadc7d998598a8d10",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/item/gas_intake_module.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Render the original AGY grid through the project PNG encoder, preserving every RGBA pixel.",
+        "No Minecraft, legacy or third-party bitmap is an authoring input."
+      ],
+      "pixel_sha256": "1263fcb68372180780ec862ac8deb801993c367c12f6925c923c1e1ad79e0748"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/item/gas_intake_module.json",
+      "target_sha256": "20cf7bbb4a87f934b2ea47f9438ccd617f1ddb6136a27cb0dad1b40826c3eb29",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/item/gas_intake_module.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Bind only the matching project icon using Minecraft's generic generated item geometry.",
+        "Keep the cited historical model unchanged in Git and exclude its exact path when packing."
+      ],
+      "excluded_historical_model": {
+        "path": "src/generated/v1.6/resources/assets/advancedrocketrycommunity/models/item/gas_intake_module.json",
+        "sha256": "8dea0af8e5419ecbffcf520de55ea3e13c6dd29950826784569ce2816edd735a"
+      }
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/item/large_satellite_battery.png",
+      "target_sha256": "8163afb3406fe6314dd9c4f5041b35cbaa15d5844d26147fd128630bcfd7beb2",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/item/large_satellite_battery.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Render the original AGY grid through the project PNG encoder, preserving every RGBA pixel.",
+        "No Minecraft, legacy or third-party bitmap is an authoring input."
+      ],
+      "pixel_sha256": "d1e50abc1d2fd21f582cae2d7abfd127800def849174aeb8971296bef4785d8d"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/item/large_satellite_battery.json",
+      "target_sha256": "17c25be56438602f56903d3f451d4ed76a88e6a0562b808aca8736d4f09b65c0",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/item/large_satellite_battery.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Bind only the matching project icon using Minecraft's generic generated item geometry.",
+        "Keep the cited historical model unchanged in Git and exclude its exact path when packing."
+      ],
+      "excluded_historical_model": {
+        "path": "src/generated/v1.6/resources/assets/advancedrocketrycommunity/models/item/large_satellite_battery.json",
+        "sha256": "d99f498b656308ac807ccfbc3670396b0e775bee132e09375ebabd1f6569d7cf"
+      }
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/item/rocket_fuel_cell.png",
+      "target_sha256": "e1aeb26f2d50df1e20750c71d5dfcec5c55eecc0925532b029d6a632a6aff3cc",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/item/rocket_fuel_cell.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Render the original AGY grid through the project PNG encoder, preserving every RGBA pixel.",
+        "No Minecraft, legacy or third-party bitmap is an authoring input."
+      ],
+      "pixel_sha256": "99a15bbeb9194c6c0f17c82f9ea605f65a8c059d95a6b2890617e4bfbe0e6f6e"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/item/rocket_fuel_cell.json",
+      "target_sha256": "694e65ac0529d755416da7e08aa36a7147e029cc307555cdcb30e26832328d5b",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/item/rocket_fuel_cell.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Bind only the matching project icon using Minecraft's generic generated item geometry.",
+        "Keep the cited historical model unchanged in Git and exclude its exact path when packing."
+      ],
+      "excluded_historical_model": {
+        "path": "src/generated/v0.6/resources/assets/advancedrocketrycommunity/models/item/rocket_fuel_cell.json",
+        "sha256": "3c6f3f9b2d1c30ab7fb3e9ef0db74a219ee7c1d87a1ea419eacd99bce58b3269"
+      }
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/item/satellite_battery.png",
+      "target_sha256": "a4bd7eea03548155a2e27006dee8f36f37be23213f847ccd3bc0ddf1be2ff3d8",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/item/satellite_battery.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Render the original AGY grid through the project PNG encoder, preserving every RGBA pixel.",
+        "No Minecraft, legacy or third-party bitmap is an authoring input."
+      ],
+      "pixel_sha256": "00c724d2d10196a026b992433bb95cb24570319f9b4f2468cf6b3c317d7f7bdb"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/item/satellite_battery.json",
+      "target_sha256": "fb576cc6750a2c59afb614686e914caa1e08abceb559bab3a952df0a684d3521",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/item/satellite_battery.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Bind only the matching project icon using Minecraft's generic generated item geometry.",
+        "Keep the cited historical model unchanged in Git and exclude its exact path when packing."
+      ],
+      "excluded_historical_model": {
+        "path": "src/generated/v1.6/resources/assets/advancedrocketrycommunity/models/item/satellite_battery.json",
+        "sha256": "5019c93bfe11ad13b1f444261d21d06b1174c7a4779497a4642971cb39ff6cc0"
+      }
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/item/satellite_cargo_hold.png",
+      "target_sha256": "2ed1090a393eaab74d112a3a5e6e58315001925a742f2d28f46e6c64dda9b18a",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/item/satellite_cargo_hold.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Render the original AGY grid through the project PNG encoder, preserving every RGBA pixel.",
+        "No Minecraft, legacy or third-party bitmap is an authoring input."
+      ],
+      "pixel_sha256": "1ff390d4a26ed4e3befa942bf0b3f9375e86158671fd87ef902568356914cb6a"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/item/satellite_cargo_hold.json",
+      "target_sha256": "d2f187130b43298fa61055711dd6455b697fe28bb1287cd8903fc725e00dc821",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/item/satellite_cargo_hold.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Bind only the matching project icon using Minecraft's generic generated item geometry.",
+        "Keep the cited historical model unchanged in Git and exclude its exact path when packing."
+      ],
+      "excluded_historical_model": {
+        "path": "src/generated/v1.6/resources/assets/advancedrocketrycommunity/models/item/satellite_cargo_hold.json",
+        "sha256": "05c6df038f6526e549f417e199213ed8f43518c1d172590fbc4c9a523a0aee89"
+      }
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/item/satellite_chassis.png",
+      "target_sha256": "18017435bd0ad72c2e3685ab373bbb7bfb00c8dc8c97a5903acb0ba43fc1bb42",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/item/satellite_chassis.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Render the original AGY grid through the project PNG encoder, preserving every RGBA pixel.",
+        "No Minecraft, legacy or third-party bitmap is an authoring input."
+      ],
+      "pixel_sha256": "f50f2ede7bf86a283f514c0dd61eaea579fd0bb25eed0f7a00096ffa2aa59e18"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/models/item/satellite_chassis.json",
+      "target_sha256": "4a420fd864d5b6d0a9cb5a48b2cba68e7e4eed4fff94a1501fa37601fccb1eb8",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w603-spaceflight-art",
+      "source_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180SpaceflightItemArt.java",
+      "source_sha256": "992724ae48789e67d1d882162d56e4016362c5f857ff86fbf1fe16950cfed14e",
+      "authoring_commit": "1e61831c4acebd170033aeedacddde9c3a3dcb62",
+      "base_commit": "e20a37ecfce087c3d554503df30735176ff3ae85",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/models/item/satellite_chassis.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180SpaceflightItemArt",
+      "transformation": [
+        "Bind only the matching project icon using Minecraft's generic generated item geometry.",
+        "Keep the cited historical model unchanged in Git and exclude its exact path when packing."
+      ],
+      "excluded_historical_model": {
+        "path": "src/generated/v0.8/resources/assets/advancedrocketrycommunity/models/item/satellite_chassis.json",
+        "sha256": "5d5fba1231018fe406c1ff02c915cedf3ac2b45a312037cace86907724111c24"
+      }
+    }
+  ]
+}
