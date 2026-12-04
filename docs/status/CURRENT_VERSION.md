@@ -217,8 +217,12 @@ in the linked task evidence, not additional owner-packet items.
   after the restart. The station orientation persists. S8's
   source audit uses the exact S7 export, with the next job saved
   at 40 of 6,000 ticks and six corrected placement approaches
-  from the existing south floor. S8 has not started. This closes
-  W604's S2–S7 sessions, not C6 or I08.
+  from the existing south floor. After C6 releases and cools down,
+  S8 starts using only its own exact S7 continuation. All twelve
+  identity operations pass, followed by the ninth steel job and
+  three presses in the verified 26-group prefix. S8 is still
+  running and no successor is admitted. This closes W604's S2–S7
+  sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -285,11 +289,15 @@ in the linked task evidence, not additional owner-packet items.
   and r17 inputs and adds a failure-only corridor reader. It
   starts after the W604 S7 continuation releases and cools down,
   using C6's original fixture, not a W604 world. All twelve
-  native identity operations pass. Full J14 and `mine-302`
-  remain open; the original 352-group r17 restart and clip
-  still require a clean full J14 export. See
-  [R1189](../work/v1.8.0-root-queue/records/W601.md#r1189-record-the-full-c6-mine-302-stock-stop)
-  and [R1201](../work/v1.8.0-root-queue/records/W601.md#r1201-start-the-full-c6-corridor-replay-on-its-own-fixture).
+  native identity operations pass, and the original stock corridor
+  passes, including the exact earlier `mine-302` request. At 356
+  groups and 714 wire requests the full replay stops again at the
+  unchanged `mine-348` post-click air predicate, before stock is
+  checked. The two full stops and three passing matched arms do not
+  establish the cause. There is no export; the original 352-group
+  r17 restart and clip remain blocked without a clean parent. See
+  [R1204](../work/v1.8.0-root-queue/records/W601.md#r1204-pass-the-original-c6-stock-corridor-in-the-full-replay)
+  and [R1205](../work/v1.8.0-root-queue/records/W601.md#r1205-record-the-repeated-full-route-mine-348-stop).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
