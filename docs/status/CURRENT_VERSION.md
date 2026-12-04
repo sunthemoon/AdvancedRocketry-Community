@@ -118,21 +118,19 @@ in the linked task evidence, not additional owner-packet items.
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The latest full I08 first restart
-  passed 43/146 groups, including the original `mine-181` stock check,
-  and stopped at `g213`. The crafting frame shows seven copper ingots
-  in the ring and no coil output before the stock failure. An earlier
-  replay of the same operation filled all eight cells. A fresh focused
-  run passed all 90 wire requests with one stack pickup at `g213`,
-  retaining the original eight deposits and both stock assertions.
-  A full replay with that measured correction is running.
-  The grounded press activation, plate inventory and reset passed in
-  a separate focused run. The original parent is intact; no clean
-  export or second restart was verified.
-  J14's
-  latest full parent passed `mine-180` at 0.35 seconds, including both
+  passed 125/146 groups. Both copper coils and the grounded press
+  activation, four-plate stock check and lever reset passed in that
+  same run. It stopped at the first arc-furnace input's original
+  inventory assertion (`g295`) before the processing waits. The
+  failure frame still shows coal selected and the crosshair on a
+  brick below a hatch; the actual interaction target remains under
+  diagnosis. The exact parent is intact; there was no clean export
+  and the second restart did not run.
+  J14's latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
-  clean export or first restart.
+  clean export or first restart. The matched `mine-211` diagnostic
+  has been checked offline only; no new J14 client has run it.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
