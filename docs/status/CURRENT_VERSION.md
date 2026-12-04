@@ -195,8 +195,10 @@ in the linked task evidence, not additional owner-packet items.
   After C6's verified release and cooldown, S5 verifies the
   94-file source and native startup, then passes the original
   preload support, adjusted same-chunk guard and first arc
-  input predicates. The S5 terminal and continuation remain
-  open. This closes W604's S2–S4 sessions, not C6 or I08.
+  input predicates. Its first three arc input and output
+  cycles now pass on the original stock predicates. The S5
+  terminal and continuation remain open. This closes W604's
+  S2–S4 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -237,7 +239,11 @@ in the linked task evidence, not additional owner-packet items.
   control passed; the quieter run did not read actual stock
   or nearby drops. It releases without an export, and none
   of the matched `mine-348` arms ran. The earlier window-check
-  failure remains unexplained.
+  failure remains unexplained. The next C6 package is qualified
+  offline to sample nearby cobblestone and inventory only on
+  the original post-air `mine-308` or `mine-309` stock failure.
+  It preserves the requests and refuses to start while W604
+  S5 or its bound continuation owns the native window.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
