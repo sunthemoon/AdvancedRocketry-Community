@@ -222,11 +222,14 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S8 sessions pass. S9's offline checks verify 27
-  saved targets and identify the elevator ray obstruction. None of
-  the 36 direct S8 successors has run. I08 remains
-  open. See [R1216](../work/v1.8.0-root-queue/records/W601.md#r1216-verify-the-completed-s8-run-and-persisted-rocket)
-  and [R1219](../work/v1.8.0-root-queue/records/W601.md#r1219-verify-s9-devices-and-the-elevator-aim-against-the-saved-s8-source).
+  disk. W604's S2–S8 sessions pass. S9 passes the original elevator,
+  fuel loader, observatory, lathe and fluid cargo menu checks, then
+  stops at the monitoring station after 32 groups and 76 wire requests.
+  Its original fixture has no owner; normal player placement is checked
+  offline but has not run. S9 exports no world; the other direct S8
+  successors and I08 remain open. See
+  [R1222](../work/v1.8.0-root-queue/records/W601.md#r1222-verify-the-grounded-s9-stances-and-reach-the-monitor-stop)
+  and [R1223](../work/v1.8.0-root-queue/records/W601.md#r1223-verify-the-saved-monitor-has-no-owner).
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -302,9 +305,10 @@ in the linked task evidence, not additional owner-packet items.
   r17 restart and clip remain blocked without a clean parent. See
   [R1204](../work/v1.8.0-root-queue/records/W601.md#r1204-pass-the-original-c6-stock-corridor-in-the-full-replay)
   and [R1205](../work/v1.8.0-root-queue/records/W601.md#r1205-record-the-repeated-full-route-mine-348-stop).
-  [R1218](../work/v1.8.0-root-queue/records/W601.md#r1218-build-the-isolated-c6-diagnostic-jar)
-  builds the separately packaged diagnostic; the server still needs
-  to observe the paired mining attempts.
+  [R1225](../work/v1.8.0-root-queue/records/W601.md#r1225-correct-the-observer-jars-resource-pack-metadata)
+  proves the isolated diagnostic observes two scoped native breaks and
+  excludes an out-of-area break. The real continuous mining comparison
+  has not run with the observer.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
