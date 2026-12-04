@@ -187,7 +187,10 @@ in the linked task evidence, not additional owner-packet items.
   checkpoint export, passes native identity and its first original
   extraction and input predicates. The first regenerated loaded
   representative passes. The full S4 result and continuation are
-  still open. This closes W604's S2 and S3 sessions, not C6 or I08.
+  still open. S5 and its continuation pass offline checks with the
+  original staging and support unchanged; they require the actual
+  clean S4 continuation export. This closes W604's S2 and S3
+  sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
