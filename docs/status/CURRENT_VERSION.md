@@ -156,10 +156,11 @@ in the linked task evidence, not additional owner-packet items.
   verifies arc stocks, the no-swap steel reset and the guarded copper
   dust swap, then stops at 70/112 groups on an early generated loaded
   check, before the original travel. It preserves the source and
-  makes no export. The retry passes offline with the same two loaded
-  checks moved after their authored travel, without changing the
-  actual actions or stock checks. It requires the exact J14 release.
-  The 16-group continuation still requires a clean full S2 export.
+  makes no export. The retry keeps the same two loaded checks after
+  their authored travel, without changing the actual actions or
+  stock checks. It starts from the original checkpoint after the
+  exact J14 release and passes client identity. The 16-group
+  continuation still requires a clean full S2 export.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -179,9 +180,12 @@ in the linked task evidence, not additional owner-packet items.
   run passes `mine-220` at its unchanged 0.20 seconds. Only `mine-213`
   is qualified for a new duration in the full replay. Both compiled
   846-group variants and the unchanged first restart verify offline.
-  The full retry starts after the actual S2 release and passes client
-  identity on the original fixture. Its terminal and the quarry
-  restart remain open.
+  The full retry passes `mine-213`'s original air and stock checks,
+  then stops at `mine-214` (222/846) without exporting a world. The
+  same `mine-214` request and server pose passed in the short window.
+  No new hold is qualified for it; the native target and selected
+  stack at the stopped click remain unproven. The quarry restart
+  remains open.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
