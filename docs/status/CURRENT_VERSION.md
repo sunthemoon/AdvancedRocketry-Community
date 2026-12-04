@@ -204,8 +204,10 @@ in the linked task evidence, not additional owner-packet items.
   cross-restart advanced circuit plate check preserved.
   S6 takes the verified C6 release window and passes native
   startup on its own W604 source. The saved arc job produces
-  the first steel ingot and the original extraction stock
-  check passes. Its full result and continuation remain open.
+  the first steel ingot. The live run verifies the first five
+  one-ingot outputs and their original extraction stock checks
+  through 35 groups and 44 wire requests. Its full result
+  and continuation remain open.
   This closes W604's S2–S5 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
@@ -260,10 +262,13 @@ in the linked task evidence, not additional owner-packet items.
   original air and stock checks with the same intended
   moon-turf target at `40 19 34`. Neither changing the
   hold nor changing the aim was shown necessary. Cleanup
-  removes the diagnostic world; the full J14 export and r17
-  source still remain open.
-  The original 352-group r17 restart and video remain blocked without
-  a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
+  removes the diagnostic world. The new full 846-group replay
+  is qualified offline on the original K16/v2 fixture with
+  the original `mine-348` aim, hold and predicates. It waits
+  for the W604 S6 chain to release the desktop. The original
+  352-group r17 inputs and clip plan are also qualified offline;
+  the restart still requires a clean export from that full replay.
+  See [R1178](../work/v1.8.0-root-queue/records/W601.md#r1178-qualify-the-full-c6-quarry-replay-and-original-r17).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
