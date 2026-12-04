@@ -128,15 +128,20 @@ in the linked task evidence, not additional owner-packet items.
   stock checks. The second restart's measured-aim retry passes
   14/14, including both original steel extractions and the
   checkpoint. Its 91-file clean export is verified; the first
-  export and stopped-attempt evidence remain intact. Later I08
-  sessions have not been run from this export.
+  export and stopped-attempt evidence remain intact. The next
+  original session, `s1` (75 groups), is running from it with
+  the same measured arc access and unchanged waits and assertions.
+  Its first steel extraction and following input have passed.
   J14's latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
   stopped at the `mine-211` dark-turf air check (219/846), without a
   clean export or first restart. The matched `mine-211` diagnostic
-  and its launcher have passed offline checks. The original-hold
-  control is running after the sealed I08 second restart;
-  no new J14 terminal result exists.
+  reproduces the original air-check stop at 0.20 seconds and
+  passes all 186 diagnostic groups at 0.35 seconds, including
+  the exact air and inventory checks. Both used the same grounded
+  player, shovel, target and fixture. No diagnostic world was exported.
+  The full 846-group retry is qualified offline with only that
+  hold changed; it and the first restart have not started.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
