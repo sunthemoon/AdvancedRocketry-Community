@@ -183,9 +183,11 @@ in the linked task evidence, not additional owner-packet items.
   and the original restart checkpoint passes on its clean 94-file
   source, retaining a separate verified export and native frame.
   Both S4 specs pass offline wire checks after regenerating eight
-  same-chunk loaded representatives. The S4 source check passes on
-  the actual checkpoint export; S4 has not run. This closes W604's
-  S2 and S3 sessions, not C6 or I08.
+  same-chunk loaded representatives. S4 starts on its own actual
+  checkpoint export, passes native identity and its first original
+  extraction and input predicates. The first regenerated loaded
+  representative passes. The full S4 result and continuation are
+  still open. This closes W604's S2 and S3 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -210,10 +212,14 @@ in the linked task evidence, not additional owner-packet items.
   `mine-54` screen sample is delayed and shows a released pointer
   in the stopped run. The cause is open; the new diagnostic
   observer distinguishes focus, pointer capture and key posts
-  without changing the original requests or timeouts. The new
-  observed lane restarts the same 64-file fixture after W604's
-  release and passes native identity. Its checkpoint and
-  comparison results are still open.
+  without changing the original requests or timeouts. The observed
+  repeat passes the unchanged `mine-54` action, with no menu or
+  Escape post, then stops at `mine-149` after 157 groups: the
+  click's window/foreground guard fails before either post-click
+  predicate runs. There is no export and the three matched arms
+  remain unrun. The quiet retry adds failure-only tracing and has
+  passed offline checks. It waits for W604's released window and
+  will not inherit its world.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
