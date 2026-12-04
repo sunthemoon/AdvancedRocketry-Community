@@ -195,10 +195,15 @@ in the linked task evidence, not additional owner-packet items.
   After C6's verified release and cooldown, S5 verifies the
   94-file source and native startup, then passes the original
   preload support, adjusted same-chunk guard and first arc
-  input predicates. Its first three arc input and output
-  cycles now pass on the original stock predicates. The S5
-  terminal and continuation remain open. This closes W604's
-  S2–S4 sessions, not C6 or I08.
+  input predicates. Its first six arc input and output
+  cycles pass the original stock predicates. The S5
+  terminal and continuation remain open. S6's two disabled
+  specs retain the original staging, waits and cross-restart
+  advanced circuit plate check. The packaged recipe and menu
+  slots agree with the authored clicks. Only a verified S5
+  continuation, not the older geometry comparison or C6,
+  can supply the S6 world. This closes W604's S2–S4
+  sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
