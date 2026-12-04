@@ -69,6 +69,13 @@ Integration evidence:
 The 43 entries verify at
 `e32f5c971ec4407c0cb2db8f5d99249bf6492a4b6343e17afc06dcf8f4fe6216`.
 [Hosted regression 47237869671](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/47237869671)
-tracks the full current-commit GameTest. The frozen C6 candidate and
-its acceptance records do not change. Human provenance review is still
-required before this batch becomes a later acceptance candidate.
+passed on the same commit. The downloaded union artifact matches
+GitHub's recorded SHA-256. Its four native exits are zero, and the
+distinct executed methods match the sealed inventory exactly: 406,
+645, 406 and 429, for 1,886 tests with zero failures. The verified
+reports are in
+`D:/GitHub/ARCE-Task-Evidence/root-queue/W603-hosted-raw-47237869671/SHA256SUMS.txt`
+(manifest `570934e67e87108f703a5ca6c98c2a12b56636123c785df93f2f3c4032862391`).
+The frozen C6 candidate and its acceptance records do not change.
+Human provenance review is still required before this batch becomes
+a later acceptance candidate.
