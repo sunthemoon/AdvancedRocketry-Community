@@ -179,10 +179,13 @@ in the linked task evidence, not additional owner-packet items.
   Its actual post-action stock and nearby drops were not read. The
   unchanged full replay with a read-only post-failure observation uses
   the actual released W604 window and the original K16/v2 world. It
-  passes identity, Moon travel and the loaded guard; its terminal is
-  open. The unchanged 352-group r17 restart and video require a clean
-  J14 export. If J14 stops explicitly, the next window can instead
-  run W604 S3 on its own export. See [R1127–R1129](../work/v1.8.0-root-queue/records/W601.md#r1127-complete-the-original-w604-s2-continuation).
+  passes identity, Moon travel, the loaded guard and the unchanged
+  `mine-308` air and stock predicates. The failure-only reader does
+  not trigger on this repeat; the earlier intermittent stop remains
+  unexplained. A terminal for the full replay is still open. The
+  unchanged 352-group r17 restart and video require a clean J14
+  export. If J14 stops explicitly, the next window can instead run
+  W604 S3 on its own export. See [R1130](../work/v1.8.0-root-queue/records/W601.md#r1130-pass-the-original-mine-308-predicates-on-the-repeated-c6-run).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
