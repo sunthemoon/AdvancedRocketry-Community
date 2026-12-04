@@ -79,3 +79,23 @@ reports are in
 The frozen C6 candidate and its acceptance records do not change.
 Human provenance review is still required before this batch becomes
 a later acceptance candidate.
+
+## Frozen and original-art package comparison
+
+The same model walk resolves all 385 mod-owned JSON models in each
+binary. C6 resolves 24 vanilla block or item texture slots in 20
+models, including the ore substrates and seven spaceflight items.
+W603 resolves zero. No vanilla parent is missing in the comparison.
+
+The packaged PNG check independently decodes 272 C6 and 283 W603
+block/item textures against 821 Minecraft 1.12.2 and 1,510 Minecraft
+1.20.1 block/item textures. Neither binary ships a PNG with identical
+dimensions and visible pixels; the C6 problem is vanilla model
+references, not a byte-for-byte asset copy under a different name.
+The comparison ignores RGB in fully transparent pixels and does not
+establish that all creative designs are distinct or that all runtime
+renderers avoid vanilla artwork. It extracts no Minecraft assets.
+
+Both checks are repeatable and the three pixel matcher tests pass. The
+five-member `D:/GitHub/ARCE-Task-Evidence/root-queue/W603-package-pixel-screen/verified-package/SHA256SUMS.txt`
+has SHA-256 `88477be19ff27982bbf6395dbc4b4d009c5d7999cdd517cbc74db194e73f6d05`.
