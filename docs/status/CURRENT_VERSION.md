@@ -209,8 +209,12 @@ in the linked task evidence, not additional owner-packet items.
   the restart reads and extracts it, and preserves exactly
   one in player slot 11. The 94-file continuation export
   supplies the second advanced-plate job, still active at
-  49 of 900 ticks, and the original station support for the
-  offline-qualified S7 source. S7 has not run.
+  49 of 900 ticks, and the original station support for S7.
+  S7 starts from that exact export after the verified C6
+  release. The original second plate, three press cycles and
+  orientation-controller placement pass through 16 groups
+  and 27 wire requests. The full S7 run and continuation
+  are open.
   This closes W604's S2–S6 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
@@ -268,10 +272,17 @@ in the linked task evidence, not additional owner-packet items.
   removes the diagnostic world. The new full 846-group replay
   starts after the W604 S6 continuation release and cooldown
   and passes the 12 native identity operations on its original
-  K16/v2 fixture. `mine-348` retains the original aim, hold and
-  predicates. The original 352-group r17 restart and clip
-  have not run; they still require a clean full J14 export.
-  See [R1185](../work/v1.8.0-root-queue/records/W601.md#r1185-start-the-exact-full-c6-quarry-after-w604).
+  K16/v2 fixture. It verifies 310 groups and 622 wire
+  requests, including the two earlier interrupted mining
+  steps, then stops at `mine-302`: the stone becomes air,
+  but the original post-action cobblestone stock predicate
+  fails. The actual inventory and nearby item were not read.
+  The failure-only corridor reader is validated offline,
+  not yet dispatched. The replay never reaches
+  `mine-348`, exports nothing, and cannot admit the original
+  352-group r17 restart or clip. See
+  [R1189](../work/v1.8.0-root-queue/records/W601.md#r1189-record-the-full-c6-mine-302-stock-stop)
+  and [R1191](../work/v1.8.0-root-queue/records/W601.md#r1191-qualify-the-corridor-stock-reader-without-a-new-attempt).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
