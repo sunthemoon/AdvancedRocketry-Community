@@ -164,9 +164,11 @@ in the linked task evidence, not additional owner-packet items.
   generation and the full 1,888-test hosted regression. Its full S2 replay starts
   from the original 91-file checkpoint, passes both native solar stock
   predicates and completes all 112 original groups. The clean 94-file
-  W604 export restarts in the original 16-group continuation and its
-  native identity passes; the continuation is still running.
-  This closes the W604 S2 session, not C6 or the whole I08 row.
+  W604 export passes all 16 native continuation groups, with the source
+  unchanged and a separate clean export. The original 75-group S3
+  passes offline admission on that export; the pending steel job is
+  present in the saved data, but S3 production has not been tested.
+  This closes W604's S2 sessions, not C6 or the whole I08 row.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -175,10 +177,12 @@ in the linked task evidence, not additional owner-packet items.
   after the original one-second wait. The immediately preceding stock
   receipt expects 15 cobblestone in slot 15; this action expects 16.
   Its actual post-action stock and nearby drops were not read. The
-  unchanged full replay is qualified with a read-only post-failure
-  observation, and its launcher requires the actual released W604
-  window. The original 352-group r17 restart and video remain unrun
-  because there is no clean J14 export.
+  unchanged full replay with a read-only post-failure observation uses
+  the actual released W604 window and the original K16/v2 world. It
+  passes identity, Moon travel and the loaded guard; its terminal is
+  open. The unchanged 352-group r17 restart and video require a clean
+  J14 export. If J14 stops explicitly, the next window can instead
+  run W604 S3 on its own export. See [R1127–R1129](../work/v1.8.0-root-queue/records/W601.md#r1127-complete-the-original-w604-s2-continuation).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
