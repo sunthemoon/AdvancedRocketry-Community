@@ -152,15 +152,15 @@ in the linked task evidence, not additional owner-packet items.
   The original one-group checkpoint restarts that exact export,
   verifies its client identity and save/visual group, and seals the
   clean 91-file S2 input. Its arc and press approaches are checked
-  against that export and the original stock oracles. The S2 replay
-  verifies arc stocks, the no-swap steel reset and the guarded copper
-  dust swap, then stops at 70/112 groups on an early generated loaded
-  check, before the original travel. It preserves the source and
-  makes no export. The retry keeps the same two loaded checks after
-  their authored travel, without changing the actual actions or
-  stock checks. It starts from the original checkpoint after the
-  exact J14 release and passes client identity. The 16-group
-  continuation still requires a clean full S2 export.
+  against that export and the original stock oracles. The retry
+  starts from the original S1 checkpoint and passes client identity,
+  arc stocks, the no-swap steel reset and the guarded copper dust
+  swap. After the first repaired travel, both loaded checks pass in
+  order and the client places the crafted rocket item loader with
+  the original stock checks (sealed prefix: 72/112 groups).
+  The second repaired location and clean export remain open.
+  The original 16-group continuation launcher verifies its inputs
+  offline and still requires that verified export.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -183,8 +183,10 @@ in the linked task evidence, not additional owner-packet items.
   The full retry passes `mine-213`'s original air and stock checks,
   then stops at `mine-214` (222/846) without exporting a world. The
   same `mine-214` request and server pose passed in the short window.
-  No new hold is qualified for it; the native target and selected
-  stack at the stopped click remain unproven. The quarry restart
+  An offline-qualified diagnostic preserves the preceding 222
+  groups and original 0.20-second hold, and adds only pre-click
+  ground, held-stack and target observations. It still needs a
+  native run; no new hold is qualified and the quarry restart
   remains open.
   No whole row, score, or Required Gate changed.
 
