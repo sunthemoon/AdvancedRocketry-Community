@@ -118,18 +118,16 @@ in the linked task evidence, not additional owner-packet items.
   original air and inventory checks at 0.9 seconds. Both runs were
   grounded and aimed at the same ore. The exact parent is intact;
   the comparison exported no world. The latest full I08 first restart
-  passed 121/146 groups, including the copper coil craft, grounded
-  press placement and both guarded gallery fills in the same run. It
-  stopped at `g291`: the iron input was placed, but the click aimed
-  at the lever's support and the press did not consume the input.
-  A focused replay encountered a missed drop at `mine-181`. The
-  passing focused run verified the original stock check after walking
-  the side lane; in that run the drop was already collected before
-  the walk. In the same focused run, the grounded `g291` activation
-  consumed the iron input, collected four plates and reset the lever.
-  A full replay with both measured corrections is running. The
-  original parent is intact; no clean export or second restart was
-  verified.
+  passed 43/146 groups, including the original `mine-181` stock check,
+  and stopped at `g213`. The crafting frame shows seven copper ingots
+  in the ring and no coil output before the stock failure. An earlier
+  replay of the same operation filled all eight cells. A fresh focused
+  run passed all 90 wire requests with one stack pickup at `g213`,
+  retaining the original eight deposits and both stock assertions.
+  A full replay with that measured correction is running.
+  The grounded press activation, plate inventory and reset passed in
+  a separate focused run. The original parent is intact; no clean
+  export or second restart was verified.
   J14's
   latest full parent passed `mine-180` at 0.35 seconds, including both
   later original support checks at `mine-182` and `mine-206`. It
