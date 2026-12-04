@@ -192,8 +192,11 @@ in the linked task evidence, not additional owner-packet items.
   94-file export. S5 and its continuation pass offline wire
   checks with the original staging and support unchanged; the
   separate S5 dispatcher binds that actual continuation export.
-  It refuses the live C6 coordinator and has not run either
-  session. This closes W604's S2–S4 sessions, not C6 or I08.
+  After C6's verified release and cooldown, S5 verifies the
+  94-file source and native startup, then passes the original
+  preload support, adjusted same-chunk guard and first arc
+  input predicates. The S5 terminal and continuation remain
+  open. This closes W604's S2–S4 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -226,10 +229,15 @@ in the linked task evidence, not additional owner-packet items.
   did not run in that attempt. The quiet retry adds failure-only
   tracing, receives only W604's released window and uses the
   same C6 fixture. It passes the identical requests at
-  `mine-54` and `mine-149`, including the original air and
-  inventory predicates. The earlier window-check failure
-  remains unexplained; the quiet run's checkpoint and
-  comparison results are still open.
+  `mine-54`, `mine-149` and `mine-308`, including the original
+  air and inventory predicates. It stops after 317 of 357
+  diagnostic groups at `mine-309`: the block becomes air,
+  but the original stock check after its one-second wait
+  does not see the expected state. The same-input R1131
+  control passed; the quieter run did not read actual stock
+  or nearby drops. It releases without an export, and none
+  of the matched `mine-348` arms ran. The earlier window-check
+  failure remains unexplained.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
