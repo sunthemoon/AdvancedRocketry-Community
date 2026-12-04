@@ -194,6 +194,22 @@ def supersededK6ItemModels = [
                 'assets/advancedrocketrycommunity/models/item/laser_lens.json'
         ] as Set
 ]
+// W603: the v1.8 spaceflight sprites replace these exact historical vanilla placeholder models.
+def supersededSpaceflightItemModels = [
+        'src/generated/v0.6/resources': [
+                'assets/advancedrocketrycommunity/models/item/rocket_fuel_cell.json'
+        ] as Set,
+        'src/generated/v0.8/resources': [
+                'assets/advancedrocketrycommunity/models/item/satellite_chassis.json'
+        ] as Set,
+        'src/generated/v1.6/resources': [
+                'assets/advancedrocketrycommunity/models/item/asteroid_drill_module.json',
+                'assets/advancedrocketrycommunity/models/item/gas_intake_module.json',
+                'assets/advancedrocketrycommunity/models/item/large_satellite_battery.json',
+                'assets/advancedrocketrycommunity/models/item/satellite_battery.json',
+                'assets/advancedrocketrycommunity/models/item/satellite_cargo_hold.json'
+        ] as Set
+]
 // ADR-066 section 7.3 (W49F, closure batches N2 and N3): the v1.8 models bind W49's NEW art and supersede these
 // historical copies, which stay byte-identical with their sealed provenance records.
 def supersededW49Models = [
@@ -323,6 +339,11 @@ tasks.named('processResources') {
             details.exclude()
         }
         supersededK6ItemModels.each { root, paths ->
+            if (details.file.toPath().startsWith(file(root).toPath()) && paths.contains(details.path)) {
+                details.exclude()
+            }
+        }
+        supersededSpaceflightItemModels.each { root, paths ->
             if (details.file.toPath().startsWith(file(root).toPath()) && paths.contains(details.path)) {
                 details.exclude()
             }
