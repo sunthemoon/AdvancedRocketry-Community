@@ -17,11 +17,34 @@ class V180SolarArrayDataTest {
             assertEquals("advancedrocketrycommunity:" + id,
                     server.get("data/advancedrocketrycommunity/recipes/" + id + ".json").getAsJsonObject("result").get("item").getAsString());
         }
-        assertEquals("[\"GGG\",\"SSS\",\"CCC\"]", server.get("data/advancedrocketrycommunity/recipes/solar_array_panel.json").get("pattern").toString());
+        assertEquals("[\"GSG\",\"SGS\",\"CCC\"]", server.get("data/advancedrocketrycommunity/recipes/solar_array_panel.json").get("pattern").toString());
         assertEquals("[\"PGP\",\"CMC\",\"III\"]", server.get("data/advancedrocketrycommunity/recipes/solar_array.json").get("pattern").toString());
         assertEquals(2, server.get("data/advancedrocketrycommunity/recipes/power_output_plug.json").getAsJsonObject("result").get("count").getAsInt());
         assertEquals(2, server.get("data/advancedrocketrycommunity/tags/blocks/solar_array_cells.json").getAsJsonArray("values").size());
     }
+
+    @Test void panelRecipesKeepTheSameMaterialsButUseDistinctInputs() {
+        String prefix = "data/advancedrocketrycommunity/recipes/";
+        var panel = V180SolarData.serverFiles().get(prefix + "solar_panel.json");
+        var arrayPanel = V180SolarArrayData.serverFiles().get(prefix + "solar_array_panel.json");
+        var panelRows = panel.getAsJsonArray("pattern");
+        var arrayRows = arrayPanel.getAsJsonArray("pattern");
+        assertNotEquals(panelRows, arrayRows, "Both outputs use the same crafting grid");
+        assertEquals(panel.getAsJsonObject("key"), arrayPanel.getAsJsonObject("key"));
+        assertEquals("minecraft:crafting_shaped", arrayPanel.get("type").getAsString());
+        assertEquals(1, arrayPanel.getAsJsonObject("result").get("count").getAsInt());
+
+        assertEquals(3, arrayRows.size());
+        StringBuilder grid = new StringBuilder(9);
+        for (var row : arrayRows) {
+            assertEquals(3, row.getAsString().length());
+            grid.append(row.getAsString());
+        }
+        for (char material : new char[]{'G', 'S', 'C'}) {
+            assertEquals(3L, grid.chars().filter(slot -> slot == material).count());
+        }
+    }
+
     @Test void fiveOriginalGridsAreOpaqueAndDeterministic() {
         assertEquals(5, V180SolarArrayData.grids().size());
         for (var entry : V180SolarArrayData.grids().entrySet()) {

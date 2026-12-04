@@ -72,7 +72,7 @@ public final class V180SolarArrayData implements DataProvider {
         files.put(DATA + "tags/blocks/solar_array_cells.json", json("""
                 {"replace":false,"values":["advancedrocketrycommunity:solar_array_panel","advancedrocketrycommunity:machine_casing"]}
                 """));
-        recipe(files, "solar_array_panel", "[\"GGG\",\"SSS\",\"CCC\"]", """
+        recipe(files, "solar_array_panel", "[\"GSG\",\"SGS\",\"CCC\"]", """
                 {"G":{"tag":"forge:glass"},"S":{"item":"advancedrocketrycommunity:silicon_wafer"},"C":{"tag":"forge:ingots/copper"}}
                 """, 1);
         recipe(files, "solar_array", "[\"PGP\",\"CMC\",\"III\"]", """
