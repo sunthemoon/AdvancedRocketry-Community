@@ -54,3 +54,36 @@ recipes, see [Forge 1.20.1 Recipe Manager](https://docs.minecraftforge.net/en/1.
 - The first `runData` at `65d9c478c` completed but the clean-diff check caught
   a final newline that the provider does not emit. The generated file now
   uses the provider's actual output; the failed diff is retained outside Git.
+
+## Verified branch build and native start
+
+On `595c783d9ffe9098fa0df85026743c2f7e1c8539`, two offline `runData`
+runs leave a clean tree. The nine solar data tests pass. `runGameTestServer`
+with `-Dadvancedrocketrycommunity.gameTestBatches=solar_panel_crafting`
+passes both required tests, and the final diff is clean. The 17-member
+`local-verified-source/SHA256SUMS.txt` is
+`b6ec212155344d722b9749145a0cdce4f897283550ab6c24b5db439c77c13b56`.
+The strict repository check passes all 45 checks. The artifact and
+provenance audits pass on the jar with its canonical filename.
+[Hosted regression 47314522266](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/47314522266)
+is still pending a terminal result for the exact tested commit.
+
+The development JAR SHA-256 is
+`ead3b1193aa03a28f05a9eba5c99ba293a6623de0718d9121c00d9bed68dbb04`.
+Among 1,938 assets and data members, only the array-panel recipe differs
+from C6 by bytes. Both packaged recipes match their committed source,
+and only the array-panel pattern differs semantically. The offline
+`s2-successor/admission.json` is
+`cc8d5d190c797ad2b76c449edb269118573370d74dfaf61551917d8c3b0122c5`.
+It verifies all 112 logical groups, 114 frames, 162 authored and generated
+requests, 1,808 seconds of original waits, the original terrain
+preparation and both literal stock oracle pairs.
+
+The native development replay starts at 18:26:04 Taipei time. At 18:26:47
+all 12 identity operations pass on the 91-file copy of the original S1
+checkpoint with 224 advancements. The launched server and client both
+carry the exact W604 JAR. The 15-member native identity seal is
+`c23e002a3ddcc2f8293f9e6deb6ad04216d1b2e3e694782f20907b11b2ead1ae`
+in `s2-successor/native-identity-evidence/SHA256SUMS.txt`. This proves
+identity and startup only; g90, g99, the clean terminal and the original
+continuation are still open. The frozen C6 artifact is unchanged.
