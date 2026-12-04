@@ -140,15 +140,17 @@ in the linked task evidence, not additional owner-packet items.
   that its new empty-hand guard checks. The original 91-file export
   is intact. A two-group native witness on the same bed verifies
   an ordinary hand swap, grounded lever reset and restoration of
-  the existing iron plates and stock. The full S1 input is ready
-  offline. The production and reset frames stay below the unchanged
-  response limit, preserve all 75 original groups and 2,720 seconds
-  of waits, and must both verify to count the steel-plate press.
+  the existing iron plates and stock. The production and reset
+  frames stay below the unchanged response limit and preserve all
+  75 original groups and 2,720 seconds of waits.
   The replay starts from the exact second export after J14's clean
-  release and passes client identity. Both native press frames now
-  pass: the real four-plate output, lever reset, hand swap back and
-  stock restoration are verified. The sealed prefix is 39/75
-  logical groups; the full S1 result and clean export remain open.
+  release and passes client identity. The full S1 session completes
+  all 75 original groups in 76 frames, including the real four-plate
+  output, lever reset and stock restoration. It exits cleanly and
+  seals a new 91-file restart export without modifying its source.
+  The original one-group checkpoint restarts that exact export,
+  verifies its client identity and save/visual group, and seals the
+  clean 91-file S2 input. S2 and the rest of I08 remain open.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -162,10 +164,11 @@ in the linked task evidence, not additional owner-packet items.
   groups and changes only this one hold. It passes the original
   `mine-212` air and inventory checks and stops at `mine-213`
   (221/846), whose original 0.20-second click leaves the block in
-  place. A bounded `mine-213` comparison is ready offline. Its
+  place. The bounded `mine-213` control starts after the I08
+  checkpoint's actual release and required interval. Its
   conditional longer arm also observes `mine-220` at the original
-  duration without changing the six intervening groups. The fixture
-  is unchanged and no restart or new native comparison is claimed.
+  duration without changing the six intervening groups. No fixture
+  change, quarry restart or comparison outcome is claimed yet.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
