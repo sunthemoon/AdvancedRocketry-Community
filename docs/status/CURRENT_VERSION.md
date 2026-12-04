@@ -211,10 +211,10 @@ in the linked task evidence, not additional owner-packet items.
   supplies the second advanced-plate job, still active at
   49 of 900 ticks, and the original station support for S7.
   S7 starts from that exact export after the verified C6
-  release. The original second plate, three press cycles and
-  orientation-controller placement pass through 16 groups
-  and 27 wire requests. The full S7 run and continuation
-  are open.
+  release. The original second plate, three press cycles,
+  orientation-controller placement and first arc steel output
+  pass through 41 groups and 58 wire requests. The full S7
+  run and continuation are open.
   This closes W604's S2–S6 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
