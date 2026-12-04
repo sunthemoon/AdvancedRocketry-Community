@@ -219,10 +219,13 @@ in the linked task evidence, not additional owner-packet items.
   at 40 of 6,000 ticks and six corrected placement approaches
   from the existing south floor. After C6 releases and cools down,
   S8 starts using only its own exact S7 continuation. All twelve
-  identity operations pass, followed by the ninth steel job and
-  three presses in the verified 26-group prefix. S8 is still
-  running and no successor is admitted. This closes W604's S2–S7
-  sessions, not C6 or I08.
+  identity operations pass, followed by the ninth steel job, three
+  presses and the planetary beacon placement. S8 stops after 36
+  groups and 53 wire requests: the loaded guard before `g36` runs
+  before the return from the craft area. Five later tower returns
+  have the same static ordering. There is no S8 export or successor
+  start. W604's S2–S7 sessions remain complete; I08 is open. See
+  [R1208](../work/v1.8.0-root-queue/records/W601.md#r1208-verify-the-s8-cold-tower-return-guard-stop).
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
