@@ -1,8 +1,9 @@
 # W603 — Original spaceflight icons
 
 - Version: v1.8.0. Owner and integrator: Codex.
-- State: original sprites and independent resource-pack preview verified;
-  production bindings, real-client V1 and human provenance review are open.
+- State: production resources and scoped real-GPU captures verified on
+  the separate art branch. Human provenance review and adoption in a
+  later acceptance candidate are open.
 - Input: the owner's 2026-12-04 Codex request to replace lookalike vanilla
   textures with new artwork. The frozen C6 candidate is not modified.
 
@@ -35,12 +36,39 @@ The preview ZIP is
 directory, SHA-256
 `aab5ae0258cd931ce4b79e34bc91f37e0b5ee8d1d1310c1804fdc67aba976fcb`.
 
-For production, allocate a separate v1.8 worktree based on the W602 art
-change. Limit writes to the seven item models, their seven new art
-outputs, the corresponding generators and focused tests, the exact
-historical-copy pack exclusions if needed, and the provenance record.
-Keep the frozen candidate and acceptance inputs unchanged. Verify
-deterministic DataGen, packaged model resolution and absence of duplicate
-IDs, then capture comparable in-game inventory and held-item views,
-including both battery sizes. Record the tested SHA and human provenance
-review before integrating the batch into a later candidate.
+## Packaged art and visual verification
+
+Production resource work is in `D:/GitHub/arce-v180-w603`, branch
+`codex/v1.8.0-w603-spaceflight-art`, based on W602's
+`e20a37ecfce087c3d554503df30735176ff3ae85`. Only the seven v1.8
+model/sprite bindings, their generator and tests, exact archive
+exclusions, and their provenance record were changed. No historical
+resource, registration, recipe, world data or network behavior changed.
+The tested and pushed SHA is `d6bb4e7e9a699504d87a62e1129e956877c80398`.
+The binary JAR SHA-256 is
+`7edfcc6af17f177a91c810cb0e16688b41c3f2f00588db88841f754801f0ece4`.
+
+The first `clean build` found the old models also entered the sources
+archive. The fix applies the same exact exclusions to both archives.
+The repeat `clean build` passed 6,770 unit tests, including all three
+new asset tests. `runData` and `git diff --exit-code` both returned 0.
+Strict repository validation and the packaged provenance audit passed.
+Both archives match the 14 W603 and eight W602 outputs, have no duplicate
+entries, and resolve zero vanilla block/item texture slots across 385
+mod-owned JSON models.
+
+The exact binary ran on Minecraft 1.20.1 / Forge 47.4.10 with an
+RTX 3070 Laptop GPU. The original and vanilla ore walls were captured
+side by side, all seven icons were checked in the inventory hotbar and
+held individually, and the separate silhouettes of the two battery
+sizes are visible. This is scoped V1 evidence for these assets, not a
+release Gate. The disposable world was deleted after capture.
+
+Integration evidence:
+`D:/GitHub/ARCE-Task-Evidence/root-queue/W603-item-icon-integration/SHA256SUMS.txt`.
+The 43 entries verify at
+`e32f5c971ec4407c0cb2db8f5d99249bf6492a4b6343e17afc06dcf8f4fe6216`.
+[Hosted regression 47237869671](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/47237869671)
+tracks the full current-commit GameTest. The frozen C6 candidate and
+its acceptance records do not change. Human provenance review is still
+required before this batch becomes a later acceptance candidate.
