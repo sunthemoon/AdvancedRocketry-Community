@@ -219,13 +219,16 @@ in the linked task evidence, not additional owner-packet items.
   at 40 of 6,000 ticks and six corrected placement approaches
   from the existing south floor. After C6 releases and cools down,
   S8 starts using only its own exact S7 continuation. All twelve
-  identity operations pass, followed by the ninth steel job, three
-  presses and the planetary beacon placement. S8 stops after 36
-  groups and 53 wire requests: the loaded guard before `g36` runs
-  before the return from the craft area. Five later tower returns
-  have the same static ordering. There is no S8 export or successor
-  start. W604's S2–S7 sessions remain complete; I08 is open. See
-  [R1208](../work/v1.8.0-root-queue/records/W601.md#r1208-verify-the-s8-cold-tower-return-guard-stop).
+  identity operations pass, followed by the ninth steel job and
+  three presses. The corrected S8 retry passes all six tower
+  returns and all twelve placements. It stops after 70 groups and
+  118 wire requests: ordinary rocket validation passes, but the
+  final `g70` post-Shift lookup does not find a rocket. The
+  empty-hand correction is checked offline, not yet natively.
+  There is no S8 export or successor start. W604's S2–S7 sessions
+  remain complete; I08 is open. See
+  [R1212](../work/v1.8.0-root-queue/records/W601.md#r1212-pass-all-six-s8-returns-and-identify-the-final-assembly-stop)
+  and [R1213](../work/v1.8.0-root-queue/records/W601.md#r1213-qualify-the-bounded-empty-hand-assembly-input-offline).
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
