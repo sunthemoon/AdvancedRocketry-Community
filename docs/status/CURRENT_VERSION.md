@@ -154,8 +154,12 @@ in the linked task evidence, not additional owner-packet items.
   clean 91-file S2 input. Its arc and press approaches are checked
   against that export and the original stock oracles. The S2 overlay
   passes offline checks. S2 starts from the exact checkpoint export
-  after the released G06 observation and passes client identity.
-  Its terminal and the rest of I08 remain open.
+  after the released G06 observation and passes client identity and
+  the first original arc output and input checks. The `g38` steel
+  press and reset also pass in the 39-group native prefix, with
+  the original eight-plate stock check and no hand swap. The original
+  16-group continuation verifies offline and still needs a clean
+  S2 export. The S2 terminal and the rest of I08 remain open.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -173,8 +177,10 @@ in the linked task evidence, not additional owner-packet items.
   air stop with verified aim, grounded stance and shovel. The matched
   0.35-second `mine-213` arm passes both original checks, and the same
   run passes `mine-220` at its unchanged 0.20 seconds. Only `mine-213`
-  is qualified for a new duration in the full replay; the quarry
-  restart remains open.
+  is qualified for a new duration in the full replay. Both compiled
+  846-group variants and the unchanged first restart verify offline.
+  The full retry waits for the exact S2 release; the quarry restart
+  remains open.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
