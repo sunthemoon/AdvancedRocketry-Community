@@ -99,9 +99,10 @@ in the linked task evidence, not additional owner-packet items.
   Moon prerequisite; I06 stopped at generator placement. Round 22's input
   overlays ([W598](../work/v1.8.0-root-queue/records/W598.md)) now have
   offline-qualified replay inputs for 30 original B06, A02, E01
-  and I07 sessions. None has run natively. A separate G06
-  crafting-window observation is prepared offline; the
-  input cause remains open.
+  and I07 sessions. Those full replays have not started. The separate
+  G06 observation passes its original stock checks in all 29 assigned
+  groups after an encoding-only launcher retry. The complete capture
+  does not score the full G06 root or explain the historical stock stop.
   [W600](../work/v1.8.0-root-queue/records/W600.md) reproduced all three
   stops on C6, then passed the same checks on the adjusted prefixes: J14
   and I08 travel before their protected Moon access, and I06 aims at its
@@ -150,7 +151,11 @@ in the linked task evidence, not additional owner-packet items.
   seals a new 91-file restart export without modifying its source.
   The original one-group checkpoint restarts that exact export,
   verifies its client identity and save/visual group, and seals the
-  clean 91-file S2 input. S2 and the rest of I08 remain open.
+  clean 91-file S2 input. Its arc and press approaches are checked
+  against that export and the original stock oracles. The S2 overlay
+  passes offline checks. S2 starts from the exact checkpoint export
+  after the released G06 observation and passes client identity.
+  Its terminal and the rest of I08 remain open.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -164,11 +169,12 @@ in the linked task evidence, not additional owner-packet items.
   groups and changes only this one hold. It passes the original
   `mine-212` air and inventory checks and stops at `mine-213`
   (221/846), whose original 0.20-second click leaves the block in
-  place. The bounded `mine-213` control starts after the I08
-  checkpoint's actual release and required interval. Its
-  conditional longer arm also observes `mine-220` at the original
-  duration without changing the six intervening groups. No fixture
-  change, quarry restart or comparison outcome is claimed yet.
+  place. The bounded `mine-213` control reproduces the 0.20-second
+  air stop with verified aim, grounded stance and shovel. The matched
+  0.35-second `mine-213` arm passes both original checks, and the same
+  run passes `mine-220` at its unchanged 0.20 seconds. Only `mine-213`
+  is qualified for a new duration in the full replay; the quarry
+  restart remains open.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
