@@ -134,16 +134,25 @@ in the linked task evidence, not additional owner-packet items.
   export and stopped-attempt evidence remain intact. The next
   original session, `s1`, stops at 38/75: the steel placement
   passes, but the trigger clicks the iron below the lever at
-  `g38`. It exports no world. The same grounded trigger/reset
-  approach that passed `g291` is verified offline. The measured
-  s1 retry is running from the unchanged second export.
+  `g38`. It exports no world. The measured retry consumes the steel
+  block and passes the original four-plate stock check, but stops
+  at 38/75 before the reset click: the four plates occupy the slot
+  that its new empty-hand guard checks. The original 91-file export
+  is intact. A two-group native witness on the same bed verifies
+  an ordinary hand swap, grounded lever reset and restoration of
+  the existing iron plates and stock. The full S1 replay still
+  must verify those actions with its own steel output.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
   assertions, then stops at the next air check, `mine-212`
-  (220/846). The new pose must be observed before choosing its
-  correction. The fixture was unchanged and no restart world
-  was exported.
+  (220/846), without changing the fixture or exporting a restart.
+  The matched `mine-212` control reproduces the original 0.20-second
+  air failure, with the player grounded, holding the intended shovel
+  and aiming at dark moon turf at `36 19 28`. The matched 0.35-second
+  arm passes all 188 wire groups, including the original air and stock
+  assertions at the same aim. Only this one hold is eligible for the
+  next full replay. No full retry or restart is claimed yet.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
