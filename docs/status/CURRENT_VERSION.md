@@ -140,8 +140,11 @@ in the linked task evidence, not additional owner-packet items.
   that its new empty-hand guard checks. The original 91-file export
   is intact. A two-group native witness on the same bed verifies
   an ordinary hand swap, grounded lever reset and restoration of
-  the existing iron plates and stock. The full S1 replay still
-  must verify those actions with its own steel output.
+  the existing iron plates and stock. The full S1 input is ready
+  offline. The production and reset frames stay below the unchanged
+  response limit, preserve all 75 original groups and 2,720 seconds
+  of waits, and must both verify to count the steel-plate press.
+  It waits for J14's actual terminal and release.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
@@ -151,8 +154,10 @@ in the linked task evidence, not additional owner-packet items.
   air failure, with the player grounded, holding the intended shovel
   and aiming at dark moon turf at `36 19 28`. The matched 0.35-second
   arm passes all 188 wire groups, including the original air and stock
-  assertions at the same aim. Only this one hold is eligible for the
-  next full replay. No full retry or restart is claimed yet.
+  assertions at the same aim. The next full replay keeps all 846
+  groups and changes only this one hold. It starts at 13:02:22 Taipei
+  time and passes client identity. The full result and first restart
+  remain open.
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
