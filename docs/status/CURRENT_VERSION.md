@@ -222,14 +222,15 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S8 sessions pass. S9 passes the original elevator,
-  fuel loader, observatory, lathe and fluid cargo menu checks, then
-  stops at the monitoring station after 32 groups and 76 wire requests.
-  Its original fixture has no owner; normal player placement is checked
-  offline but has not run. S9 exports no world; the other direct S8
-  successors and I08 remain open. See
-  [R1222](../work/v1.8.0-root-queue/records/W601.md#r1222-verify-the-grounded-s9-stances-and-reach-the-monitor-stop)
-  and [R1223](../work/v1.8.0-root-queue/records/W601.md#r1223-verify-the-saved-monitor-has-no-owner).
+  disk. W604's S2–S9 sessions pass. The representative S9 retry
+  passes all 63 authored groups and 140 wire requests, including
+  the original monitoring station menu after normal player
+  placement, the exact same-beacon validation after reloading, both
+  finder heading captures, the empty-chip refusal and the final
+  identity readback. The finder frames were visually reviewed, not
+  the entire I08 row. S9 exports no world and does not qualify the
+  other 35 direct S8 successors. See
+  [R1231](../work/v1.8.0-root-queue/records/W601.md#r1231-complete-the-representative-w604-s9-session).
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -307,8 +308,16 @@ in the linked task evidence, not additional owner-packet items.
   and [R1205](../work/v1.8.0-root-queue/records/W601.md#r1205-record-the-repeated-full-route-mine-348-stop).
   [R1225](../work/v1.8.0-root-queue/records/W601.md#r1225-correct-the-observer-jars-resource-pack-metadata)
   proves the isolated diagnostic observes two scoped native breaks and
-  excludes an out-of-area break. The real continuous mining comparison
-  has not run with the observer.
+  excludes an out-of-area break.
+  [R1229](../work/v1.8.0-root-queue/records/W601.md#r1229-start-the-continuous-c6-observer-on-the-original-quarry-route)
+  starts the observer on the original C6 fixture and full original
+  quarry queue. It stops at the earlier `mine-308` stock predicate,
+  after 316 groups. The original air check passes. A read-only witness
+  finds a nearby dropped cobblestone and 15 in slot 15 rather than the
+  expected 16; other monitored slots match. The adjacent pickup walk
+  is a static proposal, not a native fix. `mine-348` is not reached,
+  and there is no export or r17 admission. See
+  [R1230](../work/v1.8.0-root-queue/records/W601.md#r1230-capture-the-actual-stock-and-nearby-drop-at-the-earlier-c6-stop).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
