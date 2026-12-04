@@ -145,8 +145,10 @@ in the linked task evidence, not additional owner-packet items.
   response limit, preserve all 75 original groups and 2,720 seconds
   of waits, and must both verify to count the steel-plate press.
   The replay starts from the exact second export after J14's clean
-  release and passes client identity. No press or full S1 result
-  is claimed yet.
+  release and passes client identity. Both native press frames now
+  pass: the real four-plate output, lever reset, hand swap back and
+  stock restoration are verified. The sealed prefix is 39/75
+  logical groups; the full S1 result and clean export remain open.
   J14's matched `mine-211` diagnostic reproduces the air-check
   stop at 0.20 seconds and passes all 186 groups at 0.35 seconds.
   The full retry passes `mine-211`'s original air and inventory
