@@ -172,8 +172,13 @@ in the linked task evidence, not additional owner-packet items.
   The corrected S3 rerun uses the hatch approach that passed on both
   sides in the continuation, with all stock predicates unchanged.
   On the same export it passes the first extraction and both actions
-  of the first input group. The complete S3 result is open. This
-  closes W604's S2 sessions, not C6 or the whole I08 row.
+  of the first input group and stops after 54 of 75 groups. The
+  press block is placed, but the unsupported lever aim lands on the
+  iron support and the original consumption predicate fails. No
+  export or S3 checkpoint runs. The next replay binds the two lever
+  aims to the grounded approach already seen in S2, keeps the
+  original predicates, and passes native identity. Its complete
+  result is open. This closes W604's S2 sessions, not C6 or I08.
 
   J14's full C6 replay passes the original predicates for `mine-211`
   through `mine-214` with the separately qualified holds, and for
@@ -190,7 +195,10 @@ in the linked task evidence, not additional owner-packet items.
   unexplained. The repeat stops at `mine-348` after 356 of 846 groups:
   the original post-click air predicate fails, so the stock predicate
   does not run. Offline geometry reaches the turf but does not establish
-  the actual hit or cause. Two isolated diagnostic drafts are unrun.
+  the actual hit or cause. The matched diagnostic checkpoint stops
+  after 62 groups at `mine-54`, with the game menu still open after
+  the original Escape operation. It exports nothing, so none of
+  the three `mine-348` arms run.
   The original 352-group r17 restart and video remain blocked without
   a clean J14 export. See [R1131](../work/v1.8.0-root-queue/records/W601.md#r1131-record-the-released-c6-stop-at-the-moon-turf-block-check).
   No whole row, score, or Required Gate changed.
