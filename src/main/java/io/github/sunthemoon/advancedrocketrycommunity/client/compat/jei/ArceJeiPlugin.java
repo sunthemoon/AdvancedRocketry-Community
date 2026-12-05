@@ -154,10 +154,11 @@ public final class ArceJeiPlugin implements IModPlugin {
                 recipesGui.showTypes(List.of(PrecisionAssemblerJeiCategory.TYPE));
             }
         };
+        var progressAreas = List.of(progressArea);
         registration.addGuiContainerHandler(PrecisionAssemblerScreen.class, new IGuiContainerHandler<>() {
             @Override
             public List<IGuiClickableArea> getGuiClickableAreas(PrecisionAssemblerScreen screen, double x, double y) {
-                return List.of(progressArea);
+                return PrecisionAssemblerScreen.isOverProgress(x, y) ? progressAreas : List.of();
             }
         });
     }

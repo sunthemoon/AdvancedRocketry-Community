@@ -98,6 +98,12 @@ class MachineScreenLayoutTest {
                 assertEquals(area.contains(x, y), PrecisionAssemblerScreen.isOverProgress(x, y), x + "," + y);
             }
         }
+        assertTrue(PrecisionAssemblerScreen.isOverProgress(157.5, 71.0));
+        assertTrue(PrecisionAssemblerScreen.isOverProgress(229.9, 81.9));
+        assertFalse(PrecisionAssemblerScreen.isOverProgress(17.9, 71.0));
+        assertFalse(PrecisionAssemblerScreen.isOverProgress(157.5, 70.9));
+        assertFalse(PrecisionAssemblerScreen.isOverProgress(230.0, 81.9));
+        assertFalse(PrecisionAssemblerScreen.isOverProgress(229.9, 82.0));
     }
 
     @Test void assemblerProgressTooltipKeepsTheValueAndAddsTheRecipeHintOnlyWhenAvailable() {

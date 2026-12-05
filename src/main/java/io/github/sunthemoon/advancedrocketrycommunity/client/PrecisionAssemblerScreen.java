@@ -68,7 +68,7 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
         recipeShortcutAvailable = available;
     }
 
-    static boolean isOverProgress(int x, int y) {
+    public static boolean isOverProgress(double x, double y) {
         return x >= PROGRESS_LEFT && x < PROGRESS_LEFT + PROGRESS_WIDTH
                 && y >= PROGRESS_TOP && y < PROGRESS_TOP + PROGRESS_HEIGHT;
     }
@@ -93,14 +93,14 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
                 lines.addAll(font.split(diagnosticLocation(), wrapWidth));
             }
             graphics.renderTooltip(font, lines, mouseX, mouseY);
-        } else if (isHovering(ENERGY_GAUGE_LEFT, ENERGY_GAUGE_Y, ENERGY_GAUGE_WIDTH, ENERGY_GAUGE_HEIGHT, mouseX, mouseY)) {
-            graphics.renderTooltip(font, Component.translatable(
-                    "tooltip.advancedrocketrycommunity.energy",
-                    menu.energyStored(), menu.energyCapacity()), mouseX, mouseY);
         } else if (isOverProgress(mouseX - leftPos, mouseY - topPos)) {
             graphics.renderComponentTooltip(font,
                     progressTooltip(menu.progress(), menu.totalProcessingTicks(), recipeShortcutAvailable),
                     mouseX, mouseY);
+        } else if (isHovering(ENERGY_GAUGE_LEFT, ENERGY_GAUGE_Y, ENERGY_GAUGE_WIDTH, ENERGY_GAUGE_HEIGHT, mouseX, mouseY)) {
+            graphics.renderTooltip(font, Component.translatable(
+                    "tooltip.advancedrocketrycommunity.energy",
+                    menu.energyStored(), menu.energyCapacity()), mouseX, mouseY);
         } else if (isHovering(8, 109, 228, 21, mouseX, mouseY)) {
             menu.diagnosticReason().ifPresent(reason -> graphics.renderTooltip(
                     font, diagnosticLocation(), mouseX, mouseY));
