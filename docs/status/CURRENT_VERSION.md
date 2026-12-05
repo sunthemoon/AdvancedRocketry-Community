@@ -377,16 +377,21 @@ in the linked task evidence, not additional owner-packet items.
   run exports or starts r17. Short `m375a` reproduces the upper
   failure and measures 12 in slot 16, with the other 16 predicates
   matching and one nearby dropped item. The lower stone stays
-  intact. The proposed approach is modeled but not yet tested
-  with movement. The 16 later J14 sessions have an offline
-  projection only; r1 still needs a clean r17 export.
+  intact. `m375b` passes natural upper stock without a pulse;
+  `m375c` measures the empty-shelf stopping position with the
+  lower stone and prior stock unchanged. Pickup after movement
+  remains unobserved. The new guarded `q610` full parent is running
+  on the original fixture with 1,699 fixed requests. Both pickup
+  guards retain their original stock checks. The unchanged r17 is
+  not yet queued; the 16 later J14 sessions have an offline
+  projection only and r1 still needs a clean r17 export.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
   [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6),
   [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision),
   [R1294–R1302](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort),
-  and [R1303–R1308](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world).
+  and [R1303–R1310](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
