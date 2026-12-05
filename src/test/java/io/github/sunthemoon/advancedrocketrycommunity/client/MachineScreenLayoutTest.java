@@ -2,6 +2,7 @@ package io.github.sunthemoon.advancedrocketrycommunity.client;
 
 import static org.junit.jupiter.api.Assertions.*;
 
+import com.google.gson.JsonObject;
 import com.google.gson.JsonParser;
 import io.github.sunthemoon.advancedrocketrycommunity.client.equipment.SuitWorkstationScreen;
 import io.github.sunthemoon.advancedrocketrycommunity.datagen.V180EquipmentData;
@@ -48,20 +49,57 @@ class MachineScreenLayoutTest {
     }
 
     @Test void bilingualAssemblerHeadersFitInsideTheFrameAndAboveSlotsAndGauge() throws Exception {
+        assertTrue(PrecisionAssemblerScreen.INPUT_LABEL_RIGHT < PrecisionAssemblerScreen.ENERGY_GAUGE_LEFT);
+        assertTrue(PrecisionAssemblerScreen.ENERGY_GAUGE_LEFT + PrecisionAssemblerScreen.ENERGY_GAUGE_WIDTH
+                < PrecisionAssemblerScreen.OUTPUT_LABEL_LEFT);
+        assertTrue(width("FE") <= PrecisionAssemblerScreen.ENERGY_GAUGE_WIDTH);
+        assertTrue(PrecisionAssemblerScreen.OUTPUT_LABEL_RIGHT <= 239 - 4);
         for (String locale : new String[]{"en_us", "zh_cn"}) {
-            var path = Path.of("src/generated/v1.2/resources/assets/advancedrocketrycommunity_v120/lang", locale + ".json");
-            var language = JsonParser.parseString(Files.readString(path)).getAsJsonObject();
-            int outputLeft = PrecisionAssemblerScreen.OUTPUT_LABEL_RIGHT
-                    - width(language.get("screen.advancedrocketrycommunity.precision_assembler.outputs").getAsString());
-            assertTrue(outputLeft >= 151 + width("FE") + 4, locale);
-            assertTrue(PrecisionAssemblerScreen.OUTPUT_LABEL_RIGHT <= 239 - 4);
-            assertTrue(18 + width(language.get("screen.advancedrocketrycommunity.precision_assembler.inputs").getAsString())
-                    <= 151 - 4, locale);
+            var language = assemblerLanguage(locale);
+            assertFalse(BoundedTextLayout.fit(
+                    language.get("screen.advancedrocketrycommunity.precision_assembler.outputs").getAsString(),
+                    PrecisionAssemblerScreen.OUTPUT_LABEL_RIGHT - PrecisionAssemblerScreen.OUTPUT_LABEL_LEFT,
+                    MachineScreenLayoutTest::width).shortened(), locale);
+            assertFalse(BoundedTextLayout.fit(
+                    language.get("screen.advancedrocketrycommunity.precision_assembler.inputs").getAsString(),
+                    PrecisionAssemblerScreen.INPUT_LABEL_RIGHT - PrecisionAssemblerScreen.INPUT_LABEL_LEFT,
+                    MachineScreenLayoutTest::width).shortened(), locale);
             assertTrue(PrecisionAssemblerScreen.RESOURCE_LABEL_Y >= 18 + 4);
             assertTrue(PrecisionAssemblerScreen.RESOURCE_LABEL_Y + 9 + 2 <= PrecisionAssemblerScreen.ENERGY_GAUGE_Y);
             assertTrue(PrecisionAssemblerScreen.RESOURCE_LABEL_Y + 9 + 2 <= 35);
             assertEquals(71, PrecisionAssemblerScreen.ENERGY_GAUGE_Y + PrecisionAssemblerScreen.ENERGY_GAUGE_HEIGHT);
         }
+    }
+
+    @Test void longAssemblerTextFitsItsOwnRegionWithoutShrinkingTheFont() throws Exception {
+        assertTrue(PrecisionAssemblerScreen.PANEL_LABEL_RIGHT < PrecisionAssemblerScreen.PANEL_WIDTH);
+        for (String locale : new String[]{"en_us", "zh_cn"}) {
+            var language = assemblerLanguage(locale);
+            var title = language.get("menu.advancedrocketrycommunity.precision_assembler").getAsString();
+            assertLongLabelFits(title, PrecisionAssemblerScreen.PANEL_LABEL_RIGHT
+                    - PrecisionAssemblerScreen.TITLE_LABEL_LEFT);
+            assertLongLabelFits(title, PrecisionAssemblerScreen.PANEL_LABEL_RIGHT
+                    - PrecisionAssemblerScreen.INVENTORY_LABEL_LEFT);
+            assertLongLabelFits(language.get("screen.advancedrocketrycommunity.precision_assembler.inputs").getAsString(),
+                    PrecisionAssemblerScreen.INPUT_LABEL_RIGHT - PrecisionAssemblerScreen.INPUT_LABEL_LEFT);
+            assertLongLabelFits(language.get("screen.advancedrocketrycommunity.precision_assembler.outputs").getAsString(),
+                    PrecisionAssemblerScreen.OUTPUT_LABEL_RIGHT - PrecisionAssemblerScreen.OUTPUT_LABEL_LEFT);
+            assertLongLabelFits(title, PrecisionAssemblerScreen.PANEL_WIDTH - 2 * PrecisionAssemblerScreen.STATUS_LABEL_INSET);
+        }
+    }
+
+    private static JsonObject assemblerLanguage(String locale) throws Exception {
+        var path = Path.of("src/generated/v1.2/resources/assets/advancedrocketrycommunity_v120/lang", locale + ".json");
+        return JsonParser.parseString(Files.readString(path)).getAsJsonObject();
+    }
+
+    private static void assertLongLabelFits(String text, int available) {
+        var label = (text + " ").repeat(12).stripTrailing();
+        assertTrue(width(label) > available);
+        var line = BoundedTextLayout.fit(label, available, MachineScreenLayoutTest::width);
+        assertTrue(line.shortened());
+        assertEquals(1.0F, line.scale());
+        assertTrue(line.text().endsWith("...") && width(line.text()) <= available);
     }
 
     @Test void suitHintButtonsAndInventoryTitleOccupySeparateRowsAtScalesTwoAndThree() {

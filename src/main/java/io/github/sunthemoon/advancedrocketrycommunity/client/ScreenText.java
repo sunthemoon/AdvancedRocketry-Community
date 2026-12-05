@@ -2,6 +2,7 @@ package io.github.sunthemoon.advancedrocketrycommunity.client;
 
 import java.util.ArrayList;
 import java.util.List;
+import java.util.Optional;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.components.Button;
@@ -56,21 +57,27 @@ public final class ScreenText {
 
     public boolean renderTooltip(GuiGraphics graphics, Font font, int left, int top, int mouseX, int mouseY,
                                  List<Component> details) {
-        for (Label label : shortened) {
-            if (mouseX >= left + label.x() && mouseX < left + label.x() + label.width()
-                    && mouseY >= top + label.y() && mouseY < top + label.y() + label.height()) {
-                List<Component> lines = new ArrayList<>();
-                lines.add(label.full());
-                lines.addAll(details);
-                graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
-                return true;
-            }
-        }
-        return false;
+        var full = shortenedAt(mouseX - left, mouseY - top);
+        if (full.isEmpty()) { return false; }
+        List<Component> lines = new ArrayList<>();
+        lines.add(full.orElseThrow());
+        lines.addAll(details);
+        graphics.renderComponentTooltip(font, lines, mouseX, mouseY);
+        return true;
     }
 
     public boolean renderTooltip(GuiGraphics graphics, Font font, int left, int top, int mouseX, int mouseY) {
         return renderTooltip(graphics, font, left, top, mouseX, mouseY, List.of());
+    }
+
+    Optional<Component> shortenedAt(int x, int y) {
+        for (Label label : shortened) {
+            if (x >= label.x() && x < label.x() + label.width()
+                    && y >= label.y() && y < label.y() + label.height()) {
+                return Optional.of(label.full());
+            }
+        }
+        return Optional.empty();
     }
 
     public static Button fitButton(Button button, Font font) {

@@ -6,6 +6,7 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.multiblock.pattern
 import io.github.sunthemoon.advancedrocketrycommunity.machine.precision.PrecisionAssemblerMenu;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessFailureCode;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessMachineState;
+import java.util.ArrayList;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
@@ -19,6 +20,16 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     public static final int OUTPUT_LABEL_RIGHT = 230;
     public static final int ENERGY_GAUGE_Y = 34;
     public static final int ENERGY_GAUGE_HEIGHT = 37;
+    static final int PANEL_WIDTH = 244;
+    static final int TITLE_LABEL_LEFT = 9;
+    static final int INVENTORY_LABEL_LEFT = 18;
+    static final int PANEL_LABEL_RIGHT = PANEL_WIDTH - 9;
+    static final int ENERGY_GAUGE_LEFT = 151;
+    static final int ENERGY_GAUGE_WIDTH = 14;
+    static final int INPUT_LABEL_LEFT = 18;
+    static final int INPUT_LABEL_RIGHT = ENERGY_GAUGE_LEFT - 4;
+    static final int OUTPUT_LABEL_LEFT = ENERGY_GAUGE_LEFT + ENERGY_GAUGE_WIDTH + 4;
+    static final int STATUS_LABEL_INSET = 6;
     private static final int PANEL_TOP = 0xFF253541;
     private static final int PANEL_BOTTOM = 0xFF111A22;
     private static final int PANEL_EDGE = 0xFF91AEB9;
@@ -29,14 +40,15 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     private static final int ALERT = 0xFFFF746C;
     private static final int ENERGY = 0xFFF0B15A;
     private static final int ACTIVE = 0xFF61D7D3;
+    private final ScreenText text = new ScreenText();
 
     public PrecisionAssemblerScreen(PrecisionAssemblerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
-        imageWidth = 244;
+        imageWidth = PANEL_WIDTH;
         imageHeight = 225;
-        titleLabelX = 9;
+        titleLabelX = TITLE_LABEL_LEFT;
         titleLabelY = 7;
-        inventoryLabelX = 18;
+        inventoryLabelX = INVENTORY_LABEL_LEFT;
         inventoryLabelY = 133;
     }
 
@@ -46,7 +58,15 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
 
-        if (isHovering(151, ENERGY_GAUGE_Y, 14, ENERGY_GAUGE_HEIGHT, mouseX, mouseY)) {
+        var shortened = text.shortenedAt(mouseX - leftPos, mouseY - topPos);
+        if (shortened.isPresent()) {
+            int wrapWidth = Math.max(1, Math.min(240, width - 24));
+            var lines = new ArrayList<>(font.split(shortened.orElseThrow(), wrapWidth));
+            if (isHovering(8, 109, 228, 11, mouseX, mouseY) && menu.diagnosticReason().isPresent()) {
+                lines.addAll(font.split(diagnosticLocation(), wrapWidth));
+            }
+            graphics.renderTooltip(font, lines, mouseX, mouseY);
+        } else if (isHovering(ENERGY_GAUGE_LEFT, ENERGY_GAUGE_Y, ENERGY_GAUGE_WIDTH, ENERGY_GAUGE_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable(
                     "tooltip.advancedrocketrycommunity.energy",
                     menu.energyStored(), menu.energyCapacity()), mouseX, mouseY);
@@ -70,7 +90,7 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
         graphics.renderOutline(x + 4, y + 18, imageWidth - 8, 113, 0xFF536F79);
 
         ContainerSlotBackground.draw(graphics, menu.slots, x, y, SLOT_EDGE, RECESS);
-        drawVerticalGauge(graphics, x + 151, y + ENERGY_GAUGE_Y, 14, ENERGY_GAUGE_HEIGHT,
+        drawVerticalGauge(graphics, x + ENERGY_GAUGE_LEFT, y + ENERGY_GAUGE_Y, ENERGY_GAUGE_WIDTH, ENERGY_GAUGE_HEIGHT,
                 menu.energyStored(), menu.energyCapacity(), ENERGY);
 
         graphics.fill(x + 18, y + 71, x + 230, y + 82, SLOT_EDGE);
@@ -83,13 +103,16 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        graphics.drawString(font, title, titleLabelX, titleLabelY, TEXT, false);
-        graphics.drawString(font, playerInventoryTitle, inventoryLabelX, inventoryLabelY, MUTED, false);
-        graphics.drawString(font, Component.translatable(
-                "screen.advancedrocketrycommunity.precision_assembler.inputs"), 18, RESOURCE_LABEL_Y, MUTED, false);
-        Component outputs = Component.translatable("screen.advancedrocketrycommunity.precision_assembler.outputs");
-        graphics.drawString(font, outputs, OUTPUT_LABEL_RIGHT - font.width(outputs), RESOURCE_LABEL_Y, MUTED, false);
-        graphics.drawString(font, "FE", 151, RESOURCE_LABEL_Y, MUTED, false);
+        text.clear();
+        text.draw(graphics, font, title, titleLabelX, titleLabelY, PANEL_LABEL_RIGHT - titleLabelX, TEXT);
+        text.draw(graphics, font, playerInventoryTitle, inventoryLabelX, inventoryLabelY,
+                PANEL_LABEL_RIGHT - inventoryLabelX, MUTED);
+        text.draw(graphics, font, Component.translatable("screen.advancedrocketrycommunity.precision_assembler.inputs"),
+                INPUT_LABEL_LEFT, RESOURCE_LABEL_Y, INPUT_LABEL_RIGHT - INPUT_LABEL_LEFT, MUTED);
+        text.centered(graphics, font, Component.translatable("screen.advancedrocketrycommunity.precision_assembler.outputs"),
+                OUTPUT_LABEL_LEFT, RESOURCE_LABEL_Y, OUTPUT_LABEL_RIGHT - OUTPUT_LABEL_LEFT, MUTED);
+        text.centered(graphics, font, Component.literal("FE"), ENERGY_GAUGE_LEFT, RESOURCE_LABEL_Y,
+                ENERGY_GAUGE_WIDTH, MUTED);
         for (int slot = 0; slot < 5; slot++) {
             graphics.drawCenteredString(font, Integer.toString(slot), 26 + slot * 22, 56, MUTED);
         }
@@ -97,26 +120,26 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
             graphics.drawCenteredString(font, Integer.toString(slot), 195 + slot * 22, 56, MUTED);
         }
 
-        drawCenteredFit(graphics, Component.translatable(
+        drawStatus(graphics, Component.translatable(
                 "screen.advancedrocketrycommunity.precision_assembler.formation",
                 Component.translatable(statusKey("formation", menu.formationState().name()))),
                 88, menu.formationState() == MultiblockFormationState.FORMED ? ACTIVE : ALERT);
         ProcessMachineState state = menu.processState();
-        drawCenteredFit(graphics, Component.translatable(
+        drawStatus(graphics, Component.translatable(
                 "screen.advancedrocketrycommunity.precision_assembler.process",
                 Component.translatable(statusKey("process", state.name()))),
                 99, processColor(state));
 
         menu.diagnosticReason().ifPresentOrElse(
                 reason -> {
-                    drawCenteredFit(graphics, Component.translatable(statusKey("diagnostic", reason.name())),
+                    drawStatus(graphics, Component.translatable(statusKey("diagnostic", reason.name())),
                             110, ALERT);
-                    drawCenteredFit(graphics, diagnosticLocation(), 121, MUTED);
+                    drawStatus(graphics, diagnosticLocation(), 121, MUTED);
                 },
                 () -> {
                     ProcessFailureCode failure = menu.processFailure();
                     if (failure != ProcessFailureCode.NONE) {
-                        drawCenteredFit(graphics,
+                        drawStatus(graphics,
                                 menu.recipeReason() == RecipeMenuReason.NONE
                                         ? Component.translatable(statusKey("failure", failure.name()))
                                         : Component.translatable(menu.recipeReason().translationKey()),
@@ -147,19 +170,8 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
                 + group + "." + name.toLowerCase(Locale.ROOT);
     }
 
-    private void drawCenteredFit(GuiGraphics graphics, Component value, int y, int color) {
-        int width = font.width(value);
-        int maximum = imageWidth - 12;
-        if (width <= maximum) {
-            graphics.drawCenteredString(font, value, imageWidth / 2, y, color);
-            return;
-        }
-        float factor = (float) maximum / width;
-        graphics.pose().pushPose();
-        graphics.pose().translate(imageWidth / 2.0F, y, 0.0F);
-        graphics.pose().scale(factor, factor, 1.0F);
-        graphics.drawCenteredString(font, value, 0, 0, color);
-        graphics.pose().popPose();
+    private void drawStatus(GuiGraphics graphics, Component value, int y, int color) {
+        text.centered(graphics, font, value, STATUS_LABEL_INSET, y, imageWidth - 2 * STATUS_LABEL_INSET, color);
     }
 
     private static void drawVerticalGauge(
