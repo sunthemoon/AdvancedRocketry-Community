@@ -356,14 +356,18 @@ in the linked task evidence, not additional owner-packet items.
   ABORT on the same tin ore, not STOP or BREAK. The subsequent stock
   predicate does not run. Short `m350v` then passes the original air
   and stock with a 0.82-second hold and read-only checks of the stone
-  exposed after the break. The instrumented failure and short result
-  are sealed; continuous qualification, the full quarry and r17
-  remain open. See
+  exposed after the break. Continuous `m350w` passes all 724 requests
+  on the same 0.82-second input, including the original stock and both
+  stone reads. Only the intended tin is dug in the observed window.
+  The input result is sealed. The clean `q608` complete quarry is
+  running on the original K16/v2 source without the diagnostic Forge
+  observer. No successful parent terminal, export or r17 is yet known.
+  See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
   [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6),
   [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision),
-  and [R1294–R1295](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort).
+  and [R1294–R1299](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
