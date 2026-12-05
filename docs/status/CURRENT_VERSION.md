@@ -276,8 +276,13 @@ in the linked task evidence, not additional owner-packet items.
   (8 groups and 12 requests each). The six planned label captures
   are reviewed; abbreviated labels reveal their full text. The
   W608 progress-hover and JEI tooltip still overlap. [W609](../work/v1.8.0-root-queue/records/W609.md)
-  combines them on a separate branch; hosted and native verification
-  of the fix and integration remain open.
+  combines them on a separate branch. The hosted build passes
+  6,770 tests and both DataGen runs. All three native controls
+  confirm the single tooltip and FE boundary; real JEI navigation
+  works with JEI, and numeric progress is readable without it.
+  The hosted GameTest union and integration remain open. The
+  separate long-caption overflow in the opened recipe card is
+  [W610](../work/v1.8.0-root-queue/TASK-W610-PRECISION-JEI-COST-CAPTION.md).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -319,12 +324,15 @@ in the linked task evidence, not additional owner-packet items.
   before `mine-268`: stone breaks and the post-break wait passes,
   but the expected stock is not confirmed. Its actual inventory and
   the cause remain open; it never reaches `mine-350` or supplies r17.
-  The q607 full retry uses the same candidate and route and passes the
-  original prefix through `mine-100` (109 groups, 216 requests).
-  Only a qualified, post-failure diagnostic is added for the exact
-  stock mismatch. The result, export and r17 remain open. See
+  The q607 retry passes that same `mine-268` inventory check without
+  triggering the failure probe, passes `mine-309`, and then stops at
+  the same `mine-350` air check as q604 (358 groups, 718 requests).
+  It has no export and does not start r17. The non-exporting
+  diagnostic now runs with the same original inputs and the
+  proven passive dig observer to capture the uninterrupted approach.
+  The cause, full quarry and r17 remain open. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1280–R1281](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry).
+  and [R1280–R1282](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
