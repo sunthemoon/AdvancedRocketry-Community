@@ -392,11 +392,15 @@ in the linked task evidence, not additional owner-packet items.
   is unknown. The matched short original stance passes naturally.
   Separate setback and opposite-stance controls record reciprocal
   uncollected drops with the original stock failure. The paired
-  model rules out either fixed stance as the repair; an item-driven
-  test-harness posture change has not been qualified.
-  No parent export or r17 queue exists. The 16 later J14 sessions
-  remain offline only and require an independently verified original
-  r17 export from a successful successor.
+  model rules out either fixed stance as the repair. Short `m505e`
+  and `m505f` verify one guarded move to the low and high sides,
+  respectively, natural pickup of the observed stone, the original
+  inventory assertion, and the unchanged next cut. Neither exports.
+  Full `q612` is running from the original K16 fixture with only the
+  high-side recovery eligible. The client join is verified; the
+  full quarry's pickup and export are not yet verified. The original
+  r17 is not queued. The 16 later J14 sessions remain offline and
+  require the independently verified original r17 export.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
@@ -404,8 +408,9 @@ in the linked task evidence, not additional owner-packet items.
   [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision),
   [R1294–R1302](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort),
   [R1303–R1310](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world),
-  [R1311–R1312](../work/v1.8.0-root-queue/records/W601.md#r1311-verify-the-live-tin-checkpoint-and-stage-the-exact-r17-successors)
-  and [R1313–R1319](../work/v1.8.0-root-queue/records/W601.md#r1313-retain-the-new-original-air-stop-at-mine-444).
+  [R1311–R1312](../work/v1.8.0-root-queue/records/W601.md#r1311-verify-the-live-tin-checkpoint-and-stage-the-exact-r17-successors),
+  [R1313–R1319](../work/v1.8.0-root-queue/records/W601.md#r1313-retain-the-new-original-air-stop-at-mine-444)
+  and [R1320–R1322](../work/v1.8.0-root-queue/records/W601.md#r1320-retain-an-unrecognized-center-landing-without-moving-the-actor).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
