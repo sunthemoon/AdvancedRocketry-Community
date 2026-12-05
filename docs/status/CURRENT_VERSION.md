@@ -397,10 +397,13 @@ in the linked task evidence, not additional owner-packet items.
   respectively, natural pickup of the observed stone, the original
   inventory assertion, and the unchanged next cut. Neither exports.
   Full `q612` is running from the original K16 fixture with only the
-  high-side recovery eligible. The client join is verified; the
-  full quarry's pickup and export are not yet verified. The original
-  r17 is not queued. The 16 later J14 sessions remain offline and
-  require the independently verified original r17 export.
+  high-side recovery eligible. An independent audit verifies 418 fixed
+  requests through `mine-200`. Full pickup and export are not yet
+  verified. The original r17 is not queued. The 16 later J14
+  sessions remain offline and
+  require the independently verified original r17 export. The
+  new offline directory reproduces all 16 wires from its actual
+  runtime staging code and refuses launch without that export.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
@@ -410,7 +413,7 @@ in the linked task evidence, not additional owner-packet items.
   [R1303–R1310](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world),
   [R1311–R1312](../work/v1.8.0-root-queue/records/W601.md#r1311-verify-the-live-tin-checkpoint-and-stage-the-exact-r17-successors),
   [R1313–R1319](../work/v1.8.0-root-queue/records/W601.md#r1313-retain-the-new-original-air-stop-at-mine-444)
-  and [R1320–R1322](../work/v1.8.0-root-queue/records/W601.md#r1320-retain-an-unrecognized-center-landing-without-moving-the-actor).
+  and [R1320–R1323](../work/v1.8.0-root-queue/records/W601.md#r1320-retain-an-unrecognized-center-landing-without-moving-the-actor).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
