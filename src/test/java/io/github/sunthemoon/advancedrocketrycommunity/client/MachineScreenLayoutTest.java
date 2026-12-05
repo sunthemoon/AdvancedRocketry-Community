@@ -93,9 +93,11 @@ class MachineScreenLayoutTest {
         var area = PrecisionAssemblerScreen.progressArea();
         assertArrayEquals(new int[]{18, 71, 212, 11},
                 new int[]{area.getX(), area.getY(), area.getWidth(), area.getHeight()});
+        // GUI fill bounds are half-open, unlike Rect2i.contains in this Minecraft version.
         for (int y = 70; y <= 82; y++) {
             for (int x = 17; x <= 230; x++) {
-                assertEquals(area.contains(x, y), PrecisionAssemblerScreen.isOverProgress(x, y), x + "," + y);
+                boolean drawnPixel = x >= 18 && x <= 229 && y >= 71 && y <= 81;
+                assertEquals(drawnPixel, PrecisionAssemblerScreen.isOverProgress(x, y), x + "," + y);
             }
         }
         assertTrue(PrecisionAssemblerScreen.isOverProgress(157.5, 71.0));
