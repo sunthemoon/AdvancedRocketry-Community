@@ -13,10 +13,12 @@ import java.util.ArrayList;
 import java.util.LinkedHashSet;
 import java.util.List;
 import java.util.Set;
+import java.util.concurrent.TimeUnit;
 import net.minecraft.core.BlockPos;
 import net.minecraft.core.Direction;
 import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
+import net.minecraft.server.level.FullChunkStatus;
 import net.minecraft.server.level.ServerLevel;
 import net.minecraft.world.item.ItemStack;
 import net.minecraft.world.level.ChunkPos;
@@ -32,6 +34,7 @@ import net.minecraftforge.items.IItemHandler;
 @PrefixGameTestTemplate(false)
 public final class AtmospherePerformanceGameTests {
     private static final String TEMPLATE = "atmosphere_test";
+    private static final long FIXTURE_READY_NANOS = TimeUnit.SECONDS.toNanos(2);
 
     private AtmospherePerformanceGameTests() {
     }
@@ -52,6 +55,12 @@ public final class AtmospherePerformanceGameTests {
             }
         }
         Set<ChunkPos> forcedChunks = forceVentChunks(moon, ventPositions);
+        try {
+            qualifyNativeTicker(helper, moon, forcedChunks);
+        } catch (RuntimeException | Error failure) {
+            releaseForcedChunks(moon, forcedChunks);
+            throw failure;
+        }
         for (BlockPos position : ventPositions) {
             buildOneCellShell(moon, position);
         }
@@ -188,7 +197,23 @@ public final class AtmospherePerformanceGameTests {
         });
     }
 
-    /** Diagnostic branch only: no requests, tick adaptation or new readiness gate. */
+    private static void qualifyNativeTicker(GameTestHelper helper, ServerLevel moon, Set<ChunkPos> chunks) {
+        long start = System.nanoTime();
+        // FULL/ENTITY_TICKING does not mean entity storage has loaded. Pump only
+        // this already-forced fixture's native setup before placing any vent.
+        boolean ready = EntitySections.awaitReady(moon, () -> chunks.stream().allMatch(pos -> {
+            var chunk = moon.getChunkSource().getChunkNow(pos.x, pos.z);
+            long key = pos.toLong();
+            return chunk != null && chunk.getFullStatus().isOrAfter(FullChunkStatus.BLOCK_TICKING)
+                    && moon.getChunkSource().isPositionTicking(key) && moon.shouldTickBlocksAt(key)
+                    && moon.areEntitiesLoaded(key);
+        }), start + FIXTURE_READY_NANOS);
+        helper.assertTrue(ready, "16-Vent fixture chunks were not native-ticker-ready before placement: " + chunks);
+        AdvancedRocketryCommunity.LOGGER.info("ARCE_ATMOSPHERE_PERF_FIXTURE_READY chunks={} elapsed_ms={}",
+                chunks.size(), TimeUnit.NANOSECONDS.toMillis(System.nanoTime() - start));
+    }
+
+    /** Bounded observations only; do not advance timed test ticks. */
     private static final class WarmupWitness {
         private static final int MAX_RETAINED = 14;
         private final List<WarmupSample> samples = new ArrayList<>(MAX_RETAINED);
@@ -263,7 +288,6 @@ public final class AtmospherePerformanceGameTests {
         if (!remainder.isEmpty()) {
             throw new IllegalStateException("Could not insert Vent test oxygen");
         }
-        OxygenVentBlockEntity.serverTick(level, position, vent.getBlockState(), vent);
         refillEnergy(vent);
     }
 
