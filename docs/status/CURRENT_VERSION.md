@@ -382,16 +382,22 @@ in the linked task evidence, not additional owner-packet items.
   lower stone and prior stock unchanged. Pickup after movement
   remains unobserved. The new guarded `q610` full parent is running
   on the original fixture with 1,699 fixed requests. Both pickup
-  guards retain their original stock checks. The unchanged r17 is
-  not yet queued; the 16 later J14 sessions have an offline
-  projection only and r1 still needs a clean r17 export.
+  guards retain their original stock checks. The independent live
+  review verifies 784 requests through `mine-379`: both shelf
+  stock assertions pass naturally with no movement. The unchanged
+  r17 is not yet queued; the parent is not terminal.
+  The 16 later J14 sessions have staged exact inputs and offline
+  preflights only; r1 still needs the independently verified
+  original r17 export.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
   [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6),
   [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision),
   [R1294–R1302](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort),
-  and [R1303–R1310](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world).
+  [R1303–R1310](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world),
+  [R1311](../work/v1.8.0-root-queue/records/W601.md#r1311-verify-the-live-tin-checkpoint-and-stage-the-exact-r17-successors)
+  and [R1312](../work/v1.8.0-root-queue/records/W601.md#r1312-pass-both-original-shelf-stock-checks-in-the-continuous-q610-quarry).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
