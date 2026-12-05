@@ -90,10 +90,15 @@ in the linked task evidence, not additional owner-packet items.
   background of the mod's Classic Progress tab with an original tile.
   Its first build passes both art tests but fails the archived graph's
   citation check. The corrected JAR passes all 6,772 unit tests and both
-  deterministic DataGen runs. The hosted test at 16 vents fails during
-  warmup; [W606](../work/v1.8.0-root-queue/records/W606.md) is collecting
-  ticker readiness on a separate diagnostic branch. W605 cannot be
-  integrated yet; real-GPU review and human provenance approval are open.
+  deterministic DataGen runs. The same JAR passes its scoped real-GPU
+  background open, pan and reload. Its hosted regression fails at the
+  sixteen-vent warmup and a separate shard is cancelled before its final
+  result. [W606](../work/v1.8.0-root-queue/records/W606.md) passes all
+  1,886 GameTests but confirms a transient loss of native vent tracking
+  before entity storage loads. [W607](../work/v1.8.0-root-queue/records/W607.md)
+  qualifies the test fixture before vent placement, with no changed
+  production code or performance thresholds. Its hosted regression and
+  human provenance approval remain open; W605 is not integrated.
   C6 is unchanged. Signed per-fluid accounting is active
   (`EscrowAccountingFormat.ENABLED = true`, activation `5951d6df2`), so native worlds write
   root-3 ledgers; [FUEL-ADMISSION-REPORT](../work/v1.8.0-root-queue/records/FUEL-ADMISSION-REPORT.md) lists 31 prerequisites as
@@ -232,20 +237,21 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S22 and S24 sessions pass. The separate full S16 retry
+  disk. W604's S2–S22 and S24–S26 sessions pass. The separate full S16 retry
   verifies the two 2560×1440 fullscreen pointer samples, the
   1280×720 return, the resize, and all 64 groups and 141 requests.
   It leaves the earlier unknown fullscreen observation unchanged.
   S17–S22 each complete 64 groups and 141 requests with the strict
   Options checks. S23 stops at a zero-size Win32 client rectangle after
-  the rocket console opens. A scoped observation adapter passed offline
-  qualification; a clean full rerun is open. S25–S26 continue serially,
-  independently of S23. S27–S45's
+  the rocket console opens. The private observation adapter and the
+  unchanged S23 replay pass the full offline preflight; a real rerun
+  is still open. The final S26 terminal
+  releases the serial matrix with S23 as its only open case. S27–S45's
   independent survey chain is admitted offline: it starts from K16/v2
   and carries only its immediate clean save and verified survey ID.
   No survey native queue has launched. S46–S63's production/presentation
   sessions remain open. See
-  [R1259–R1261](../work/v1.8.0-root-queue/records/W601.md#r1259-verify-the-completed-w604-s20-through-s22-trials).
+  [R1259–R1262](../work/v1.8.0-root-queue/records/W601.md#r1259-verify-the-completed-w604-s20-through-s22-trials).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -262,13 +268,17 @@ in the linked task evidence, not additional owner-packet items.
   inputs, stops sooner at `mine-309` (317/846 authored; 636/1,692
   verified wire): the air check passes but slot 15 remains at 16
   cobblestone instead of 17, with a cobblestone drop still present.
-  The new run does not reach the five changed inputs, exports
-  nothing and does not start r17. The two local pickup trials are
-  admitted offline, with both native attempts waiting for the final
-  W604 release and cooldown. They supply no save and are not a
-  full replay. See
+  That run does not reach the five changed inputs, exports nothing
+  and does not start r17. The two separate native pickup trials pass:
+  the matched drop stays uncollected at the original stance, and the
+  three real movement inputs collect it; the natural-break arm independently
+  satisfies the original 17-cobblestone check. The full q604 run starts
+  from the original fixture with only the nine witnessed movement and
+  readback operations inserted at `mine-309`, preserving the five
+  previously bound pulses. Startup and the first stock request pass;
+  q604 remains in progress with no qualified export or r17. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1257–R1258](../work/v1.8.0-root-queue/records/W601.md#r1257-compare-the-same-mine-309-operation-across-both-native-outcomes).
+  and [R1262](../work/v1.8.0-root-queue/records/W601.md#r1262-seal-s26-and-the-two-c6-pickup-trials-and-start-q604).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
