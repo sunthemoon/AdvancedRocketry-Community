@@ -4,6 +4,7 @@ import io.github.sunthemoon.advancedrocketrycommunity.AdvancedRocketryCommunity;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.precision.PrecisionAssemblerRecipe;
 import io.github.sunthemoon.advancedrocketrycommunity.registry.ModItems;
 import mezz.jei.api.gui.builder.IRecipeLayoutBuilder;
+import mezz.jei.api.gui.builder.ITooltipBuilder;
 import mezz.jei.api.gui.drawable.IDrawable;
 import mezz.jei.api.gui.ingredient.IRecipeSlotsView;
 import mezz.jei.api.helpers.IGuiHelper;
@@ -13,6 +14,7 @@ import mezz.jei.api.recipe.category.AbstractRecipeCategory;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
+import net.minecraft.network.chat.Style;
 import net.minecraft.resources.ResourceLocation;
 
 /** Fixed-slot JEI view; omitted inputs remain empty in the actual machine. */
@@ -25,7 +27,8 @@ final class PrecisionAssemblerJeiCategory extends AbstractRecipeCategory<Precisi
 
     PrecisionAssemblerJeiCategory(IGuiHelper helper) {
         super(TYPE, Component.translatable("menu.advancedrocketrycommunity.precision_assembler"),
-                helper.createDrawableItemLike(ModItems.PRECISION_ASSEMBLER.get()), 190, 61);
+                helper.createDrawableItemLike(ModItems.PRECISION_ASSEMBLER.get()),
+                PrecisionRecipeCostCaption.CARD_WIDTH, PrecisionRecipeCostCaption.CARD_HEIGHT);
         arrow = helper.getRecipeArrow();
     }
 
@@ -55,16 +58,35 @@ final class PrecisionAssemblerJeiCategory extends AbstractRecipeCategory<Precisi
             double mouseX,
             double mouseY
     ) {
+        var font = Minecraft.getInstance().font;
         arrow.draw(graphics, 115, 9);
         for (int index = 0; index < recipe.inputs().size(); index++) {
-            graphics.drawString(Minecraft.getInstance().font, Integer.toString(index),
+            graphics.drawString(font, Integer.toString(index),
                     11 + index * 22, 32, 0xFF52636D, false);
         }
-        graphics.drawString(Minecraft.getInstance().font,
-                Component.translatable("jei.advancedrocketrycommunity.process_cost",
-                        recipe.processDefinition().durationTicks(),
-                        recipe.processDefinition().energyPerTick()),
-                5, 48, 0xFF344D54, false);
+        Component caption = costCaption(recipe);
+        var line = PrecisionRecipeCostCaption.fit(caption, font::width);
+        graphics.drawString(font, line.shortened() ? Component.literal(line.text()) : caption,
+                PrecisionRecipeCostCaption.LEFT, PrecisionRecipeCostCaption.TOP, 0xFF344D54, false);
+    }
+
+    @Override
+    public void getTooltip(
+            ITooltipBuilder tooltip, PrecisionAssemblerRecipe recipe, IRecipeSlotsView recipeSlotsView,
+            double mouseX, double mouseY
+    ) {
+        var font = Minecraft.getInstance().font;
+        if (!PrecisionRecipeCostCaption.contains(mouseX, mouseY, font.lineHeight)) {
+            return;
+        }
+        PrecisionRecipeCostCaption.overflowTooltip(costCaption(recipe), font::width, mouseX, mouseY, font.lineHeight)
+                .ifPresent(caption -> tooltip.addAll(
+                        font.getSplitter().splitLines(caption, PrecisionRecipeCostCaption.WIDTH, Style.EMPTY)));
+    }
+
+    private static Component costCaption(PrecisionAssemblerRecipe recipe) {
+        var process = recipe.processDefinition();
+        return PrecisionRecipeCostCaption.text(process.durationTicks(), process.energyPerTick());
     }
 
     @Override

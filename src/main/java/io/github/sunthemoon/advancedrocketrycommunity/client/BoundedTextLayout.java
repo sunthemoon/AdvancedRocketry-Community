@@ -9,9 +9,18 @@ public final class BoundedTextLayout {
     public record Line(String text, float scale, boolean shortened) { }
 
     public static Line fit(String text, int available, ToIntFunction<String> width) {
+        return fit(text, available, width, true);
+    }
+
+    /** Fits ordinary display text without treating bracketed words as reason codes. */
+    public static Line fitPlain(String text, int available, ToIntFunction<String> width) {
+        return fit(text, available, width, false);
+    }
+
+    private static Line fit(String text, int available, ToIntFunction<String> width, boolean keepReasonCode) {
         if (available <= 0) { throw new IllegalArgumentException("A text box must have positive width"); }
         if (width.applyAsInt(text) <= available) { return new Line(text, 1.0F, false); }
-        String code = reasonSuffix(text);
+        String code = keepReasonCode ? reasonSuffix(text) : "";
         if (!code.isEmpty() && width.applyAsInt(code) > available) {
             return new Line(code, (float) available / width.applyAsInt(code), true);
         }
