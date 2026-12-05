@@ -19,14 +19,19 @@ import java.util.function.Function;
 import java.util.function.Predicate;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
+import mezz.jei.api.gui.handlers.IGuiClickableArea;
+import mezz.jei.api.gui.handlers.IGuiContainerHandler;
+import mezz.jei.api.recipe.IFocusFactory;
 import mezz.jei.api.recipe.IRecipeManager;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
 import mezz.jei.api.registration.IRecipeRegistration;
 import mezz.jei.api.runtime.IJeiRuntime;
+import mezz.jei.api.runtime.IRecipesGui;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.multiplayer.ClientLevel;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.registries.BuiltInRegistries;
 import net.minecraft.resources.ResourceLocation;
 import net.minecraft.world.Container;
@@ -133,21 +138,41 @@ public final class ArceJeiPlugin implements IModPlugin {
                 RollingMachineScreen.class, 96, 43, 47, 12,
                 RollingMachineJeiCategory.TYPE
         );
-        registration.addRecipeClickArea(
-                PrecisionAssemblerScreen.class, 18, 71, 212, 11,
-                PrecisionAssemblerJeiCategory.TYPE
-        );
+        IGuiClickableArea progressArea = new IGuiClickableArea() {
+            @Override
+            public Rect2i getArea() {
+                return PrecisionAssemblerScreen.progressArea();
+            }
+
+            @Override
+            public boolean isTooltipEnabled() {
+                return false; // The screen combines the progress value and recipe hint.
+            }
+
+            @Override
+            public void onClick(IFocusFactory focusFactory, IRecipesGui recipesGui) {
+                recipesGui.showTypes(List.of(PrecisionAssemblerJeiCategory.TYPE));
+            }
+        };
+        registration.addGuiContainerHandler(PrecisionAssemblerScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<IGuiClickableArea> getGuiClickableAreas(PrecisionAssemblerScreen screen, double x, double y) {
+                return List.of(progressArea);
+            }
+        });
     }
 
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         runtime = jeiRuntime;
+        PrecisionAssemblerScreen.setRecipeShortcutAvailable(true);
         release();
     }
 
     @Override
     public void onRuntimeUnavailable() {
         runtime = null;
+        PrecisionAssemblerScreen.setRecipeShortcutAvailable(false);
         gate.runtimeStopped();
     }
 

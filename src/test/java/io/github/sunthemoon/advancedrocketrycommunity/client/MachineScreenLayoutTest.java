@@ -11,6 +11,7 @@ import io.github.sunthemoon.advancedrocketrycommunity.testsupport.MinecraftBoots
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
 import org.junit.jupiter.api.BeforeAll;
@@ -86,6 +87,31 @@ class MachineScreenLayoutTest {
                     PrecisionAssemblerScreen.OUTPUT_LABEL_RIGHT - PrecisionAssemblerScreen.OUTPUT_LABEL_LEFT);
             assertLongLabelFits(title, PrecisionAssemblerScreen.PANEL_WIDTH - 2 * PrecisionAssemblerScreen.STATUS_LABEL_INSET);
         }
+    }
+
+    @Test void assemblerProgressHoverAndRecipeShortcutShareTheDrawnBar() {
+        var area = PrecisionAssemblerScreen.progressArea();
+        assertArrayEquals(new int[]{18, 71, 212, 11},
+                new int[]{area.getX(), area.getY(), area.getWidth(), area.getHeight()});
+        for (int y = 70; y <= 82; y++) {
+            for (int x = 17; x <= 230; x++) {
+                assertEquals(area.contains(x, y), PrecisionAssemblerScreen.isOverProgress(x, y), x + "," + y);
+            }
+        }
+    }
+
+    @Test void assemblerProgressTooltipKeepsTheValueAndAddsTheRecipeHintOnlyWhenAvailable() {
+        var plain = PrecisionAssemblerScreen.progressTooltip(37, 120, false);
+        assertEquals(1, plain.size());
+        var value = assertInstanceOf(TranslatableContents.class, plain.get(0).getContents());
+        assertEquals("tooltip.advancedrocketrycommunity.precision_assembler.progress", value.getKey());
+        assertArrayEquals(new Object[]{37, 120}, value.getArgs());
+
+        var withRecipe = PrecisionAssemblerScreen.progressTooltip(37, 120, true);
+        assertEquals(2, withRecipe.size());
+        assertEquals(plain.get(0), withRecipe.get(0));
+        var hint = assertInstanceOf(TranslatableContents.class, withRecipe.get(1).getContents());
+        assertEquals("jei.tooltip.show.recipes", hint.getKey());
     }
 
     private static JsonObject assemblerLanguage(String locale) throws Exception {

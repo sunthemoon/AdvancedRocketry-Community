@@ -7,9 +7,11 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.precision.Precisio
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessFailureCode;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessMachineState;
 import java.util.ArrayList;
+import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -30,6 +32,10 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     static final int INPUT_LABEL_RIGHT = ENERGY_GAUGE_LEFT - 4;
     static final int OUTPUT_LABEL_LEFT = ENERGY_GAUGE_LEFT + ENERGY_GAUGE_WIDTH + 4;
     static final int STATUS_LABEL_INSET = 6;
+    private static final int PROGRESS_LEFT = 18;
+    private static final int PROGRESS_TOP = 71;
+    private static final int PROGRESS_WIDTH = 212;
+    private static final int PROGRESS_HEIGHT = 11;
     private static final int PANEL_TOP = 0xFF253541;
     private static final int PANEL_BOTTOM = 0xFF111A22;
     private static final int PANEL_EDGE = 0xFF91AEB9;
@@ -40,6 +46,8 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     private static final int ALERT = 0xFFFF746C;
     private static final int ENERGY = 0xFFF0B15A;
     private static final int ACTIVE = 0xFF61D7D3;
+    // Set by the optional recipe browser's client-thread runtime callbacks.
+    private static boolean recipeShortcutAvailable;
     private final ScreenText text = new ScreenText();
 
     public PrecisionAssemblerScreen(PrecisionAssemblerMenu menu, Inventory inventory, Component title) {
@@ -50,6 +58,25 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
         titleLabelY = 7;
         inventoryLabelX = INVENTORY_LABEL_LEFT;
         inventoryLabelY = 133;
+    }
+
+    public static Rect2i progressArea() {
+        return new Rect2i(PROGRESS_LEFT, PROGRESS_TOP, PROGRESS_WIDTH, PROGRESS_HEIGHT);
+    }
+
+    public static void setRecipeShortcutAvailable(boolean available) {
+        recipeShortcutAvailable = available;
+    }
+
+    static boolean isOverProgress(int x, int y) {
+        return x >= PROGRESS_LEFT && x < PROGRESS_LEFT + PROGRESS_WIDTH
+                && y >= PROGRESS_TOP && y < PROGRESS_TOP + PROGRESS_HEIGHT;
+    }
+
+    static List<Component> progressTooltip(int progress, int totalTicks, boolean showShortcut) {
+        Component value = Component.translatable(
+                "tooltip.advancedrocketrycommunity.precision_assembler.progress", progress, totalTicks);
+        return showShortcut ? List.of(value, Component.translatable("jei.tooltip.show.recipes")) : List.of(value);
     }
 
     @Override
@@ -70,10 +97,10 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
             graphics.renderTooltip(font, Component.translatable(
                     "tooltip.advancedrocketrycommunity.energy",
                     menu.energyStored(), menu.energyCapacity()), mouseX, mouseY);
-        } else if (isHovering(18, 71, 212, 11, mouseX, mouseY)) {
-            graphics.renderTooltip(font, Component.translatable(
-                    "tooltip.advancedrocketrycommunity.precision_assembler.progress",
-                    menu.progress(), menu.totalProcessingTicks()), mouseX, mouseY);
+        } else if (isOverProgress(mouseX - leftPos, mouseY - topPos)) {
+            graphics.renderComponentTooltip(font,
+                    progressTooltip(menu.progress(), menu.totalProcessingTicks(), recipeShortcutAvailable),
+                    mouseX, mouseY);
         } else if (isHovering(8, 109, 228, 21, mouseX, mouseY)) {
             menu.diagnosticReason().ifPresent(reason -> graphics.renderTooltip(
                     font, diagnosticLocation(), mouseX, mouseY));
@@ -93,11 +120,13 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
         drawVerticalGauge(graphics, x + ENERGY_GAUGE_LEFT, y + ENERGY_GAUGE_Y, ENERGY_GAUGE_WIDTH, ENERGY_GAUGE_HEIGHT,
                 menu.energyStored(), menu.energyCapacity(), ENERGY);
 
-        graphics.fill(x + 18, y + 71, x + 230, y + 82, SLOT_EDGE);
-        graphics.fill(x + 19, y + 72, x + 229, y + 81, RECESS);
-        int width = scale(menu.progress(), menu.totalProcessingTicks(), 208);
+        int barX = x + PROGRESS_LEFT;
+        int barY = y + PROGRESS_TOP;
+        graphics.fill(barX, barY, barX + PROGRESS_WIDTH, barY + PROGRESS_HEIGHT, SLOT_EDGE);
+        graphics.fill(barX + 1, barY + 1, barX + PROGRESS_WIDTH - 1, barY + PROGRESS_HEIGHT - 1, RECESS);
+        int width = scale(menu.progress(), menu.totalProcessingTicks(), PROGRESS_WIDTH - 4);
         if (width > 0) {
-            graphics.fill(x + 20, y + 73, x + 20 + width, y + 80, ACTIVE);
+            graphics.fill(barX + 2, barY + 2, barX + 2 + width, barY + PROGRESS_HEIGHT - 2, ACTIVE);
         }
     }
 
