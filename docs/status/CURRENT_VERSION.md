@@ -264,6 +264,10 @@ in the linked task evidence, not additional owner-packet items.
   Precision Assembler long-text layout fails: the title overflows
   and resource labels overlap. S47–S63 remain offline only. See
   [R1277](../work/v1.8.0-root-queue/records/W601.md#r1277-verify-the-native-s46-result-and-retain-the-long-text-defect).
+  [W608](../work/v1.8.0-root-queue/TASK-W608-PRECISION-ASSEMBLER-LONG-TEXT.md)
+  bounds those labels and restores the full text on hover on a
+  separate candidate branch. It has not passed the native
+  long-text recheck or been integrated.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -299,9 +303,13 @@ in the linked task evidence, not additional owner-packet items.
   without launching C6 after the S46 pre-Java stop. The successful
   S46 retry releases time only. The fresh full C6 replay starts
   on the original K16/v2 world but times out before the player
-  joins. No authored group or r17 runs. See
+  joins. The separate C6 entry-only check then passes the original
+  identity ticket without running quarry actions. The unchanged
+  q606 full replay joins and passes 109 groups and 216 requests
+  through `mine-100` in native play;
+  the full quarry, mine-350 and r17 still need evidence. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1278](../work/v1.8.0-root-queue/records/W601.md#r1278-retain-the-q605-pre-join-timeout-separately-from-mine-350).
+  and [R1278–R1279](../work/v1.8.0-root-queue/records/W601.md#r1278-retain-the-q605-pre-join-timeout-separately-from-mine-350).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
