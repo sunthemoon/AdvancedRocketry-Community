@@ -97,8 +97,11 @@ in the linked task evidence, not additional owner-packet items.
   1,886 GameTests but confirms a transient loss of native vent tracking
   before entity storage loads. [W607](../work/v1.8.0-root-queue/records/W607.md)
   qualifies the test fixture before vent placement, with no changed
-  production code or performance thresholds. Its hosted regression and
-  human provenance approval remain open; W605 is not integrated.
+  production code or performance thresholds. Its hosted build and both
+  DataGen checks pass, and the 1,950 packaged asset and data entries
+  match W605 byte for byte. All 1,886 hosted GameTests pass, including
+  the unchanged 16-vent warmup and 6,000 authority passes. The frozen
+  C6 build, integration and human provenance approval are unchanged.
   C6 is unchanged. Signed per-fluid accounting is active
   (`EscrowAccountingFormat.ENABLED = true`, activation `5951d6df2`), so native worlds write
   root-3 ledgers; [FUEL-ADMISSION-REPORT](../work/v1.8.0-root-queue/records/FUEL-ADMISSION-REPORT.md) lists 31 prerequisites as
@@ -242,16 +245,16 @@ in the linked task evidence, not additional owner-packet items.
   1280×720 return, the resize, and all 64 groups and 141 requests.
   It leaves the earlier unknown fullscreen observation unchanged.
   S17–S22 each complete 64 groups and 141 requests with the strict
-  Options checks. S23 stops at a zero-size Win32 client rectangle after
-  the rocket console opens. The private observation adapter and the
-  unchanged S23 replay pass the full offline preflight; a real rerun
-  is still open. The final S26 terminal
-  releases the serial matrix with S23 as its only open case. S27–S45's
-  independent survey chain is admitted offline: it starts from K16/v2
-  and carries only its immediate clean save and verified survey ID.
-  No survey native queue has launched. S46–S63's production/presentation
-  sessions remain open. See
-  [R1259–R1262](../work/v1.8.0-root-queue/records/W601.md#r1259-verify-the-completed-w604-s20-through-s22-trials).
+  Options checks. S23's original run stops at a zero-size Win32 client
+  rectangle. Its full replay from the same S8 export then passes all
+  64 groups, 141 requests, the open rocket console and strict Options.
+  S2–S27 are complete on W604. After the recorded zero-power and
+  client-window stops, S27's fresh K16/v2 replay verifies one dust
+  consumed for 2,000 FE and the original Earth-orbit survey
+  registration. Its 40 groups and 61 requests pass, with a clean
+  74-file export. S28–S45 require each immediate clean save and the
+  same survey ID. S46–S63 remain open. See
+  [R1268](../work/v1.8.0-root-queue/records/W601.md#r1268-verify-s27-ordinary-charge-registration-and-clean-handoff).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -275,10 +278,13 @@ in the linked task evidence, not additional owner-packet items.
   satisfies the original 17-cobblestone check. The full q604 run starts
   from the original fixture with only the nine witnessed movement and
   readback operations inserted at `mine-309`, preserving the five
-  previously bound pulses. Startup and the first stock request pass;
-  q604 remains in progress with no qualified export or r17. See
+  previously bound pulses. The native replay passes the `mine-309`
+  pickup, the unchanged `mine-310` and the previous `mine-349` stop.
+  It stops at the original `mine-350` post-break air check. Its
+  modeled aim is correct, but the actual dig-event cause is open.
+  There is no qualified export or r17. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1262](../work/v1.8.0-root-queue/records/W601.md#r1262-seal-s26-and-the-two-c6-pickup-trials-and-start-q604).
+  and [R1263–R1267](../work/v1.8.0-root-queue/records/W601.md#r1263-verify-the-q604-pickup-and-the-clean-downstream-s23-replay).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
