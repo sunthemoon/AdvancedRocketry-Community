@@ -359,15 +359,28 @@ in the linked task evidence, not additional owner-packet items.
   exposed after the break. Continuous `m350w` passes all 724 requests
   on the same 0.82-second input, including the original stock and both
   stone reads. Only the intended tin is dug in the observed window.
-  The input result is sealed. The clean `q608` complete quarry is
-  running on the original K16/v2 source without the diagnostic Forge
-  observer. No successful parent terminal, export or r17 is yet known.
+  The input result is sealed. The clean `q608` complete quarry
+  verifies 724 fixed requests through `mine-350` and its final stone
+  read on the original K16/v2 source, without the diagnostic Forge
+  observer. It then stops at the original post-air stock assertion
+  on `mine-376` after 775 fixed requests. No world was exported and
+  r17 did not start. Short `m376a` breaks the original stone and
+  passes the 14-cobblestone stock naturally, without movement.
+  Separate `m376b` measures one scoped walking input on the empty
+  post-break corridor. It does not prove pickup after movement.
+  Both are sealed without an export; the original full stop's
+  actual shortfall is still unknown. Fresh `q609` is running on the
+  original 64-file fixture with that guarded pickup and all authored
+  predicates retained (1,698 fixed parent requests). Its join is
+  verified, but it still needs to qualify the pickup, finish the
+  complete quarry and export before the unchanged r17 can run.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
   [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6),
   [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision),
-  and [R1294–R1299](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort).
+  [R1294–R1302](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort),
+  and [R1303–R1305](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
