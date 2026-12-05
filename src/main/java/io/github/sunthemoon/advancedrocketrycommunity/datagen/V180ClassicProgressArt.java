@@ -1,14 +1,15 @@
 package io.github.sunthemoon.advancedrocketrycommunity.datagen;
 
 import com.google.common.hash.Hashing;
-import io.github.sunthemoon.advancedrocketrycommunity.ModIdentity;
 import io.github.sunthemoon.advancedrocketrycommunity.progression.classic.ClassicInventoryAdvancements;
 import java.io.IOException;
 import java.io.UncheckedIOException;
+import java.util.Objects;
 import java.util.concurrent.CompletableFuture;
 import net.minecraft.data.CachedOutput;
 import net.minecraft.data.DataProvider;
 import net.minecraft.data.PackOutput;
+import net.minecraft.resources.ResourceLocation;
 
 /** Opaque avionics traces tiled behind the Classic Progress advancement graph. */
 public final class V180ClassicProgressArt implements DataProvider {
@@ -47,8 +48,9 @@ public final class V180ClassicProgressArt implements DataProvider {
             }
         }
         byte[] png = V180MaterialArt.png(pixels);
-        var path = output.getOutputFolder().resolve("assets/" + ModIdentity.MOD_ID)
-                .resolve(ClassicInventoryAdvancements.BACKGROUND_PATH);
+        ResourceLocation background = Objects.requireNonNull(ResourceLocation.tryParse(ClassicInventoryAdvancements.BACKGROUND),
+                "Invalid Classic Progress background");
+        var path = output.getOutputFolder().resolve("assets").resolve(background.getNamespace()).resolve(background.getPath());
         return CompletableFuture.runAsync(() -> {
             try {
                 cache.writeIfNeeded(path, png, Hashing.sha1().hashBytes(png));
