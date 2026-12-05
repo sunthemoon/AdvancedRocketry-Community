@@ -222,114 +222,41 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S12 sessions pass. The four S9–S12 cells each pass
+  disk. W604's S2–S13 sessions pass. The five S9–S13 cells each pass
   63 authored groups and 140 wire requests. S11's original fullscreen
   coordinates failed against a windowed client. Its corrected Options
   test verifies the live 1920×1080 to 2560×1440 mode switch and the
   return to 1920×1080; the other requests are unchanged. The original
-  Simplified Chinese scale 2 S12 also passes. Fourteen machine matrix
-  cells (S13–S26) remain, including five fullscreen-template cells
-  whose startup mode must be checked. The separate S46–S63
-  production/presentation successors and independent S27–S45 survey
-  restart chain remain open. See
-  [R1240–R1241](../work/v1.8.0-root-queue/records/W601.md#r1240-run-the-original-w604-s11-and-s12-cells-serially).
+  Simplified Chinese scale 2 S12 and scale 3 S13 also pass. The
+  remaining machine cells (S14–S26) have exact admissions; the five
+  fullscreen-template copies use windowed coordinates with a live
+  startup check. The serial coordinator took only the clean C6
+  stop's release time. S14 has now passed startup and the corrected
+  Options mode switch; its full result is pending. The S46–S63
+  production/presentation and S27–S45 independent survey restart
+  chain remain open. See
+  [R1240–R1241](../work/v1.8.0-root-queue/records/W601.md#r1240-run-the-original-w604-s11-and-s12-cells-serially)
+  and [R1244–R1248](../work/v1.8.0-root-queue/records/W601.md#r1244-qualify-the-remaining-w604-machine-matrix-with-a-live-window-check).
 
-  J14's full C6 replay passes the original predicates for `mine-211`
-  through `mine-214` with the separately qualified holds, and for
-  `mine-220` with its unchanged hold. It stops at 316/846 groups:
-  the original `mine-308` air check passes, but the stock check fails
-  after the original one-second wait. The immediately preceding stock
-  receipt expects 15 cobblestone in slot 15; this action expects 16.
-  Its actual post-action stock and nearby drops were not read. The
-  unchanged full replay with a read-only post-failure observation uses
-  the actual released W604 window and the original K16/v2 world. It
-  passes identity, Moon travel, the loaded guard and the unchanged
-  `mine-308` air and stock predicates. The failure-only reader does
-  not trigger on this repeat; the earlier intermittent stop remains
-  unexplained. The repeat stops at `mine-348` after 356 of 846 groups:
-  the original post-click air predicate fails, so the stock predicate
-  does not run. Offline geometry reaches the turf but does not establish
-  the actual hit or cause. The matched diagnostic checkpoint stops
-  after 62 groups at `mine-54`, with the game menu still open after
-  the original Escape operation. It exports nothing, so none of
-  the three `mine-348` arms run. The same two mining requests pass
-  in the earlier replay on the same world and JAR. The first
-  `mine-54` screen sample is delayed and shows a released pointer
-  in the stopped run. The cause is open; the new diagnostic
-  observer distinguishes focus, pointer capture and key posts
-  without changing the original requests or timeouts. The observed
-  repeat passes the unchanged `mine-54` action, with no menu or
-  Escape post, then stops at `mine-149` after 157 groups: the
-  click's window/foreground guard fails before either post-click
-  predicate runs. There is no export and the three matched arms
-  did not run in that attempt. The quiet retry adds failure-only
-  tracing, receives only W604's released window and uses the
-  same C6 fixture. It passes the identical requests at
-  `mine-54`, `mine-149` and `mine-308`, including the original
-  air and inventory predicates. It stops after 317 of 357
-  diagnostic groups at `mine-309`: the block becomes air,
-  but the original stock check after its one-second wait
-  does not see the expected state. The same-input R1131
-  control passed; the quieter run did not read actual stock
-  or nearby drops. It releases without an export, and none
-  of the matched `mine-348` arms ran. The earlier window-check
-  failure remains unexplained. The stock-observed C6 package
-  starts on its own fixture after W604's original S5 continuation
-  releases. It preserves the requests and samples nearby
-  cobblestone and inventory only upon the original post-air
-  `mine-308` or `mine-309` stock failure. Both original
-  `mine-54` and `mine-149` requests pass again with the air and
-  stock predicates unchanged. Both original stock checks
-  pass as well; their failure-only observer does not run.
-  The 357-group diagnostic checkpoint passes and exports a
-  temporary world. All three matched arms then pass the
-  original air and stock checks with the same intended
-  moon-turf target at `40 19 34`. Neither changing the
-  hold nor changing the aim was shown necessary. Cleanup
-  removes the diagnostic world. The new full 846-group replay
-  starts after the W604 S6 continuation release and cooldown
-  and passes the 12 native identity operations on its original
-  K16/v2 fixture. It verifies 310 groups and 622 wire
-  requests, including the two earlier interrupted mining
-  steps, then stops at `mine-302`: the stone becomes air,
-  but the original post-action cobblestone stock predicate
-  fails. The actual inventory and nearby item were not read.
-  That stopped replay never reaches `mine-348`, exports nothing,
-  and cannot admit r17. The next full replay preserves the quarry
-  and r17 inputs and adds a failure-only corridor reader. It
-  starts after the W604 S7 continuation releases and cools down,
-  using C6's original fixture, not a W604 world. All twelve
-  native identity operations pass, and the original stock corridor
-  passes, including the exact earlier `mine-302` request. At 356
-  groups and 714 wire requests the full replay stops again at the
-  unchanged `mine-348` post-click air predicate, before stock is
-  checked. The two full stops and three passing matched arms do not
-  establish the cause. There is no export; the original 352-group
-  r17 restart and clip remain blocked without a clean parent. See
-  [R1204](../work/v1.8.0-root-queue/records/W601.md#r1204-pass-the-original-c6-stock-corridor-in-the-full-replay)
-  and [R1205](../work/v1.8.0-root-queue/records/W601.md#r1205-record-the-repeated-full-route-mine-348-stop).
-  [R1225](../work/v1.8.0-root-queue/records/W601.md#r1225-correct-the-observer-jars-resource-pack-metadata)
-  proves the isolated diagnostic observes two scoped native breaks and
-  excludes an out-of-area break.
-  [R1229](../work/v1.8.0-root-queue/records/W601.md#r1229-start-the-continuous-c6-observer-on-the-original-quarry-route)
-  starts the observer on the original C6 fixture and full original
-  quarry queue. It stops at the earlier `mine-308` stock predicate,
-  after 316 groups. The original air check passes. A read-only witness
-  finds a nearby dropped cobblestone and 15 in slot 15 rather than the
-  expected 16; other monitored slots match. The adjacent survival
-  walk now collects the staged drop in a reconstructed native pocket
-  and passes the original stock assertion. The continuous diagnostic
-  then verifies that same pickup and the unchanged `mine-309` on
-  the original C6 save. At `mine-348`, the diamond shovel starts on
-  the correct block, then the server records an abort four ticks later
-  with no break. The original air check fails and no save is exported.
-  The rehomed clean replay runs from the original fixture without the
-  observer and has passed startup and its first authored baseline.
-  It retains the proved pickup and uses the same-aim 0.35-second
-  `mine-348` hold, with all stock and air assertions unchanged.
-  The full quarry and r17 are not yet complete. See
-  [R1238–R1239](../work/v1.8.0-root-queue/records/W601.md#r1238-verify-mine-308-pickup-in-the-continuous-c6-quarry)
-  and [R1242–R1243](../work/v1.8.0-root-queue/records/W601.md#r1242-preserve-the-clean-retrys-pre-java-dispatch-refusal).
+  **J14 on C6.** The clean replay from the original fixture, with no
+  observer, passes all eight scoped stock groups, including the
+  pickup at `mine-308`, the unchanged `mine-309` and the previous
+  `mine-348` stop with its qualified 0.35-second input. The run then
+  stops at `mine-349`: the original 0.20-second shovel click does
+  not satisfy the original air predicate, before the stock check.
+  The report stops at 357/846 authored groups and 716/1,692 wire
+  requests, with no export and no r17. The remaining mining wire
+  has five short shovel inputs. The offline census predicts the
+  intended target but does not prove the actual server hit; a
+  matched duration comparison is still needed. See
+  [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay).
+
+  Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
+  [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
+  and [stock](../work/v1.8.0-root-queue/records/W601.md#r1189-record-the-full-c6-mine-302-stock-stop)
+  stops remain in the evidence, with no asserted cause. The earlier
+  observed `mine-348` short-click abort is recorded separately in
+  [R1239](../work/v1.8.0-root-queue/records/W601.md#r1239-observe-the-mine-348-abort-on-the-continuous-route).
   No whole row, score, or Required Gate changed.
 
 The hosted regression checks the exact pushed commit with a clean build and unit tests,
