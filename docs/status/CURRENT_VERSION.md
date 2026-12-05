@@ -248,16 +248,22 @@ in the linked task evidence, not additional owner-packet items.
   Options checks. S23's original run stops at a zero-size Win32 client
   rectangle. Its full replay from the same S8 export then passes all
   64 groups, 141 requests, the open rocket console and strict Options.
-  S2–S39 are complete on W604. S27 verifies normal 2,000-FE terminal
+  S2–S45 are complete on W604. S27 verifies normal 2,000-FE terminal
   charging and Earth-orbit survey registration. Later cases use the
   same survey ID and exact immediate exports. The original S36 checker
   rejected the intended 2240×1260 resize; an independent review confirms
   the actual viewport, three groups, five requests and unchanged 74-file
-  export. S37–S39 pass their original per-case sizes after the
-  independent C6 time handoff. S46–S63 pass offline production/JEI
-  preflight on their separate S8 source; only the S46 pilot is queued
-  to wait for the confirmed final survey release. See
-  [R1270–R1273](../work/v1.8.0-root-queue/records/W601.md#r1270-verify-the-powered-survey-through-s35-and-retain-the-s36-checker-stop).
+  export. S37–S45 pass their original per-case sizes after the
+  independent C6 time handoff, and S45 closes without an export.
+  S46–S63 pass offline production/JEI preflight on their separate
+  S8 source. The initial S46 pilot stops before Java because the
+  legacy queue lacks its private S8 manifest. With the same 98
+  files and metadata in the expected layout, a fresh S46 pilot
+  passes 15 authored groups and 26 requests, with the genuine
+  JEI recipe confirmed in the native capture. The K13 scale-2
+  Precision Assembler long-text layout fails: the title overflows
+  and resource labels overlap. S47–S63 remain offline only. See
+  [R1277](../work/v1.8.0-root-queue/records/W601.md#r1277-verify-the-native-s46-result-and-retain-the-long-text-defect).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -287,9 +293,15 @@ in the linked task evidence, not additional owner-packet items.
   modeled aim is correct. The isolated C6 diagnostic then passes
   `mine-350` at the original 0.7-second hold, with the native START,
   STOP, BREAK and original stock receipt. The continuous stop's cause
-  remains open; neither run produces a qualified export or r17. See
+  remains open; neither run produces a qualified export or r17. A
+  fresh full replay verifies identical q604 inputs, with the original
+  ore and stock assertions and no observer. The first waiter stops
+  without launching C6 after the S46 pre-Java stop. The successful
+  S46 retry releases time only. The fresh full C6 replay starts
+  on the original K16/v2 world but times out before the player
+  joins. No authored group or r17 runs. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1271](../work/v1.8.0-root-queue/records/W601.md#r1271-observe-the-exact-mine-350-click-in-a-bounded-c6-diagnostic).
+  and [R1278](../work/v1.8.0-root-queue/records/W601.md#r1278-retain-the-q605-pre-join-timeout-separately-from-mine-350).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
