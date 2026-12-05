@@ -248,13 +248,14 @@ in the linked task evidence, not additional owner-packet items.
   Options checks. S23's original run stops at a zero-size Win32 client
   rectangle. Its full replay from the same S8 export then passes all
   64 groups, 141 requests, the open rocket console and strict Options.
-  S2–S27 are complete on W604. After the recorded zero-power and
+  S2–S28 are complete on W604. After the recorded zero-power and
   client-window stops, S27's fresh K16/v2 replay verifies one dust
   consumed for 2,000 FE and the original Earth-orbit survey
   registration. Its 40 groups and 61 requests pass, with a clean
-  74-file export. S28–S45 require each immediate clean save and the
-  same survey ID. S46–S63 remain open. See
-  [R1268](../work/v1.8.0-root-queue/records/W601.md#r1268-verify-s27-ordinary-charge-registration-and-clean-handoff).
+  74-file export. S28 verifies that exact world and the same survey
+  ID after restart and produces its own clean export. S29–S45 require
+  each immediate clean save; S46–S63 remain open. See
+  [R1268–R1269](../work/v1.8.0-root-queue/records/W601.md#r1268-verify-s27-ordinary-charge-registration-and-clean-handoff).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
