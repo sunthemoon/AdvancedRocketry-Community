@@ -1,6 +1,6 @@
 # W610 — Contain the Precision Assembler recipe cost caption
 
-- Version: v1.8.0. Owner and integrator: Codex. Status: hosted regression verified; real-GPU verification pending.
+- Version: v1.8.0. Owner and integrator: Codex. Status: hosted regression and scoped real-GPU controls verified; integration pending.
 - Finding: [W609](records/W609.md) opens the genuine Precision Assembler
   category from the bar. Its Chinese K13 scale-4 capture shows the
   duration and energy caption extend past the recipe card into the JEI
@@ -82,5 +82,31 @@ in `w604-solar-recipes/w610-caption-plan-evidence` has seal
 The three controls are now bound to the exact hosted JAR in
 `w604-solar-recipes/w610-caption-replay/offline-evidence`, seal
 `1e5ca2163ae657da347b5806e179f411027cc211b787bd742693d066dce5c565`.
-They have not started Java. The real-GPU checks and integration remain
-open. This hosted result does not change C6 or any release Gate.
+This was the pre-launch admission, not the result of the controls below.
+
+## Real-GPU caption controls (2026-12-05)
+
+`PYTHONUTF8=1` and `python -X utf8 -B -u run_w610_caption_replay.py --series <admission> <offline seal>`
+run the three original prefixes serially on the exact hosted JAR above.
+The `m350c` terminal supplies time only, and each control copies the same
+unchanged S8 source. All queue and operator exits are 0; no control
+exports a world, and the disposable server, client and input copies are
+removed. The Forge 47.4.10 / Java 17 client logs identify the NVIDIA
+GeForce RTX 3070 Laptop GPU with driver 566.36 and the JEI GUI startup.
+
+| Control | Authored groups / wire | Review of the original F2 frames |
+|---|---:|---|
+| S51, K13 Chinese, scale 4, 1920×1080 | 7 / 11 | Both visible captions end inside their own cards, with `200` ticks and `10` FE/t readable. Hover shows the full translated line wrapped onto two lines. |
+| S52, default English, scale 2, 1440×900 | 8 / 12 | Four visible costs fit without truncation, including `200 t / 10 FE/t` and `900 t / 100 FE/t`. Hover adds no redundant tooltip. |
+| S55, default Chinese, scale 2, 1440×900 | 8 / 12 | Four visible costs fit at the same scale; ticks and FE per tick are readable. Hover adds no redundant tooltip. |
+
+All three open the genuine Precision Assembler category from the progress
+bar and return to the running machine with Escape. The new
+`audit_w610_caption_visual.py <observations.json>` command exits 0 after
+matching the nine reviewed F2 files and their hashes to the three native
+terminals. The review at `w604-solar-recipes/w610-caption-replay/visual-review-evidence`
+is sealed as `0383153cf047f4fa2a2f1c679d0a5ab9955b856dd18d3c87d2c0a5950b3511e5`.
+The original F2 files are in the sibling `native/<label>/terminal-evidence`.
+This is scoped V1 evidence for W610, not a complete I08 replay, integration
+approval, or a change to C6 or any Required Gate. The sealed hosted and
+W609 tests were not rerun.

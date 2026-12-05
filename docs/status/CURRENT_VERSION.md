@@ -283,9 +283,12 @@ in the linked task evidence, not additional owner-packet items.
   The exact hosted GameTest union also passes all 1,888 cases.
   W609 integration remains open. The separate recipe-card caption
   fix [W610](../work/v1.8.0-root-queue/TASK-W610-PRECISION-JEI-COST-CAPTION.md)
-  passes its separate hosted build, including 6,773 unit tests
-  and both DataGen runs. Its GameTest union and prepared
-  real-GPU controls remain open.
+  passes its separate hosted build, including 6,773 unit tests,
+  both DataGen runs and all 1,888 GameTests. The three scoped
+  real-GPU controls confirm that the K13 scale-4 caption fits
+  and reveals the complete translation on hover, while default
+  English and Chinese fit without a redundant tooltip. W610
+  integration and complete I08 acceptance remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
