@@ -369,18 +369,24 @@ in the linked task evidence, not additional owner-packet items.
   Separate `m376b` measures one scoped walking input on the empty
   post-break corridor. It does not prove pickup after movement.
   Both are sealed without an export; the original full stop's
-  actual shortfall is still unknown. Fresh `q609` is running on the
-  original 64-file fixture with that guarded pickup and all authored
-  predicates retained (1,698 fixed parent requests). Its join is
-  verified, but it still needs to qualify the pickup, finish the
-  complete quarry and export before the unchanged r17 can run.
+  actual shortfall is still unknown. `q609` starts on the same
+  original fixture and passes the natural `mine-268` pickup,
+  `mine-309` and the guarded tin window. It stops at the original
+  post-air `mine-375` stock assertion after 773 fixed requests,
+  without reaching the new lower `mine-376` guard. Neither full
+  run exports or starts r17. Short `m375a` reproduces the upper
+  failure and measures 12 in slot 16, with the other 16 predicates
+  matching and one nearby dropped item. The lower stone stays
+  intact. The proposed approach is modeled but not yet tested
+  with movement. The 16 later J14 sessions have an offline
+  projection only; r1 still needs a clean r17 export.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
   [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6),
   [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision),
   [R1294–R1302](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort),
-  and [R1303–R1305](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world).
+  and [R1303–R1308](../work/v1.8.0-root-queue/records/W601.md#r1303-verify-the-original-mine-376-pickup-on-a-disposable-matched-world).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
