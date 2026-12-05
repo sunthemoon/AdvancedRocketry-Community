@@ -88,8 +88,10 @@ in the linked task evidence, not additional owner-packet items.
   substrates and seven spaceflight icons on a separate tested branch.
   [W605](../work/v1.8.0-root-queue/records/W605.md) replaces the vanilla stone
   background of the mod's Classic Progress tab with an original tile.
-  Its static checks pass; hosted regression, real-GPU review and human
-  provenance approval are separate from C6. Signed per-fluid accounting is active
+  Its first build passes both art tests but fails the archived graph's
+  citation check. The correction keeps the graph archive and generated art
+  unchanged; exact-commit regression, real-GPU review and human provenance
+  approval are open, separate from C6. Signed per-fluid accounting is active
   (`EscrowAccountingFormat.ENABLED = true`, activation `5951d6df2`), so native worlds write
   root-3 ledgers; [FUEL-ADMISSION-REPORT](../work/v1.8.0-root-queue/records/FUEL-ADMISSION-REPORT.md) lists 31 prerequisites as
   15 DONE, 11 PARTIAL and 5 OPEN, without enabling admission.
@@ -227,14 +229,15 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S16 sessions pass. The separate full S16 retry
+  disk. W604's S2–S19 sessions pass. The separate full S16 retry
   verifies the two 2560×1440 fullscreen pointer samples, the
   1280×720 return, the resize, and all 64 groups and 141 requests.
   It leaves the earlier unknown fullscreen observation unchanged.
-  S17 has started on its own S8-world copy after S16's verified
-  release and cooldown; S17–S26 native terminals, S27–S45's survey
-  restart chain and S46–S63's production/presentation sessions
-  remain open. See [R1254–R1255](../work/v1.8.0-root-queue/records/W601.md#r1254-verify-the-redundant-fullscreen-observation-in-the-full-w604-s16-retry).
+  S17–S19 each complete 64 groups and 141 requests with strict
+  Options checks. S20 has started after the S19 release and cooldown;
+  S20–S26 native terminals, S27–S45's survey restart chain and
+  S46–S63's production/presentation sessions remain open. See
+  [R1254–R1256](../work/v1.8.0-root-queue/records/W601.md#r1254-verify-the-redundant-fullscreen-observation-in-the-full-w604-s16-retry).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -252,10 +255,12 @@ in the linked task evidence, not additional owner-packet items.
   verified wire): the air check passes but slot 15 remains at 16
   cobblestone instead of 17, with a cobblestone drop still present.
   The new run does not reach the five changed inputs, exports
-  nothing and does not start r17. The pickup failure needs a local
-  diagnostic before a further full replay. See
+  nothing and does not start r17. The two local pickup trials are
+  admitted offline, with both native attempts waiting for the final
+  W604 release and cooldown. They supply no save and are not a
+  full replay. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1250–R1253](../work/v1.8.0-root-queue/records/W601.md#r1250-run-the-paired-local-shovel-probes-after-the-s16-release).
+  and [R1257–R1258](../work/v1.8.0-root-queue/records/W601.md#r1257-compare-the-same-mine-309-operation-across-both-native-outcomes).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
