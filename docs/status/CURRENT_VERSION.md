@@ -350,11 +350,17 @@ in the linked task evidence, not additional owner-packet items.
   drop, all four waypoints and the exact final 44-stock guard with the
   item gone. `m268j` independently verifies the two-pulse approach from
   the original stance to the climb base, with the stone and all initial
-  stock unchanged. The continuous diagnostic and r17 remain open. See
-  [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
+  stock unchanged. The new continuous diagnostic `m350d` confirms
+  natural pickup at `mine-268` without moving, then reproduces the
+  `mine-350` air failure. It observes the correct START and a later
+  ABORT on the same tin ore, not STOP or BREAK. The subsequent stock
+  predicate does not run. The instrumented failure is sealed; input
+  qualification, a complete quarry and r17 remain open. See
+  [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
   [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6),
-  and [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision).
+  [R1289–R1292](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision),
+  and [R1294](../work/v1.8.0-root-queue/records/W601.md#r1294-trace-the-continuous-mine-350-abort).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
