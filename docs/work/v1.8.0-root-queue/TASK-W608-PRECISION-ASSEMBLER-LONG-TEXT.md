@@ -47,5 +47,87 @@ static estimates pass: the default input, output and title
 strings fit the assigned English and Chinese widths, while
 the extended samples exceed those widths. The
 [hosted regression](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/47483192469)
-is running on this exact commit. That result and the real-GPU
-replay are required before adoption.
+finishes its build job on this exact commit: 6,768 unit tests
+pass, including the new long-text test, and both DataGen
+worktrees are clean.
+
+The verified hosted JAR is
+`39555067d177bdaa39925693d6efec1c30685d6ed8c19a40d85742dd185fbc2d`.
+The first binary audit correctly rejects a Windows-to-hosted
+comparison as a label-only delta. Comparing the two original
+hosted packages by their GitHub artifact digests leaves only the
+four expected client classes changed; all 1,938 asset and data
+members are byte-identical. The independently verified build
+evidence at `root-queue/W608-layout-hosted-47483192469/verified-build`
+is sealed as `8bd0c025b692bbf777f7232e2ff7aa33199975d38a1984f3bbf8b406ed0ba18c`.
+This is a build and packaged-byte result, not the GameTest
+matrix result or a rendered visual pass.
+
+The offline replay plan in
+`w604-solar-recipes/w608-visual-plan-evidence` has seal
+`a40db82f3b785c099ab11de616e69409be016ab6f5ce1c681d745075a3eca237`.
+It keeps the full original 15-group S46 manufacturing and JEI
+sequence and adds only read-only cursor and frame samples while the
+assembler is open. The five other cases use the original precision
+input prefix: K13 English scale 3, K13 Chinese scales 2 and 4,
+and default English and Chinese scale 2 without K13. Every case
+starts independently from the verified S8 save, produces no
+save, and needs a human review of the native frames.
+
+## First native result
+
+The admitted replay at `w604-solar-recipes/w608-layout-rt` is
+sealed as `71f4f3d738f3e76367dbb2446a40d2cbfd51d56e98670b352fceec6f392b6c89`.
+It takes only desktop time from q606's verified stop. The full
+S46 replay runs the exact W608 JAR on an RTX 3070 Laptop GPU.
+It completes all 15 authored groups and 26 wire requests, with
+both exits zero, the genuine JEI recipe confirmed and no export.
+Its terminal seal is
+`22d6ebd869faa621e0706c81fb35eb998558831c1a5de41e078cb623f12af97c`.
+
+At 1280×720, K13 English, scale 2, the native captures show the
+title, FE, input, output and status text inside their assigned
+regions without label overlap; the shortened labels recover their
+full text on hover. The energy tooltip remains readable. The
+progress hover still shows two overlapping messages. The JEI
+recipe click area and the assembler progress hover are registered
+over the same rectangle. Keep that issue open without counting
+this scoped label result as the complete UI acceptance. The frame
+review at `w608-layout-rt/native/i08-w596-s46/visual-review-evidence`
+is sealed as
+`dc564f0021715b4acd6cb23d221daf1ce195d8256f8ffac4a173f51dc64d751f`.
+
+The layout controls run serially under controller PID 27652,
+each after verified closure and the 90-second cooldown.
+S47, the separate K13 English scale-3 prefix, completes all 7
+groups and 11 requests. Manual review confirms the same label
+bounds and full-text hover and reproduces the progress overlap
+with the “Show Recipes” tooltip. Its terminal and visual seals
+are `5f0739fcb4094222e0549f8f63f32b7ffacc94ef896acf4926a3731f7d752c6b`
+and `b4091220f2fbc486c41da96e6e4ff077a5d67a422a96f422e2d0b668ae354b47`.
+S49, the K13 Chinese scale-2 prefix, also completes 7 groups
+and 11 requests. The complete Chinese title and input label fit
+and do not need duplicate tooltips. The abbreviated output label
+reveals its complete translation on hover. Its terminal and
+visual seals are
+`182babadcd0e611e1c573a813f68a181d36c88e70b86e22eea36f0da8e5c89e8`
+and `e34470bf18f48ce81f23e56e944676edd46389641c458bd9a3fa548af40710c4`.
+The Chinese scale-4 S51 case reports a connection timeout
+before the identity gate sees the player. No precision command
+or visual check runs. The client logs no Forge handshake
+receives and the server logs no replies after sending sequences
+0–22, as in the earlier q605 stop; there is not yet a cause
+attribution. S51's terminal is sealed as
+`7b18163dffe0241a38e08d39830f5fb452be3ada4c52c30255cf9e46ae3d66ad`
+and its separately checked timeout frame and log comparison as
+`eebc46014d010aa39636e95366818fcf49faf812488ed1f809b15c57c1f9bc8a`.
+The controller stops, leaving both default-language controls
+unrun. C6 and the original text fixture are unchanged.
+
+The hosted GameTest union independently matches all four shard
+reports with the sealed runtime bundle and the W608 release
+JAR. All 1,888 cases execute once with no failure. The union
+seal in `root-queue/W608-layout-hosted-47483192469/verified-native-union`
+is `767354dec13be6b42f463ec4199cc2fddd1c2ed578e576378bca6c39582fe1bd`.
+This automated result does not close the tooltip finding or
+the visual matrix.

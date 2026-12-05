@@ -266,8 +266,15 @@ in the linked task evidence, not additional owner-packet items.
   [R1277](../work/v1.8.0-root-queue/records/W601.md#r1277-verify-the-native-s46-result-and-retain-the-long-text-defect).
   [W608](../work/v1.8.0-root-queue/TASK-W608-PRECISION-ASSEMBLER-LONG-TEXT.md)
   bounds those labels and restores the full text on hover on a
-  separate candidate branch. It has not passed the native
-  long-text recheck or been integrated.
+  separate candidate branch. The independently verified hosted build
+  passes 6,768 unit tests and both DataGen inventories are clean.
+  All 1,888 hosted GameTests pass. The native W608 S46 replay
+  passes 15 groups and 26 requests; S47 and S49 each pass their
+  7-group and 11-request prefixes. English scales 2 and 3 and
+  Chinese scale 2 confirm the label bounds. The progress-hover
+  and JEI tooltip overlap remains open. The Chinese scale-4
+  client times out before joining, and the default controls do
+  not run. Visual acceptance and integration remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -305,11 +312,12 @@ in the linked task evidence, not additional owner-packet items.
   on the original K16/v2 world but times out before the player
   joins. The separate C6 entry-only check then passes the original
   identity ticket without running quarry actions. The unchanged
-  q606 full replay joins and passes 109 groups and 216 requests
-  through `mine-100` in native play;
-  the full quarry, mine-350 and r17 still need evidence. See
+  q606 full replay joins and verifies 276 groups and 554 requests
+  before `mine-268`: stone breaks and the post-break wait passes,
+  but the expected stock is not confirmed. Its actual inventory and
+  the cause remain open; it never reaches `mine-350` or supplies r17. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1278–R1279](../work/v1.8.0-root-queue/records/W601.md#r1278-retain-the-q605-pre-join-timeout-separately-from-mine-350).
+  and [R1280](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
