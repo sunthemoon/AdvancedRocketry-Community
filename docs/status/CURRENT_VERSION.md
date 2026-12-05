@@ -89,9 +89,9 @@ in the linked task evidence, not additional owner-packet items.
   [W605](../work/v1.8.0-root-queue/records/W605.md) replaces the vanilla stone
   background of the mod's Classic Progress tab with an original tile.
   Its first build passes both art tests but fails the archived graph's
-  citation check. The correction keeps the graph archive and generated art
-  unchanged; exact-commit regression, real-GPU review and human provenance
-  approval are open, separate from C6. Signed per-fluid accounting is active
+  citation check. The corrected JAR passes all 6,772 unit tests and both
+  deterministic DataGen runs. Its GameTest shards, real-GPU review and
+  human provenance approval remain separate from C6. Signed per-fluid accounting is active
   (`EscrowAccountingFormat.ENABLED = true`, activation `5951d6df2`), so native worlds write
   root-3 ledgers; [FUEL-ADMISSION-REPORT](../work/v1.8.0-root-queue/records/FUEL-ADMISSION-REPORT.md) lists 31 prerequisites as
   15 DONE, 11 PARTIAL and 5 OPEN, without enabling admission.
@@ -229,15 +229,17 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S19 sessions pass. The separate full S16 retry
+  disk. W604's S2–S22 sessions pass. The separate full S16 retry
   verifies the two 2560×1440 fullscreen pointer samples, the
   1280×720 return, the resize, and all 64 groups and 141 requests.
   It leaves the earlier unknown fullscreen observation unchanged.
-  S17–S19 each complete 64 groups and 141 requests with strict
-  Options checks. S20 has started after the S19 release and cooldown;
-  S20–S26 native terminals, S27–S45's survey restart chain and
-  S46–S63's production/presentation sessions remain open. See
-  [R1254–R1256](../work/v1.8.0-root-queue/records/W601.md#r1254-verify-the-redundant-fullscreen-observation-in-the-full-w604-s16-retry).
+  S17–S22 each complete 64 groups and 141 requests with the strict
+  Options checks. S23–S26 native terminals remain open. S27–S45's
+  independent survey chain is admitted offline: it starts from K16/v2
+  and carries only its immediate clean save and verified survey ID.
+  No survey native queue has launched. S46–S63's production/presentation
+  sessions remain open. See
+  [R1259–R1260](../work/v1.8.0-root-queue/records/W601.md#r1259-verify-the-completed-w604-s20-through-s22-trials).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
