@@ -336,10 +336,17 @@ in the linked task evidence, not additional owner-packet items.
   It has no export and does not start r17. The separate passive
   diagnostic stops earlier at `mine-268` and observes one
   nearby cobblestone entity with slot 13 still at 43. It does
-  not reach `mine-350`. A matched pickup approach remains to
-  verify; the full quarry and r17 remain open. See
+  not reach `mine-350`. The matched short controls preserve the original
+  break and wait. `m268d` stops at the short control's 43-stock readiness
+  check. `m268e` stops before join. In `m268f` the same readiness check
+  stops the route, and read-only native observations see 44 in slot 13,
+  all 15 original stock predicates matching, and no nearby item. This is
+  not a detour result: no climb or authored final stock request runs.
+  No short control exports, supplies r17 or changes the continuous input.
+  The matched late pickup and continuous tin diagnosis both remain open. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry).
+  [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
+  and [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
