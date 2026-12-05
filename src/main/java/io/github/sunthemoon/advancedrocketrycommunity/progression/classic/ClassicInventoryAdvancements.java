@@ -11,7 +11,8 @@ import java.util.Map;
 /** Additive inventory tutorials; parents control display, not acquisition eligibility. */
 public final class ClassicInventoryAdvancements {
     public static final String CRITERION = "has_inventory";
-    public static final String BACKGROUND = "minecraft:textures/gui/advancements/backgrounds/stone.png";
+    public static final String BACKGROUND_PATH = "textures/gui/advancements/backgrounds/classic_progress.png";
+    public static final String BACKGROUND = ModIdentity.id(BACKGROUND_PATH).toString();
 
     private ClassicInventoryAdvancements() { }
 
