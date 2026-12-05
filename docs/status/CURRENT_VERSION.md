@@ -403,13 +403,18 @@ in the linked task evidence, not additional owner-packet items.
   and item state are not observed. The matched `m484b` short
   verifies natural pickup with the lower stone intact. New
   setback controls measure two landing areas, but have not
-  qualified the recovery movement. The new full `q613` has
+  qualified the recovery movement. Full `q613` uses
   the same fixed input and a wider failure-only observation
-  scope, with no `mine-484` movement. The 12-output join and
-  first 55 fixed requests are independently verified on the
-  original K16 fixture. There is no parent export or r17 queue.
-  The 16 later J14 sessions reproduce their original wires
-  offline and need an independently verified r17 export.
+  scope, with no `mine-484` movement. It passes the guarded
+  `mine-350` tin cut and the natural `mine-375` pickup, then stops
+  after 777 passing fixed requests at the original `mine-376`
+  inventory assertion. The readback finds 13 rather than 14
+  cobblestone in slot 16 and one drop west of the pickup guard;
+  no movement is issued. The new model does not qualify native
+  recovery. The run never reaches `mine-484` and supplies no export
+  or r17 queue. The 16 later J14 sessions and original r17 media
+  definition remain offline; a new independently verified complete
+  chain is needed before rebinding either follow-up.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
@@ -422,7 +427,9 @@ in the linked task evidence, not additional owner-packet items.
   [R1320–R1323](../work/v1.8.0-root-queue/records/W601.md#r1320-retain-an-unrecognized-center-landing-without-moving-the-actor),
   [R1325–R1326](../work/v1.8.0-root-queue/records/W601.md#r1325-verify-natural-pickup-and-the-guarded-tin-cut-in-the-live-q612-quarry),
   [R1327–R1328](../work/v1.8.0-root-queue/records/W601.md#r1327-verify-the-unchanged-mine-484-input-on-a-matched-private-copy)
-  and [R1329–R1333](../work/v1.8.0-root-queue/records/W601.md#r1329-observe-an-uncollected-mine-484-drop-from-the-setback).
+  [R1329–R1333](../work/v1.8.0-root-queue/records/W601.md#r1329-observe-an-uncollected-mine-484-drop-from-the-setback)
+  [R1334–R1336](../work/v1.8.0-root-queue/records/W601.md#r1334-bind-the-original-restart-follow-ups-to-q613-without-launching-them)
+  and [R1337](../work/v1.8.0-root-queue/records/W601.md#r1337-close-q613-at-the-unchanged-mine-376-stock-assertion).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
