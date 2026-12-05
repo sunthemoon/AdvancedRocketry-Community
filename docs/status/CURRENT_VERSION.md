@@ -410,11 +410,13 @@ in the linked task evidence, not additional owner-packet items.
   after 777 passing fixed requests at the original `mine-376`
   inventory assertion. The readback finds 13 rather than 14
   cobblestone in slot 16 and one drop west of the pickup guard;
-  no movement is issued. The new model does not qualify native
-  recovery. The run never reaches `mine-484` and supplies no export
-  or r17 queue. The 16 later J14 sessions and original r17 media
-  definition remain offline; a new independently verified complete
-  chain is needed before rebinding either follow-up.
+  no movement is issued. A private controlled drop verifies one
+  guarded approach and pickup in that western cell; recovery after
+  the original dig is not verified. The full run never reaches
+  `mine-484` and supplies no export or r17 queue. The 16 later J14
+  sessions and original r17 media definition remain offline; a new
+  independently verified complete chain is needed before rebinding
+  either follow-up.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
@@ -429,7 +431,8 @@ in the linked task evidence, not additional owner-packet items.
   [R1327–R1328](../work/v1.8.0-root-queue/records/W601.md#r1327-verify-the-unchanged-mine-484-input-on-a-matched-private-copy)
   [R1329–R1333](../work/v1.8.0-root-queue/records/W601.md#r1329-observe-an-uncollected-mine-484-drop-from-the-setback)
   [R1334–R1336](../work/v1.8.0-root-queue/records/W601.md#r1334-bind-the-original-restart-follow-ups-to-q613-without-launching-them)
-  and [R1337](../work/v1.8.0-root-queue/records/W601.md#r1337-close-q613-at-the-unchanged-mine-376-stock-assertion).
+  [R1337](../work/v1.8.0-root-queue/records/W601.md#r1337-close-q613-at-the-unchanged-mine-376-stock-assertion)
+  and [R1338](../work/v1.8.0-root-queue/records/W601.md#r1338-verify-a-controlled-player-drop-in-the-measured-western-shelf).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
