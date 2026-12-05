@@ -66,6 +66,7 @@ public final class AtmospherePerformanceGameTests {
         long[] startingServiceTicks = {-1L};
         long[] startingGameTime = {-1L};
         long startedAt = System.nanoTime();
+        WarmupWitness witness = new WarmupWitness();
         helper.runAfterDelay(1, () -> placementReady[0] = true);
 
         helper.onEachTick(() -> {
@@ -74,6 +75,7 @@ public final class AtmospherePerformanceGameTests {
                     return;
                 }
                 if (!ventsPlaced[0]) {
+                    witness.record(0, helper.getLevel(), moon, forcedChunks, AtmosphereRuntime.metrics(moon).orElse(null));
                     for (BlockPos position : ventPositions) {
                         placePreparedVent(moon, position);
                     }
@@ -95,9 +97,13 @@ public final class AtmospherePerformanceGameTests {
 
                 if (!measuring[0]) {
                     warmupTicks[0]++;
+                    witness.record(warmupTicks[0], helper.getLevel(), moon, forcedChunks, metrics);
                     if (warmupTicks[0] < 90) {
                         return;
                     }
+                    AdvancedRocketryCommunity.LOGGER.info(
+                            "ARCE_ATMOSPHERE_PERF_TICKER_TRACE retained={} samples={}", witness.samples.size(), witness.samples
+                    );
                     long activeVents = vents.stream()
                             .filter(vent -> vent.status() == VentOperatingStatus.ACTIVE)
                             .count();
@@ -181,6 +187,44 @@ public final class AtmospherePerformanceGameTests {
             }
         });
     }
+
+    /** Diagnostic branch only: no requests, tick adaptation or new readiness gate. */
+    private static final class WarmupWitness {
+        private static final int MAX_RETAINED = 14;
+        private final List<WarmupSample> samples = new ArrayList<>(MAX_RETAINED);
+        private WarmupState previous;
+
+        void record(int tick, ServerLevel gameTestLevel, ServerLevel moon, Set<ChunkPos> chunks,
+                    AtmosphereLevelMetrics metrics) {
+            List<ChunkReadiness> readiness = chunks.stream().map(pos -> {
+                var chunk = moon.getChunkSource().getChunkNow(pos.x, pos.z);
+                long key = pos.toLong();
+                return new ChunkReadiness(pos, chunk == null ? "ABSENT" : chunk.getFullStatus().name(),
+                        moon.getForcedChunks().contains(key), moon.areEntitiesLoaded(key),
+                        moon.getChunkSource().isPositionTicking(key), moon.shouldTickBlocksAt(key));
+            }).toList();
+            var state = new WarmupState(metrics == null ? -1 : metrics.trackedVents(),
+                    metrics == null ? -1 : metrics.activeProviders(),
+                    metrics == null ? -1 : metrics.pendingScanTasks(), readiness);
+            if (tick <= 3 || tick == 90 || !state.equals(previous)) {
+                if (samples.size() == MAX_RETAINED) {
+                    samples.remove(1); // Preserve the pre-placement sample and the newest transitions.
+                }
+                samples.add(new WarmupSample(tick, gameTestLevel.getGameTime(), moon.getGameTime(),
+                        metrics == null ? -1 : metrics.completedServiceTicks(),
+                        metrics == null ? -1 : metrics.totalInspections(), state));
+            }
+            previous = state;
+        }
+    }
+
+    private record ChunkReadiness(ChunkPos chunk, String fullStatus, boolean forced, boolean entitiesLoaded,
+                                  boolean chunkTicking, boolean levelShouldTick) { }
+
+    private record WarmupState(int tracked, int providers, int pending, List<ChunkReadiness> chunks) { }
+
+    private record WarmupSample(int warmupTick, long testTime, long moonTime, long servicePasses,
+                                long totalInspections, WarmupState state) { }
 
     private static void buildOneCellShell(ServerLevel level, BlockPos ventPosition) {
         buildShell(
