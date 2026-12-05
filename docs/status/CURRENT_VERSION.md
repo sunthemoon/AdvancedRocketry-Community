@@ -222,21 +222,16 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S13 sessions pass. The five S9–S13 cells each pass
-  63 authored groups and 140 wire requests. S11's original fullscreen
-  coordinates failed against a windowed client. Its corrected Options
-  test verifies the live 1920×1080 to 2560×1440 mode switch and the
-  return to 1920×1080; the other requests are unchanged. The original
-  Simplified Chinese scale 2 S12 and scale 3 S13 also pass. The
-  remaining machine cells (S14–S26) have exact admissions; the five
-  fullscreen-template copies use windowed coordinates with a live
-  startup check. The serial coordinator took only the clean C6
-  stop's release time. S14 has now passed startup and the corrected
-  Options mode switch; its full result is pending. The S46–S63
-  production/presentation and S27–S45 independent survey restart
-  chain remain open. See
-  [R1240–R1241](../work/v1.8.0-root-queue/records/W601.md#r1240-run-the-original-w604-s11-and-s12-cells-serially)
-  and [R1244–R1248](../work/v1.8.0-root-queue/records/W601.md#r1244-qualify-the-remaining-w604-machine-matrix-with-a-live-window-check).
+  disk. W604's S2–S15 sessions pass, including the corrected Chinese
+  scale-4 S14 and S15's measured 1440×900 resize. S16 executes all
+  64 groups and 141 requests, but its fullscreen pointer sample is
+  missing; the original strict Options verdict remains withheld even
+  though the mode switch and later resize are visible. The serial
+  coordinator stops after S16, and S17–S26 retain their admissions
+  without a native result. C6 takes only S16's elapsed desktop
+  release, not a world. S27–S45's independent survey restart chain
+  and S46–S63's production/presentation sessions remain open. See
+  [R1249](../work/v1.8.0-root-queue/records/W601.md#r1249-complete-s14-and-s15-and-preserve-s16s-missing-pointer-observation).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -245,11 +240,15 @@ in the linked task evidence, not additional owner-packet items.
   stops at `mine-349`: the original 0.20-second shovel click does
   not satisfy the original air predicate, before the stock check.
   The report stops at 357/846 authored groups and 716/1,692 wire
-  requests, with no export and no r17. The remaining mining wire
-  has five short shovel inputs. The offline census predicts the
-  intended target but does not prove the actual server hit; a
-  matched duration comparison is still needed. See
-  [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay).
+  requests, with no export and no r17. Four disposable same-aim
+  comparisons then pass both 0.20 and 0.35 seconds on light and dark
+  turf; they do not reproduce or explain the continuous failure.
+  The natural target, original air/stock assertions and wait remain
+  strict. The new full test uses only the five matching longer inputs
+  and has passed startup and its first mine. The remainder is in
+  progress; r17 still requires the exact clean export. See
+  [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
+  and [R1250–R1252](../work/v1.8.0-root-queue/records/W601.md#r1250-run-the-paired-local-shovel-probes-after-the-s16-release).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
