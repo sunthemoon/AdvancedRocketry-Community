@@ -270,11 +270,14 @@ in the linked task evidence, not additional owner-packet items.
   passes 6,768 unit tests and both DataGen inventories are clean.
   All 1,888 hosted GameTests pass. The native W608 S46 replay
   passes 15 groups and 26 requests; S47 and S49 each pass their
-  7-group and 11-request prefixes. English scales 2 and 3 and
-  Chinese scale 2 confirm the label bounds. The progress-hover
-  and JEI tooltip overlap remains open. The Chinese scale-4
-  client times out before joining, and the default controls do
-  not run. Visual acceptance and integration remain open.
+  7-group and 11-request prefixes. The S51 case that previously
+  stopped before join succeeds on a fresh runtime (Chinese scale 4,
+  7 groups and 11 requests), as do both default-language controls
+  (8 groups and 12 requests each). The six planned label captures
+  are reviewed; abbreviated labels reveal their full text. The
+  W608 progress-hover and JEI tooltip still overlap. [W609](../work/v1.8.0-root-queue/records/W609.md)
+  combines them on a separate branch; hosted and native verification
+  of the fix and integration remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -315,9 +318,13 @@ in the linked task evidence, not additional owner-packet items.
   q606 full replay joins and verifies 276 groups and 554 requests
   before `mine-268`: stone breaks and the post-break wait passes,
   but the expected stock is not confirmed. Its actual inventory and
-  the cause remain open; it never reaches `mine-350` or supplies r17. See
+  the cause remain open; it never reaches `mine-350` or supplies r17.
+  The q607 full retry uses the same candidate and route and passes the
+  original prefix through `mine-100` (109 groups, 216 requests).
+  Only a qualified, post-failure diagnostic is added for the exact
+  stock mismatch. The result, export and r17 remain open. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1280](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry).
+  and [R1280–R1281](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)

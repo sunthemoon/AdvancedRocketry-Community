@@ -131,3 +131,30 @@ seal in `root-queue/W608-layout-hosted-47483192469/verified-native-union`
 is `767354dec13be6b42f463ec4199cc2fddd1c2ed578e576378bca6c39582fe1bd`.
 This automated result does not close the tooltip finding or
 the visual matrix.
+
+## Remaining native label controls
+
+The original S51 timeout above is retained. A fresh, independently
+prepared runtime in `w604-solar-recipes/w608-layout-r2` replays S51, S52
+and S55 from the same original S8 source and W608 JAR, with no changes
+to the native actions, assertions, coordinates, JEI or text fixture.
+Only the absolute scenario paths move. Its offline seal is
+`bbfda9eaafe2d046dfce3c1809865b2ed050ec3a23b40ac05d0314fff22ff88f`.
+The terminal reviews and native F2 references are sealed separately
+in `w608-layout-r2/visual-review-evidence` as
+`18cb431543d8e5951cea66815bd0751a32251a7ce81fc3a0d00074ac26c4f934`.
+
+| Case | Locale and viewport | Verified groups / requests | Terminal |
+| --- | --- | ---: | --- |
+| S51 | K13 Chinese, scale 4, 1920×1080 | 7 / 11 | `fe0cf032ffe5f82d9e1da133d4f6cee1a67f886a2d517b6c07cce11987b9675e` |
+| S52 | Default English, scale 2, 1440×900 | 8 / 12 | `58fde5ee13f6825efecf20103026bf3bf30302775bea1ac51dc20fba01209dab` |
+| S55 | Default Chinese, scale 2, 1440×900 | 8 / 12 | `43f52331bbce46df29220be7f859891d1a044308c07eeec3e9c868c89b9018c1` |
+
+The scale-4 Chinese title, inputs and status fit. The abbreviated
+output header does not reach FE or the slots and reveals its full text
+on hover. Both default-language panels fit without abbreviation.
+The progress and JEI hints still overlap in the three native controls.
+Every case exits cleanly, removes its private runtime copies and exports
+no world. This completes the planned W608 label samples, not the full
+I08 routes, integration or visual Gate. The tooltip has separate work
+in [W609](records/W609.md).
