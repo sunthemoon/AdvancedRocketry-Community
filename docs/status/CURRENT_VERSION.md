@@ -343,10 +343,17 @@ in the linked task evidence, not additional owner-packet items.
   all 15 original stock predicates matching, and no nearby item. This is
   not a detour result: no climb or authored final stock request runs.
   No short control exports, supplies r17 or changes the continuous input.
-  The matched late pickup and continuous tin diagnosis both remain open. See
+  The later short controls hold the original block face and checks but
+  break from two blocks back. `m268g` witnesses an uncollected drop and
+  the standing climb stop; `m268h` lands on y=14 with a crouched ascent
+  but stops while descending. `m268i` witnesses an actual upper-pocket
+  drop, all four waypoints and the exact final 44-stock guard with the
+  item gone. This qualifies the short pickup from the climb base. The
+  original stance's backtrack and the continuous tin diagnosis remain open. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
-  and [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6).
+  [R1286–R1288](../work/v1.8.0-root-queue/records/W601.md#r1286-run-the-matched-mine-268-control-without-changing-c6),
+  and [R1289–R1291](../work/v1.8.0-root-queue/records/W601.md#r1289-leave-a-natural-mine-268-drop-and-locate-the-climb-collision).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
