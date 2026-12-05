@@ -1,6 +1,6 @@
 # W610 — Contain the Precision Assembler recipe cost caption
 
-- Version: v1.8.0. Owner and integrator: Codex. Status: verification pending.
+- Version: v1.8.0. Owner and integrator: Codex. Status: hosted regression verified; real-GPU verification pending.
 - Finding: [W609](records/W609.md) opens the genuine Precision Assembler
   category from the bar. Its Chinese K13 scale-4 capture shows the
   duration and energy caption extend past the recipe card into the JEI
@@ -49,6 +49,20 @@ are identical. The JAR SHA-256 is
 The verified build in `root-queue/W610-caption-hosted-47493406879/verified-build`
 is sealed as `5573e394137aa20aa586b013a7de5fabde80d41750d74b9ecdf1bdaa93f91fe7`.
 
+`verify_w610_game_tests.py --runtime` verifies the four member hashes
+in the official GameTest runtime and that its release JAR is byte-for-byte
+the verified build. The runtime binding in
+`root-queue/W610-caption-hosted-47493406879/verified-gametest-runtime` has
+seal `1bf14b6d135a0bf5e330a3677081953351af01abf394454e84f6f4ce40ce1ca3`.
+`verify_w610_game_tests.py --union <runtime seal>` verifies all four
+successful shard reports against the unchanged W609 roster: 406, 647,
+406, and 429 cases. The individual and aggregate artifact reports and
+retained logs match. An independent replay of the native Forge logs
+with the exact W610 commit's checker confirms 1,888 GameTests in 826
+batches, with the existing log expectations and warning ceilings.
+The union in `root-queue/W610-caption-hosted-47493406879/verified-native-union`
+is sealed as `ff0025c9814e1813eec5abab01a556a7a3dd8b46bd3c8eec3c5e45e46ee805ac`.
+
 AGY's tool-denied review of the public diff is sealed in
 `root-queue/W610-agy-review/review-evidence` as
 `e7ee08538ca6b5712040bb1f11dab280cf029b3d34d15638389bfe4b8682dec2`.
@@ -68,5 +82,5 @@ in `w604-solar-recipes/w610-caption-plan-evidence` has seal
 The three controls are now bound to the exact hosted JAR in
 `w604-solar-recipes/w610-caption-replay/offline-evidence`, seal
 `1e5ca2163ae657da347b5806e179f411027cc211b787bd742693d066dce5c565`.
-They have not started Java. The hosted GameTest union and real-GPU
-checks remain open.
+They have not started Java. The real-GPU checks and integration remain
+open. This hosted result does not change C6 or any release Gate.
