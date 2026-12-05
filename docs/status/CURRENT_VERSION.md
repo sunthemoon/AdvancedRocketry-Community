@@ -84,7 +84,12 @@ in the linked task evidence, not additional owner-packet items.
 - **Assets and accounting.** The asset plan has no REVIEW or IMPORT entries and retains
   89 IMPORTED, 365 EXCLUDE and 444 REGENERATE files under
   [ADR-062 revision 7](../decisions/ADR-062-CLASSIC-CONTENT-DISPOSITIONS-AND-BATCHES.md);
-  provenance approval remains separate. Signed per-fluid accounting is active
+  provenance approval remains separate. W602/W603 replace the vanilla ore
+  substrates and seven spaceflight icons on a separate tested branch.
+  [W605](../work/v1.8.0-root-queue/records/W605.md) replaces the vanilla stone
+  background of the mod's Classic Progress tab with an original tile.
+  Its static checks pass; hosted regression, real-GPU review and human
+  provenance approval are separate from C6. Signed per-fluid accounting is active
   (`EscrowAccountingFormat.ENABLED = true`, activation `5951d6df2`), so native worlds write
   root-3 ledgers; [FUEL-ADMISSION-REPORT](../work/v1.8.0-root-queue/records/FUEL-ADMISSION-REPORT.md) lists 31 prerequisites as
   15 DONE, 11 PARTIAL and 5 OPEN, without enabling admission.
@@ -222,16 +227,14 @@ in the linked task evidence, not additional owner-packet items.
   `ASSEMBLED` and the original flush. The independent audit of the
   clean 98-file export reads the five-block assembled rocket, all
   twelve tower blocks and the station orientation controller from
-  disk. W604's S2–S15 sessions pass, including the corrected Chinese
-  scale-4 S14 and S15's measured 1440×900 resize. S16 executes all
-  64 groups and 141 requests, but its fullscreen pointer sample is
-  missing; the original strict Options verdict remains withheld even
-  though the mode switch and later resize are visible. The serial
-  coordinator stops after S16, and S17–S26 retain their admissions
-  without a native result. C6 takes only S16's elapsed desktop
-  release, not a world. S27–S45's independent survey restart chain
-  and S46–S63's production/presentation sessions remain open. See
-  [R1249](../work/v1.8.0-root-queue/records/W601.md#r1249-complete-s14-and-s15-and-preserve-s16s-missing-pointer-observation).
+  disk. W604's S2–S16 sessions pass. The separate full S16 retry
+  verifies the two 2560×1440 fullscreen pointer samples, the
+  1280×720 return, the resize, and all 64 groups and 141 requests.
+  It leaves the earlier unknown fullscreen observation unchanged.
+  S17 has started on its own S8-world copy after S16's verified
+  release and cooldown; S17–S26 native terminals, S27–S45's survey
+  restart chain and S46–S63's production/presentation sessions
+  remain open. See [R1254–R1255](../work/v1.8.0-root-queue/records/W601.md#r1254-verify-the-redundant-fullscreen-observation-in-the-full-w604-s16-retry).
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -244,11 +247,15 @@ in the linked task evidence, not additional owner-packet items.
   comparisons then pass both 0.20 and 0.35 seconds on light and dark
   turf; they do not reproduce or explain the continuous failure.
   The natural target, original air/stock assertions and wait remain
-  strict. The new full test uses only the five matching longer inputs
-  and has passed startup and its first mine. The remainder is in
-  progress; r17 still requires the exact clean export. See
+  strict. The new full test, with only the five qualified longer
+  inputs, stops sooner at `mine-309` (317/846 authored; 636/1,692
+  verified wire): the air check passes but slot 15 remains at 16
+  cobblestone instead of 17, with a cobblestone drop still present.
+  The new run does not reach the five changed inputs, exports
+  nothing and does not start r17. The pickup failure needs a local
+  diagnostic before a further full replay. See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay)
-  and [R1250–R1252](../work/v1.8.0-root-queue/records/W601.md#r1250-run-the-paired-local-shovel-probes-after-the-s16-release).
+  and [R1250–R1253](../work/v1.8.0-root-queue/records/W601.md#r1250-run-the-paired-local-shovel-probes-after-the-s16-release).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
