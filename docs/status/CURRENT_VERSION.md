@@ -297,11 +297,15 @@ in the linked task evidence, not additional owner-packet items.
   verify a clean time-only handoff and correct the S48 pre-Java
   refusal by checking the new private S8 copy separately.
   [R1354](../work/v1.8.0-root-queue/records/W601.md#r1354-pass-s48-and-review-the-first-two-full-production-captures)
-  verifies S47–S48, 52 fixed requests and 14 reviewed task frames.
-  Partial English warp button captions remain visible on W610.
-  The W517 fitted buttons are on a separate branch. Three client
-  conflicts require resolution for combined verification.
-  S49–S63 remain in the serial production queue.
+  and [R1355](../work/v1.8.0-root-queue/records/W601.md#r1355-review-the-first-three-full-chinese-production-cases)
+  verify S47–S51, 130 fixed requests and 35 reviewed task frames.
+  The English warp captions are partial. The S50 receiver banner
+  crosses the hotbar and the Chinese Laser Etcher still says
+  `ticks`. S52–S63 remain in the serial production queue.
+  [W611](../work/v1.8.0-root-queue/TASK-W611-LABEL-COMPATIBILITY.md)
+  resolves three client conflicts between W517 and W610 on
+  a separate branch. All 60 focused tests pass. Hosted regression
+  and combined real-GPU verification remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
