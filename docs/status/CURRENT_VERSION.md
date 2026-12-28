@@ -516,12 +516,12 @@ in the linked task evidence, not additional owner-packet items.
   or r17 exists.
   The [mine-484 controls](../work/v1.8.0-root-queue/records/W601.md#r1385-verify-the-west-pickup-beside-the-mine-484-lower-stone)
   verify the west pickup and the unassisted original cut on
-  separate copies. The [new parent](../work/v1.8.0-root-queue/records/W601.md#r1388-verify-the-q618-entry-and-armor-before-continuous-mining)
-  started on the original K16/v2. All five suit receipts
-  and [556 fixed requests through mine-268](../work/v1.8.0-root-queue/records/W601.md#r1390-verify-the-first-two-stock-checkpoints-in-q618)
-  are verified. Full stock, export and r17 are pending.
-  The [additional support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
-  is not installed in this run.
+  separate copies. The [q618 parent](../work/v1.8.0-root-queue/records/W601.md#r1391-stop-q618-at-the-northern-edge-of-the-mine-376-floor)
+  passed 777 fixed requests and stopped at mine-376. Slot 16
+  lacked one cobblestone. The observed item straddled two
+  columns outside the previously verified landing band.
+  There is no export. The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
+  is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. None of the q615–q617 binders is usable.
   See
