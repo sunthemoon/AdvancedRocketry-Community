@@ -518,8 +518,10 @@ in the linked task evidence, not additional owner-packet items.
   verify the west pickup and the unassisted original cut on
   separate copies. The [new parent](../work/v1.8.0-root-queue/records/W601.md#r1388-verify-the-q618-entry-and-armor-before-continuous-mining)
   started on the original K16/v2. All five suit receipts
-  and 86 fixed requests through mine-35 are verified.
-  Full stock, export and r17 are pending.
+  and [556 fixed requests through mine-268](../work/v1.8.0-root-queue/records/W601.md#r1390-verify-the-first-two-stock-checkpoints-in-q618)
+  are verified. Full stock, export and r17 are pending.
+  The [additional support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
+  is not installed in this run.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. None of the q615–q617 binders is usable.
   See
