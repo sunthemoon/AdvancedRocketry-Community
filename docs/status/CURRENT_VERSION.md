@@ -417,8 +417,12 @@ in the linked task evidence, not additional owner-packet items.
   controlled run `m376f4` passes the north-edge pickup with the
   same movement and stock checks. The original-dig short `m376g`
   passes with the supported-cell branch and independently replays
-  the actual western pickup. The last full run never reaches `mine-484`
-  and supplies no export or r17 queue. The 16 later J14
+  the actual western pickup. The fresh `q614r1` comparison uses
+  that verified change without altering the fixed parent or r17
+  requests. Its original fixture, join and 86 fixed requests up to
+  `mine-35` verify; the parent is still running. The last stopped
+  full run never reaches `mine-484` and supplies no export or r17
+  queue. The 16 later J14
   sessions and original r17 media definition remain offline; a new
   independently verified complete chain is needed before rebinding
   either follow-up.
@@ -441,7 +445,8 @@ in the linked task evidence, not additional owner-packet items.
   [R1339](../work/v1.8.0-root-queue/records/W601.md#r1339-retain-a-second-western-landing-outside-the-calibrated-radius)
   [R1340](../work/v1.8.0-root-queue/records/W601.md#r1340-preserve-the-pre-input-windows-refusal-and-stage-a-focus-checked-retry)
   [R1341](../work/v1.8.0-root-queue/records/W601.md#r1341-renew-the-expired-slot-and-verify-the-north-edge-pickup)
-  and [R1342](../work/v1.8.0-root-queue/records/W601.md#r1342-verify-the-supported-western-cell-on-the-original-dig).
+  [R1342](../work/v1.8.0-root-queue/records/W601.md#r1342-verify-the-supported-western-cell-on-the-original-dig)
+  and [R1343](../work/v1.8.0-root-queue/records/W601.md#r1343-bind-the-verified-western-pickup-into-the-original-full-comparison).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
