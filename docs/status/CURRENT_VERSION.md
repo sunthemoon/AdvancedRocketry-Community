@@ -43,7 +43,7 @@ latest_local_regression: 9a6091e25 on 2026-12-03; clean build, 6766 unit tests, 
 ledger_planned_units: 0
 asset_review_items: 0
 required_gates_approved: none
-last_updated: 2026-12-05
+last_updated: 2026-12-28
 ```
 
 ## Current state
@@ -422,10 +422,10 @@ in the linked task evidence, not additional owner-packet items.
   requests. Its original fixture, join and 86 fixed requests up to
   `mine-35` verify; the parent is still running. The last stopped
   full run never reaches `mine-484` and supplies no export or r17
-  queue. The 16 later J14
-  sessions and original r17 media definition remain offline; a new
-  independently verified complete chain is needed before rebinding
-  either follow-up.
+  queue. The 16 later J14 sessions have a new dated schedule
+  with their original requests. Binding them and the r17 media
+  definition still requires the independently verified complete
+  parent and restart.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
@@ -446,7 +446,8 @@ in the linked task evidence, not additional owner-packet items.
   [R1340](../work/v1.8.0-root-queue/records/W601.md#r1340-preserve-the-pre-input-windows-refusal-and-stage-a-focus-checked-retry)
   [R1341](../work/v1.8.0-root-queue/records/W601.md#r1341-renew-the-expired-slot-and-verify-the-north-edge-pickup)
   [R1342](../work/v1.8.0-root-queue/records/W601.md#r1342-verify-the-supported-western-cell-on-the-original-dig)
-  and [R1343](../work/v1.8.0-root-queue/records/W601.md#r1343-bind-the-verified-western-pickup-into-the-original-full-comparison).
+  [R1343](../work/v1.8.0-root-queue/records/W601.md#r1343-bind-the-verified-western-pickup-into-the-original-full-comparison)
+  and [R1344](../work/v1.8.0-root-queue/records/W601.md#r1344-renew-the-successor-calendar-without-binding-a-world).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
