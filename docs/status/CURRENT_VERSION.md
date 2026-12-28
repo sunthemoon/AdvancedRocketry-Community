@@ -413,9 +413,10 @@ in the linked task evidence, not additional owner-packet items.
   no movement is issued. A private controlled drop verifies one
   guarded approach and pickup in that western cell. The original-dig
   short `m376e` observes a second western drop outside the calibrated
-  radius and retains the stock failure without moving. The proposed
-  boundary control is modeled, not yet verified. The full run never reaches
-  `mine-484` and supplies no export or r17 queue. The 16 later J14
+  radius and retains the stock failure without moving. The boundary
+  control `m376f` stops before fixed inputs on a Windows foreground
+  refusal. Its offline retry requires an available desktop. The full
+  run never reaches `mine-484` and supplies no export or r17 queue. The 16 later J14
   sessions and original r17 media definition remain offline; a new
   independently verified complete chain is needed before rebinding
   either follow-up.
@@ -435,7 +436,8 @@ in the linked task evidence, not additional owner-packet items.
   [R1334–R1336](../work/v1.8.0-root-queue/records/W601.md#r1334-bind-the-original-restart-follow-ups-to-q613-without-launching-them)
   [R1337](../work/v1.8.0-root-queue/records/W601.md#r1337-close-q613-at-the-unchanged-mine-376-stock-assertion)
   [R1338](../work/v1.8.0-root-queue/records/W601.md#r1338-verify-a-controlled-player-drop-in-the-measured-western-shelf)
-  and [R1339](../work/v1.8.0-root-queue/records/W601.md#r1339-retain-a-second-western-landing-outside-the-calibrated-radius).
+  [R1339](../work/v1.8.0-root-queue/records/W601.md#r1339-retain-a-second-western-landing-outside-the-calibrated-radius)
+  and [R1340](../work/v1.8.0-root-queue/records/W601.md#r1340-preserve-the-pre-input-windows-refusal-and-stage-a-focus-checked-retry).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
