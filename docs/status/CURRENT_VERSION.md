@@ -527,8 +527,9 @@ in the linked task evidence, not additional owner-packet items.
   verified 14 in slot 16 both after a single step for a
   grounded seam drop and after an unassisted original cut.
   [The new q619 comparison](../work/v1.8.0-root-queue/records/W601.md#r1394-bind-the-two-column-option-to-a-fresh-quarry-input)
-  verified the join and 86 fixed requests through mine-35,
-  including all five suit markers. The independent binding
+  verified the join and all five suit markers. [The prefix
+  through mine-521](../work/v1.8.0-root-queue/records/W601.md#r1398-verify-the-original-stock-and-empty-ground-through-mine-521)
+  has 1,084 verified fixed requests. The independent binding
   checks admit no restart or successor yet.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
