@@ -93,5 +93,7 @@ six jobs reported success, `verify_w611_game_tests.py --union`
 checked the four native exits, runtime and artifact digests,
 and replayed the log audit from the exact commit. All 1,888
 tests in 826 batches match the prior roster (406, 647, 406
-and 429). No CI job was restarted. The combined client display
-still needs separate real-GPU review.
+and 429). No CI job was restarted. The combined client
+controls were reviewed on the [W612 descendant](TASK-W612-CLASSIC-JEI-COST.md),
+not on the W611 JAR. The terminal findings continue under
+[W613](TASK-W613-TERMINAL-NOTICE.md).

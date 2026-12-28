@@ -101,3 +101,36 @@ desktop after the last operator exits and its cooldown ends.
 - Admission: `b9f5f4d1d7da2301464e1086ef912d7ee779fefd4f09d6234c8391e019902f54`.
 - Offline receipt: `c46b1da4caed0d36116f1c39b8af9e4b8053def4fbeccb26489905f2f63fb72b`.
 - Qualification: `6817772684cd17cd7b81fc75bef2c59d5ad924090dabe87fbc7db0592095ebee`.
+
+## Native captures on the W612 artifact
+
+[R1362](records/W601.md#r1362-review-the-five-w612-controls-on-the-combined-client) binds all five cases to
+`e2d207e3d111cc2d424470f68fdb675524e928b91b55b05e0c6c6387e536c707`.
+The review seal is `d04e2ee6cc5e5f1afbc115a61d5df7dd88c74a34f1f8527f5836caad11c386f3`.
+All 69 task frames and all 132 fixed requests match. The
+screen-specific findings are separate from the process exit.
+
+- S47 and S50, 1280×720 at scale three. The long English costs
+  and Chinese costs fit the card and expand to two lines on
+  hover. The English warp buttons begin with complete words and
+  Quote exposes the full label. The Chinese labels fit without
+  redundant tooltips. The chip message moves off the active
+  hotbar but covers both terminal headings.
+- S51, 1920×1080 at scale four. The assembler hover combines
+  progress with the JEI shortcut. The shortcut opens the correct
+  category and Escape returns to the console. Both the 200-tick
+  assembler cost and the 1,200-tick Laser Etcher cost expand
+  with Chinese units. The terminal titles are clear, but the
+  message spans the right item browser.
+- S52, 1440×900 at scale two. The four default English assembler
+  cards and the Laser Etcher cost fit. Moving the cursor to a
+  complete cost adds no redundant tooltip. The receiver strip
+  crosses the dim HUD hotbar, not the terminal slots.
+- S55, 1440×900 at scale two. All four precision lines and
+  the Laser Etcher caption fit in Chinese. The chip instruction
+  also crosses the dim HUD hotbar.
+
+Keep the receiver findings open under
+[W613](TASK-W613-TERMINAL-NOTICE.md). This is scoped evidence
+for the displayed cards and combined controls, not all seven
+classic categories, the earlier W611 artifact or integration.

@@ -318,8 +318,13 @@ in the linked task evidence, not additional owner-packet items.
   [W612](../work/v1.8.0-root-queue/TASK-W612-CLASSIC-JEI-COST.md)
   adds localized classic costs. All 6,865 hosted unit tests
   and two DataGen checks pass, as do all 1,888 GameTests.
-  The five combined real-GPU controls pass offline validation.
-  Their native results and integration remain open.
+  The [five W612 controls](../work/v1.8.0-root-queue/records/W601.md#r1362-review-the-five-w612-controls-on-the-combined-client)
+  verify 132 fixed requests and 69 native task frames. Long
+  costs expand on hover, the Chinese Laser Etcher uses localized
+  units and the English warp actions show complete first words.
+  The receiver notice still overlaps headings or background UI.
+  [W613](../work/v1.8.0-root-queue/TASK-W613-TERMINAL-NOTICE.md)
+  addresses that issue on a separate branch. Integration is open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
