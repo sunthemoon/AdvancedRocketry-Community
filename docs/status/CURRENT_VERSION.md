@@ -348,8 +348,11 @@ in the linked task evidence, not additional owner-packet items.
   Four show a repeated empty-module message. The client
   change in [W619](../work/v1.8.0-root-queue/TASK-W619-WORKSTATION-NOTICE.md)
   at `cf1375d85` has 6,879 verified unit tests, two clean
-  DataGen runs and the same 1,889 GameTests. The six native
-  comparisons await the release of the q619 desktop.
+  DataGen runs and the same 1,889 GameTests. All six native
+  comparisons and 54 reviewed frames are sealed. Matching
+  W616 and W619 foreground masks confirm the same text.
+  One instruction is visible in each W619 refusal, clear
+  of the menu and hotbar. This is branch evidence only.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.

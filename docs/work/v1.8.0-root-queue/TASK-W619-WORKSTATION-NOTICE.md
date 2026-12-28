@@ -1,6 +1,6 @@
 # W619 — Keep the workstation notice clear of the HUD
 
-Version: v1.8.0. Root: Codex. Status: hosted artifact and roster verified; six native comparisons prepared.
+Version: v1.8.0. Root: Codex. Status: six native comparisons reviewed; paired band measurements sealed.
 
 [W616](TASK-W616-WORKSTATION-INSTALL-FEEDBACK.md) provides a
 server explanation for installing with no module. At 640 by
@@ -132,3 +132,60 @@ Directory: `D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes/w619-a13-workstation
 - Control tests: `4de64290bbbfeaf072db085696053503f9e6440d7b98e80c441919e0d16cf2c3`.
 - Dispatch tests: `2a1aa63d0d0b1bb7f6b0904c68f8f79f0ec53e92a379017231c1f5d916ca6b48`.
 - Frame reader tests: `1706c02ec1b5bbd14b9cd6380508e0b8316ba5510a57f6fbb04b02af1b48f02f`.
+
+## Live result and paired frames
+
+On December 29 the independent reader verified all 100
+fixed requests in six fresh no-JEI sessions on the RTX 3070
+Laptop GPU. All six terminal pairs exited cleanly. The 54
+selected F2 images show the equipment HUD, controls, item
+tooltips, installation and refusal. The pressure tank stayed
+in the middle socket after a second install with the right
+input empty. Both languages showed one complete instruction,
+without text across the inventory or hotbar.
+
+The scale-3 strip sits above the panel. It hides part of the
+dimmed upper HUD while the screen is open, not the workstation
+title. At scales 2 and 4 it covers the dim action-bar line
+between the panel and the survival icons. This is a visual
+comparison, not a count of server notifications.
+
+`compare_w619_strips.py --compare` paired each refusal with the
+same profile from the sealed W616 review. Two height scans per
+frame verified the gold outline. One sample per logical pixel
+inside the outline gave the same foreground mask in each pair.
+The other samples on W619 all read `#101820`. The table uses
+physical F2 rows, excluding the last row of each interval.
+Fullscreen started from a 1920 × 1080 window; the F11 frames
+measure 2560 × 1440.
+
+| GUI / captured size | W616 rows | W619 rows | English / Chinese foreground samples |
+| --- | --- | --- | --- |
+| 2 / 1280 × 720 | [672, 706) | [568, 602) | 303 / 212 |
+| 3 / 1280 × 720 | [0, 51) | [0, 51) | 303 / 174 |
+| 4 / 2560 × 1440 | [1344, 1412) | [1136, 1204) | 303 / 212 |
+
+`audit_w619_a13.py --case` and `--review` bind the receipts,
+frame hashes and visual notes. Seals under the directory above:
+
+- `native/a13-w593-r1/terminal-evidence`:
+  `0279cd2c8e76232d9c7b2dd235f6cce8295f3cbd2d97a95db80fde7361b0fdf4`.
+- `native/a13-w593-r4/terminal-evidence`:
+  `b6e610c2d25c9f8c0255693c1a326cb89a0f9a2a6b64734a02208b57bd7ec942`.
+- `native/a13-w593-r0/terminal-evidence`:
+  `1aee880b22640c1c2a22a11faa95f64b63c5925b97c30c7d1cd4762b8c6379a4`.
+- `native/a13-w593-r3/terminal-evidence`:
+  `b360f7db3c2fd263f6be3cbbc50b3cca16214070407647b4d99a6cf7dc9b6496`.
+- `native/a13-w593-r2/terminal-evidence`:
+  `93bde771416051d9656129fedda0618f7c9d2eb8b82dda286f603e115217cc90`.
+- `native/a13-w593-r5/terminal-evidence`:
+  `685a2e271178e2c23ba40c94fc420e68c6b4ad993f827bbba5c92a32456723a3`.
+- `visual-review-evidence`:
+  `82a12f879678e40f7b32e50c2ffeddc2233358b3fa19353a6791198761de1a47`.
+- `notice-band-evidence`:
+  `f17d9e7519c19012b4476fd65f1c36314d10a14eeec7344486603468938a81aa`.
+
+Last release: 05:42:01.725 Taipei. The controller and
+operator exited and the machine lock was released. No
+world transferred. These results apply to the W619 branch
+only. The frozen C6 build and release Gates are unchanged.
