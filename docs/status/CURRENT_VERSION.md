@@ -336,6 +336,11 @@ in the linked task evidence, not additional owner-packet items.
   verified, including 6,000 vent passes. The 16 server-overload
   warnings are retained; this is not performance acceptance.
   There is no visual verdict for this combined JAR.
+  [W615](../work/v1.8.0-root-queue/TASK-W615-SATELLITE-INVALID-CONTROL.md)
+  prepares four no-JEI A13 comparisons for the combined JAR.
+  The original result-18 refusal differs from W613's result
+  16. Offline checks cover the actual four profiles and the
+  controller; all four visual observations remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -485,9 +490,10 @@ in the linked task evidence, not additional owner-packet items.
   The [private suit check](../work/v1.8.0-root-queue/records/W601.md#r1371-verify-helmet-restoration-before-mining)
   verifies 13 requests and all five new readbacks. It does not
   attempt the dig.
-  [q616](../work/v1.8.0-root-queue/records/W601.md#r1373-verify-the-opening-of-q616-and-isolate-its-restart-binder)
-  starts a fresh full comparison. Its live entry confirms all
-  five suit markers. A complete parent and r17 remain unverified.
+  The [q616 parent](../work/v1.8.0-root-queue/records/W601.md#r1374-verify-the-original-mine-222-stock-in-q616)
+  passed the unchanged mine-222 stock and verified 556 fixed
+  requests through the mine-268 pickup. A complete parent
+  and r17 remain unverified.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. The q615-only binder is unusable.
   See
