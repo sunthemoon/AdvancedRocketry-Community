@@ -541,7 +541,10 @@ in the linked task evidence, not additional owner-packet items.
   verified the new hold, four raw aluminum and an intact
   lower ore. The [fresh input](../work/v1.8.0-root-queue/records/W601.md#r1402-bind-one-vertical-aluminum-change-to-the-continuous-quarry)
   has 16 offline checks and a dispatch qualification.
-  Continuous confirmation remains open.
+  [The first controller](../work/v1.8.0-root-queue/records/W601.md#r1403-preserve-the-desktop-refusal-before-the-first-quarry-request)
+  stopped at the desktop check. No Java process, game
+  queue or input resulted. Continuous confirmation still
+  requires an available foreground desktop.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
