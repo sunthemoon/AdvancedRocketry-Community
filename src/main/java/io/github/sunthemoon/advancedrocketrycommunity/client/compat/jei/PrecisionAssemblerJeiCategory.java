@@ -23,12 +23,13 @@ final class PrecisionAssemblerJeiCategory extends AbstractRecipeCategory<Precisi
             AdvancedRocketryCommunity.MOD_ID, "precision_assembling", PrecisionAssemblerRecipe.class
     );
 
+    private static final RecipeCostCaption COST = RecipeCostCaption.PRECISION;
     private final IDrawable arrow;
 
     PrecisionAssemblerJeiCategory(IGuiHelper helper) {
         super(TYPE, Component.translatable("jei.advancedrocketrycommunity.precision_assembler"),
                 helper.createDrawableItemLike(ModItems.PRECISION_ASSEMBLER.get()),
-                PrecisionRecipeCostCaption.CARD_WIDTH, PrecisionRecipeCostCaption.CARD_HEIGHT);
+                COST.cardWidth(), COST.bottomLimit());
         arrow = helper.getRecipeArrow();
     }
 
@@ -64,10 +65,8 @@ final class PrecisionAssemblerJeiCategory extends AbstractRecipeCategory<Precisi
             graphics.drawString(font, Integer.toString(index),
                     11 + index * 22, 32, 0xFF52636D, false);
         }
-        Component caption = costCaption(recipe);
-        var line = PrecisionRecipeCostCaption.fit(caption, font::width);
-        graphics.drawString(font, line.shortened() ? Component.literal(line.text()) : caption,
-                PrecisionRecipeCostCaption.LEFT, PrecisionRecipeCostCaption.TOP, 0xFF344D54, false);
+        graphics.drawString(font, COST.display(costCaption(recipe), font::width),
+                COST.left(), COST.top(), 0xFF344D54, false);
     }
 
     @Override
@@ -76,17 +75,17 @@ final class PrecisionAssemblerJeiCategory extends AbstractRecipeCategory<Precisi
             double mouseX, double mouseY
     ) {
         var font = Minecraft.getInstance().font;
-        if (!PrecisionRecipeCostCaption.contains(mouseX, mouseY, font.lineHeight)) {
+        if (!COST.contains(mouseX, mouseY, font.lineHeight)) {
             return;
         }
-        PrecisionRecipeCostCaption.overflowTooltip(costCaption(recipe), font::width, mouseX, mouseY, font.lineHeight)
+        COST.overflowTooltip(costCaption(recipe), font::width, mouseX, mouseY, font.lineHeight)
                 .ifPresent(caption -> tooltip.addAll(
-                        font.getSplitter().splitLines(caption, PrecisionRecipeCostCaption.WIDTH, Style.EMPTY)));
+                        font.getSplitter().splitLines(caption, COST.width(), Style.EMPTY)));
     }
 
     private static Component costCaption(PrecisionAssemblerRecipe recipe) {
         var process = recipe.processDefinition();
-        return PrecisionRecipeCostCaption.text(process.durationTicks(), process.energyPerTick());
+        return RecipeCostCaption.text(process.durationTicks(), process.energyPerTick());
     }
 
     @Override

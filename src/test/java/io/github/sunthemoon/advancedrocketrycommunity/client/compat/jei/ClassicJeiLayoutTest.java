@@ -37,5 +37,8 @@ class ClassicJeiLayoutTest {
         assertTrue(source.contains("type == CENTRIFUGE ? ClassicJeiLayout.CENTRIFUGE_HEIGHT : ClassicJeiLayout.HEIGHT"));
         assertTrue(source.contains("addOutputSlot(ClassicJeiLayout.chanceX(index), ClassicJeiLayout.chanceY(index))"));
         assertTrue(source.contains("ClassicJeiLayout.costY(getRecipeType() == CENTRIFUGE)"));
+        assertTrue(source.contains("RecipeCostCaption.text(recipe.rows().processingTicks(), recipe.rows().energyPerTick())"));
+        assertTrue(source.contains("cost.display(costCaption(recipe), font::width)"));
+        assertTrue(source.contains("cost.overflowTooltip(costCaption(recipe), font::width, mouseX, mouseY, font.lineHeight)"));
     }
 }
