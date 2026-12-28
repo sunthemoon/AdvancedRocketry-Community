@@ -2,6 +2,8 @@ package io.github.sunthemoon.advancedrocketrycommunity.client;
 
 import io.github.sunthemoon.advancedrocketrycommunity.ModIdentity;
 import io.github.sunthemoon.advancedrocketrycommunity.client.station.StationControllerScreen;
+import io.github.sunthemoon.advancedrocketrycommunity.satellite.mission.SatelliteOperationCode;
+import java.util.Optional;
 import net.minecraft.Util;
 import net.minecraft.client.Minecraft;
 import net.minecraft.client.gui.screens.Screen;
@@ -46,6 +48,26 @@ public final class ScreenActionMessages {
         NOTICE.accept(screen, ours, mirror, message.copy(), now, pin);
     }
 
+    private static Optional<ScreenNoticeLayout.Bounds> noticeBounds(Screen screen, Component message) {
+        if (screen instanceof StationControllerScreen controller && WarpScreenNotice.isNotice(message)) {
+            return controller.noticeBounds();
+        }
+        if (screen instanceof SatelliteTerminalScreen terminal && mirrorsStatus(message, terminal.getMenu().status())) {
+            return ScreenNoticeLayout.forTerminalStatus(screen.width, screen.height, terminal.getGuiLeft(),
+                    terminal.getGuiTop(), terminal.getXSize(), terminal.getYSize());
+        }
+        if (screen instanceof AbstractContainerScreen<?> container) {
+            return Optional.of(ScreenNoticeLayout.forContainer(screen.width, screen.height, container.getGuiLeft(),
+                    container.getGuiTop(), container.getXSize(), container.getYSize()));
+        }
+        return Optional.of(ScreenNoticeLayout.bottom(screen.width, screen.height));
+    }
+
+    static boolean mirrorsStatus(Component message, SatelliteOperationCode status) {
+        // Only an exact copy of the server's bare status can defer to the terminal's inline reason.
+        return Component.translatable(status.translationKey()).equals(message);
+    }
+
     @SubscribeEvent
     public static void render(ScreenEvent.Render.Post event) {
         Screen screen = event.getScreen();
@@ -53,12 +75,7 @@ public final class ScreenActionMessages {
         if (message == null || screen.width < 32 || screen.height < 32) { return; }
         var graphics = event.getGuiGraphics();
         var font = Minecraft.getInstance().font;
-        ScreenNoticeLayout.Bounds bounds = screen instanceof StationControllerScreen controller
-                && WarpScreenNotice.isNotice(message) ? controller.noticeBounds().orElse(null)
-                : screen instanceof AbstractContainerScreen<?> container
-                ? ScreenNoticeLayout.forContainer(screen.width, screen.height, container.getGuiLeft(), container.getGuiTop(),
-                        container.getXSize(), container.getYSize())
-                : ScreenNoticeLayout.bottom(screen.width, screen.height);
+        ScreenNoticeLayout.Bounds bounds = noticeBounds(screen, message).orElse(null);
         if (bounds == null) { return; }
         int x = bounds.x(), y = bounds.y();
         graphics.pose().pushPose();

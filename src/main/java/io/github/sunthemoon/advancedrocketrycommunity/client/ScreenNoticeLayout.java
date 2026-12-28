@@ -6,6 +6,7 @@ import java.util.Optional;
 public final class ScreenNoticeLayout {
     private static final int HEIGHT = 17;
     private static final int GAP = 4;
+    private static final int HUD_RESERVE = 52; // Hotbar, survival meters and armor.
 
     private ScreenNoticeLayout() { }
 
@@ -19,6 +20,21 @@ public final class ScreenNoticeLayout {
         boolean intersects = bottom.x() < left + panelWidth && bottom.x() + bottom.width() > left
                 && bottom.y() < top + panelHeight && bottom.y() + bottom.height() > top;
         return intersects ? new Bounds(8, 0, width - 16, HEIGHT) : bottom;
+    }
+
+    /** The terminal already renders this status, including its code and full-text hover. */
+    static Optional<Bounds> forTerminalStatus(int width, int height, int left, int top, int panelWidth, int panelHeight) {
+        // Stay within the panel columns, clear of recipe browsers on either side.
+        if (left < 0 || left + panelWidth > width) { return Optional.empty(); }
+        int below = top + panelHeight + GAP;
+        if (below + HEIGHT <= height - HUD_RESERVE) {
+            return Optional.of(new Bounds(left, below, panelWidth, HEIGHT));
+        }
+        // At 270 logical pixels the margin above the terminal is only 18 pixels.
+        if (top > HEIGHT) {
+            return Optional.of(new Bounds(left, Math.max(0, top - HEIGHT - GAP), panelWidth, HEIGHT));
+        }
+        return Optional.empty();
     }
 
     public static Optional<Bounds> forPanel(int width, int height, int left, int top, int panelWidth,
