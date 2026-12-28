@@ -1,6 +1,6 @@
 # W616 — Explain an empty workstation install
 
-Version: v1.8.0. Root: Codex. Status: isolated change submitted for regression.
+Version: v1.8.0. Root: Codex. Status: hosted build verified; GameTests and native comparison open.
 
 [W536](records/W536.md) and [W599](records/W599.md) distinguish
 the missing workstation explanation from the satellite refusal.
@@ -62,3 +62,29 @@ layout estimate does not replace a native frame.
 [Hosted regression](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/52357424830)
 targets this exact commit. Keep execution, artifact verification
 and the visual comparison separate.
+
+## Hosted build and runtime
+
+The build for commit `093964a89` passed 6,876 tests in 1,231
+suites, with no failures, errors or skips, plus two clean
+DataGen runs. The packaged JAR contains 6,703 members. The
+provenance and runtime bundle both identify that exact JAR.
+The build and runtime seals do not prove GameTest execution.
+
+The initial five-member comparison against W614 stopped on
+two additional changed class files. Inspection accounted for
+both before sealing the build. The workstation GameTest's
+synthetic switch class differs only in the line number of
+the same statement, 41 to 43. The source of `MissionPayload`
+is unchanged. Only its last six bytes differ in order: the
+three permitted class references are 9, 13, 11 rather than
+13, 9, 11. The verifier requires both exact hash pairs,
+byte ranges and source comparisons. The other changes are
+the three expected classes and one key per language. No
+JAR member was added or removed.
+
+Evidence: `D:/GitHub/ARCE-Task-Evidence/root-queue/W616-workstation-feedback-hosted-52357424830`.
+
+- JAR: `358b4bb3e12255145768ba7d9b275f43e467eb854f2304d4ff6ac56cf82ca21c`.
+- `verify_w616_hosted.py --build`: `3e708941cd042c0bb8e73eb8436218211f94cb20ac6ebf03aec36718e45d06a8`.
+- `verify_w616_game_tests.py --runtime`: `4a633fe922309c6eedeee11086718fdf441cb1b6659f5447267e72adc1813881`.

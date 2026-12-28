@@ -344,8 +344,10 @@ in the linked task evidence, not additional owner-packet items.
   workstation.
   [W616](../work/v1.8.0-root-queue/TASK-W616-WORKSTATION-INSTALL-FEEDBACK.md)
   adds the empty module install message on W614 at
-  `093964a89`. Hosted verification and the A13 workstation
-  and vent checks remain open.
+  `093964a89`. Its 6,876 unit tests and two clean DataGen
+  runs are verified. GameTests and native comparison remain
+  open. [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md)
+  covers the stored C6 vent interactions separately.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -506,7 +508,8 @@ in the linked task evidence, not additional owner-packet items.
   drop required a move. The natural cut did not.
   [The q617 full parent](../work/v1.8.0-root-queue/records/W601.md#r1380-verify-the-new-parent-join-and-the-five-suit-readbacks)
   started at 02:26 Taipei on December 29. Its five suit
-  checks are verified. There is no restart result yet.
+  checks and the [original mine-222 inventory](../work/v1.8.0-root-queue/records/W601.md#r1382-verify-the-original-mine-222-inventory-in-q617)
+  are verified. There is no restart result yet.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. Neither the q615 nor the q616 binder is usable.
   See
