@@ -343,9 +343,9 @@ in the linked task evidence, not additional owner-packet items.
   56 frames do not change the C6 verdict or cover the suit
   workstation.
   [W616](../work/v1.8.0-root-queue/TASK-W616-WORKSTATION-INSTALL-FEEDBACK.md)
-  isolates the empty module install refusal for comparison
-  on the W614 stack. The A13 workstation and vent checks
-  remain open.
+  adds the empty module install message on W614 at
+  `093964a89`. Hosted verification and the A13 workstation
+  and vent checks remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -504,6 +504,9 @@ in the linked task evidence, not additional owner-packet items.
   [The two private controls](../work/v1.8.0-root-queue/records/W601.md#r1377-verify-one-west-pickup-and-prepare-the-original-dig)
   each verified 63 cobblestone. Only the controlled west
   drop required a move. The natural cut did not.
+  [The q617 full parent](../work/v1.8.0-root-queue/records/W601.md#r1380-verify-the-new-parent-join-and-the-five-suit-readbacks)
+  started at 02:26 Taipei on December 29. Its five suit
+  checks are verified. There is no restart result yet.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. Neither the q615 nor the q616 binder is usable.
   See

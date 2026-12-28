@@ -1,6 +1,6 @@
 # W616 — Explain an empty workstation install
 
-Version: v1.8.0. Root: Codex. Status: scoped for an isolated comparison.
+Version: v1.8.0. Root: Codex. Status: isolated change submitted for regression.
 
 [W536](records/W536.md) and [W599](records/W599.md) distinguish
 the missing workstation explanation from the satellite refusal.
@@ -40,3 +40,25 @@ new native evidence for the changed feedback and any layout
 problem separately. A13 step 4 also references the vent's
 actual hand interaction. The workstation check does not
 authorize a new vent screen or close the entire step.
+
+## Development implementation
+
+Branch commit `093964a898277b219193905faa8c4eff2ffc732f`
+adds the existing server action-bar notification only after a
+validated install returns no edit with armor present and the
+module slot empty. The server still returns false. No change to
+the button IDs, input filtering, menu, saving, transfers or
+network protocol is needed. Both generated translations match
+the equipment language source. Restoring the generated files'
+original EOF format leaves a single added key per language.
+
+The new GameTest installs one pressure tank, checks the ignored
+same-tick click, reopens the menu, sends an unknown button and
+checks the refusal, exactly one localized overlay and unchanged
+stacks and inventory. The client unit checks the English and
+Chinese strings and the notice bounds at scales 2 and 3. This
+layout estimate does not replace a native frame.
+
+[Hosted regression](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/52357424830)
+targets this exact commit. Keep execution, artifact verification
+and the visual comparison separate.
