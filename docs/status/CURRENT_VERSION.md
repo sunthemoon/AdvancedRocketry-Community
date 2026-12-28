@@ -508,12 +508,14 @@ in the linked task evidence, not additional owner-packet items.
   [The two private controls](../work/v1.8.0-root-queue/records/W601.md#r1377-verify-one-west-pickup-and-prepare-the-original-dig)
   each verified 63 cobblestone. Only the controlled west
   drop required a move. The natural cut did not.
-  [The q617 full parent](../work/v1.8.0-root-queue/records/W601.md#r1380-verify-the-new-parent-join-and-the-five-suit-readbacks)
-  started at 02:26 Taipei on December 29. Its five suit
-  checks and the [original mine-222 inventory](../work/v1.8.0-root-queue/records/W601.md#r1382-verify-the-original-mine-222-inventory-in-q617)
-  are verified. There is no restart result yet.
+  [The q617 parent](../work/v1.8.0-root-queue/records/W601.md#r1384-trace-q617-to-the-mine-484-stock-failure)
+  verified the suit and mine-427, then stopped at mine-484
+  after 999 passing fixed requests. Slot 17 lacked one
+  cobblestone. A single nearby item was seen west of the
+  target. The cleanup error remains recorded. No snapshot
+  or r17 exists.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
-  remain unbound. Neither the q615 nor the q616 binder is usable.
+  remain unbound. None of the q615–q617 binders is usable.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
