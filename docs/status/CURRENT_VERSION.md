@@ -431,7 +431,9 @@ in the linked task evidence, not additional owner-packet items.
   The parent stops at `mine-521` after 1,071 of 1,703 fixed
   requests. The target is air. Slot 18 has 23 rather than 24
   cobblestone, and no item appears within three blocks. The
-  snapshot refusal and cleanup error are retained. There is no
+  snapshot refusal and cleanup error are retained. A matched
+  private cut passes with 24 cobblestone and intact lower tin.
+  Neither nearby shaft is a confirmed landing. There is no
   export or r17 queue. The 16 later J14 sessions are scheduled
   but unbound. They need a complete new parent and restart.
   See
@@ -458,7 +460,9 @@ in the linked task evidence, not additional owner-packet items.
   [R1344](../work/v1.8.0-root-queue/records/W601.md#r1344-renew-the-successor-calendar-without-binding-a-world),
   [R1347](../work/v1.8.0-root-queue/records/W601.md#r1347-verify-the-original-shelf-and-vertical-tin-in-q614r1)
   [R1348](../work/v1.8.0-root-queue/records/W601.md#r1348-pass-the-original-484-and-505-stock-checks-in-the-same-quarry)
-  and [R1349](../work/v1.8.0-root-queue/records/W601.md#r1349-preserve-the-original-mine-521-stock-stop).
+  [R1349](../work/v1.8.0-root-queue/records/W601.md#r1349-preserve-the-original-mine-521-stock-stop)
+  [R1350](../work/v1.8.0-root-queue/records/W601.md#r1350-model-the-mine-521-support-and-two-open-shafts)
+  and [R1351](../work/v1.8.0-root-queue/records/W601.md#r1351-verify-the-original-mine-521-cut-in-a-private-copy).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
