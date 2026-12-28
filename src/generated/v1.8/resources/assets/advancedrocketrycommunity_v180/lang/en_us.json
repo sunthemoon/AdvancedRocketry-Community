@@ -527,6 +527,7 @@
   "message.advancedrocketrycommunity.space_safety_return.reason.protected": "the arrival is protected or outside the world.",
   "message.advancedrocketrycommunity.space_safety_return.refused": "The safety return was refused: %s If you are still adrift, another attempt follows in 10 seconds.",
   "message.advancedrocketrycommunity.space_safety_return.station": "You were adrift in space and have been returned to the nearest station you may visit: %s.",
+  "message.advancedrocketrycommunity.suit.missing_module": "Place a module in the right slot.",
   "message.advancedrocketrycommunity.tank.contents": "%s: %s / %s mB",
   "message.advancedrocketrycommunity.tank.empty": "Empty",
   "message.advancedrocketrycommunity.tank.refused": "Cannot exchange a full 1,000 mB: check capacity, fluid, metadata and inventory space.",

@@ -136,6 +136,23 @@ class MachineScreenLayoutTest {
         assertTrue(line.text().endsWith("...") && width(line.text()) <= available);
     }
 
+    @Test void emptyInstallFeedbackFitsOutsideTheWorkstation() {
+        String key = "message.advancedrocketrycommunity.suit.missing_module";
+        String english = V180EquipmentData.language(false).get(key);
+        String chinese = V180EquipmentData.language(true).get(key);
+        assertNotEquals(english, chinese);
+        for (int scale : new int[]{2, 3}) {
+            int w = (1280 + scale - 1) / scale, h = 720 / scale;
+            int top = (h - SuitWorkstationScreen.PANEL_HEIGHT) / 2;
+            var notice = ScreenNoticeLayout.forContainer(w, h, (w - 176) / 2, top, 176, SuitWorkstationScreen.PANEL_HEIGHT);
+            assertTrue(notice.y() + notice.height() <= top || notice.y() >= top + SuitWorkstationScreen.PANEL_HEIGHT);
+            for (String text : java.util.List.of(english, chinese)) {
+                assertFalse(text.isBlank());
+                assertTrue(width(text) <= notice.width() - 8, text);
+            }
+        }
+    }
+
     @Test void suitHintButtonsAndInventoryTitleOccupySeparateRowsAtScalesTwoAndThree() {
         for (int scale : new int[]{2, 3}) {
             assertTrue(SuitWorkstationScreen.PANEL_HEIGHT * scale <= 720);

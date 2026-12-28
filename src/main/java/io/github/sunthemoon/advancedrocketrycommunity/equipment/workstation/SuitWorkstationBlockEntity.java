@@ -69,7 +69,12 @@ public final class SuitWorkstationBlockEntity extends BlockEntity implements Men
             if (position != -1 && !toInventory && !held[1].isEmpty()) { return false; }
             ArmorEquipment.Edit edit = position == -1 ? ArmorEquipment.install(held[0], held[1])
                     : ArmorEquipment.remove(held[0], position);
-            if (edit == null) { return false; }
+            if (edit == null) {
+                if (position == -1 && !toInventory && !held[0].isEmpty() && held[1].isEmpty()) {
+                    player.displayClientMessage(Component.translatable("message.advancedrocketrycommunity.suit.missing_module"), true);
+                }
+                return false;
+            }
             if (SuitWorkstationSave.encode(edit.armor(), toInventory ? held[1] : edit.transfer()) == null) { return false; }
             int inventorySlot = -1;
             if (toInventory) {

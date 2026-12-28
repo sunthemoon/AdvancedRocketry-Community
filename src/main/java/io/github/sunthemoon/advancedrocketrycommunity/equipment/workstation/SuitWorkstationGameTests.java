@@ -23,6 +23,8 @@ import net.minecraft.gametest.framework.GameTest;
 import net.minecraft.gametest.framework.GameTestHelper;
 import net.minecraft.nbt.CompoundTag;
 import net.minecraft.nbt.ListTag;
+import net.minecraft.network.chat.contents.TranslatableContents;
+import net.minecraft.network.protocol.game.ClientboundSystemChatPacket;
 import net.minecraft.server.level.ServerPlayer;
 import net.minecraft.world.entity.EquipmentSlot;
 import net.minecraft.world.entity.item.ItemEntity;
@@ -51,6 +53,40 @@ public final class SuitWorkstationGameTests {
     private static void unchanged(EquipmentFixture f, CompoundTag armor, CompoundTag transfer) {
         f.helper.assertTrue(armor.equals(f.station.stack(0).serializeNBT()) && transfer.equals(f.station.stack(1).serializeNBT()), "Refusal changed a held stack");
     }
+    @GameTest(template = "empty", batch = "equipment_workstation", timeoutTicks = 100)
+    public static void installingAgainWithoutAModuleExplainsTheRefusal(GameTestHelper helper) {
+        try (var f = new EquipmentFixture(helper)) {
+            f.put(0, armor(SuitPart.CHEST));
+            f.put(1, module("pressure_tank"));
+            helper.assertTrue(f.menu.clickMenuButton(f.player, 0), "First installation refused");
+            helper.assertTrue(ArmorEquipment.modules(f.station.stack(0)).size() == 1 && f.station.stack(1).isEmpty(),
+                    "First installation did not consume exactly one tank");
+            var armor = f.station.stack(0).serializeNBT();
+            var transfer = f.station.stack(1).serializeNBT();
+            var inventory = f.player.getInventory().save(new ListTag());
+            helper.assertTrue(!f.menu.clickMenuButton(f.player, 0), "Same-tick repeat accepted");
+            var reopened = new SuitWorkstationMenu(43, f.player.getInventory(), f.station);
+            f.player.containerMenu = reopened;
+            helper.assertTrue(!reopened.clickMenuButton(f.player, 7), "Unknown intent accepted");
+            helper.assertTrue(missingModuleNotices(f).isEmpty(), "Success or an ignored intent reported a missing module");
+            helper.assertTrue(!reopened.clickMenuButton(f.player, 0), "Empty install accepted");
+            helper.assertTrue(missingModuleNotices(f).equals(List.of(true)), "Expected one missing-module overlay");
+            unchanged(f, armor, transfer);
+            helper.assertTrue(inventory.equals(f.player.getInventory().save(new ListTag())), "Refusal changed player inventory");
+        }
+        helper.succeed();
+    }
+
+    private static List<Boolean> missingModuleNotices(EquipmentFixture f) {
+        f.channel.runPendingTasks();
+        return f.channel.outboundMessages().stream()
+                .filter(ClientboundSystemChatPacket.class::isInstance)
+                .map(ClientboundSystemChatPacket.class::cast)
+                .filter(line -> line.content().getContents() instanceof TranslatableContents text
+                        && text.getKey().equals("message.advancedrocketrycommunity.suit.missing_module"))
+                .map(ClientboundSystemChatPacket::overlay).toList();
+    }
+
     @GameTest(template = "empty", batch = "equipment_workstation", timeoutTicks = 100)
     public static void menuInventoryLeavesRoomForTheRemovalHintAndTitle(GameTestHelper helper) {
         try (var f = new EquipmentFixture(helper)) {
