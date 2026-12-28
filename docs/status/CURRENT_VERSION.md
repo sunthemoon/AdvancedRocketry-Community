@@ -289,6 +289,10 @@ in the linked task evidence, not additional owner-packet items.
   and reveals the complete translation on hover, while default
   English and Chinese fit without a redundant tooltip. W610
   integration and complete I08 acceptance remain open.
+  [R1345](../work/v1.8.0-root-queue/records/W601.md#r1345-admit-the-remaining-full-i08-production-cases-on-w610)
+  admits the 17 unexecuted full S47–S63 production cases on that
+  JAR. All original fixed requests match. Native execution and
+  visual review of these full cases remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
