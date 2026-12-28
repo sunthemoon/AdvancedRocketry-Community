@@ -344,12 +344,12 @@ in the linked task evidence, not additional owner-packet items.
   workstation.
   [W616](../work/v1.8.0-root-queue/TASK-W616-WORKSTATION-INSTALL-FEEDBACK.md)
   adds the empty module install message on W614 at
-  `093964a89`. Its 6,876 unit tests and two clean DataGen
-  runs are verified. GameTests and native comparison remain
-  open. [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md)
+  `093964a89`. The hosted regression covers 6,876 unit tests,
+  two clean DataGen runs and 1,889 GameTests. Six native
+  controls await the desktop. [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md)
   found that test chat overlaps both scale-3 vent refusals.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
-  isolates the capture problem without changing C6.
+  has two controls prepared for use after the workstation review.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -514,6 +514,12 @@ in the linked task evidence, not additional owner-packet items.
   cobblestone. A single nearby item was seen west of the
   target. The cleanup error remains recorded. No snapshot
   or r17 exists.
+  The [mine-484 controls](../work/v1.8.0-root-queue/records/W601.md#r1385-verify-the-west-pickup-beside-the-mine-484-lower-stone)
+  verify the west pickup and the unassisted original cut on
+  separate copies. The [new parent](../work/v1.8.0-root-queue/records/W601.md#r1388-verify-the-q618-entry-and-armor-before-continuous-mining)
+  started on the original K16/v2. All five suit receipts
+  and 86 fixed requests through mine-35 are verified.
+  Full stock, export and r17 are pending.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. None of the q615–q617 binders is usable.
   See
