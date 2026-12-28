@@ -303,11 +303,14 @@ in the linked task evidence, not additional owner-packet items.
   and [R1357](../work/v1.8.0-root-queue/records/W601.md#r1357-verify-s54-from-the-original-inputs-after-the-interruption)
   cover the independent S54 after external interference.
   [R1358](../work/v1.8.0-root-queue/records/W601.md#r1358-complete-the-resized-chinese-production-cases)
-  extends coverage through S57: 292 fixed requests and 77
-  reviewed task frames. S58–S63 are the fullscreen cases.
-  The English warp captions are partial. The S50 receiver banner
-  crosses the hotbar and the Chinese Laser Etcher still says
-  `ticks` on W610.
+  covers S55–S57.
+  [R1359](../work/v1.8.0-root-queue/records/W601.md#r1359-review-the-english-fullscreen-cases-at-the-actual-task-size)
+  and [R1361](../work/v1.8.0-root-queue/records/W601.md#r1361-verify-the-last-fullscreen-cases-and-the-complete-w610-request-set)
+  close the fullscreen cases and verify all 17 original routes:
+  454 fixed requests and 119 reviewed task frames. The English
+  warp actions show partial words. The receiver instruction
+  crosses inventory slots or the dim HUD hotbar, and the
+  Chinese Laser Etcher still says `ticks` on W610.
   [W611](../work/v1.8.0-root-queue/TASK-W611-LABEL-COMPATIBILITY.md)
   resolves three client conflicts between W517 and W610 on
   a separate branch. Hosted checks pass all 6,862 unit tests,
@@ -454,8 +457,10 @@ in the linked task evidence, not additional owner-packet items.
   cobblestone, and no item appears within three blocks. The
   snapshot refusal and cleanup error are retained. A matched
   private cut passes with 24 cobblestone and intact lower tin.
-  Neither nearby shaft is a confirmed landing. There is no
-  export or r17 queue. The 16 later J14 sessions are scheduled
+  Neither nearby shaft is a confirmed landing. The
+  [two controlled drops](../work/v1.8.0-root-queue/records/W601.md#r1360-isolate-the-two-deep-mine-521-pickup-positions)
+  have offline checks only. There is no export or r17 queue.
+  The 16 later J14 sessions are scheduled
   but unbound. They need a complete new parent and restart.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
