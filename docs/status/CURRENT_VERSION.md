@@ -524,6 +524,10 @@ in the linked task evidence, not additional owner-packet items.
   There is no export. [Separate controls](../work/v1.8.0-root-queue/records/W601.md#r1393-verify-a-drop-across-two-columns-and-the-original-mine-376-cut)
   verified 14 in slot 16 both after a single step for a
   grounded seam drop and after an unassisted original cut.
+  [The new q619 comparison](../work/v1.8.0-root-queue/records/W601.md#r1394-bind-the-two-column-option-to-a-fresh-quarry-input)
+  verified the join and 86 fixed requests through mine-35,
+  including all five suit markers. The independent binding
+  checks admit no restart or successor yet.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
