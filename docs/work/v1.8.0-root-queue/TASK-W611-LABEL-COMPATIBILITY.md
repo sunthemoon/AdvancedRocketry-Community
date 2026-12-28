@@ -66,3 +66,32 @@ retains both local runs and the exact selection, seal
 The tested tree matches the pushed revision. The
 [hosted regression](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/52308771980)
 and exact-JAR visual check are separate.
+
+## Hosted build
+
+`verify_w611_hosted.py --build` verifies all 6,862 tests in
+1,226 suites without skips, including the ten additions relative
+to W525. Both DataGen passes leave a clean tree. The packaged
+language files match the committed sources. Compared with W610,
+one other class outside the edited source list initially stopped
+the package audit. The 505-byte `ClassicProcessFrame.class`
+differs at offsets 502 and 504 only: the `PermittedSubclasses`
+attribute lists Work and Idle in the opposite order. The audit
+pins both hashes, the unchanged Java source, the common prefix
+and both exact attribute sequences. No source or test changed.
+
+`D:/GitHub/ARCE-Task-Evidence/root-queue/W611-labels-hosted-52308771980`
+contains the following independent receipts:
+
+- Hosted JAR: `ec9394041f3e22e23c52c31690a71b99d280e852fec0035a42af5ec2937fc076`.
+- Build seal: `baecbcc731788ebde8bbfe3a540c56fb3abdbc5727764fec4a72a7d2b2179db2`.
+- GameTest runtime seal: `44b3426879fba9e8b690c1748773be68871e53bdd0a6ad470a88cfe50b5550b8`.
+- Union seal: `86a1aa59613ce3327960bad22a057f154efd35247b1928d1261876b0d3b8ba64`.
+
+The first union query did not yet confirm every job. Once all
+six jobs reported success, `verify_w611_game_tests.py --union`
+checked the four native exits, runtime and artifact digests,
+and replayed the log audit from the exact commit. All 1,888
+tests in 826 batches match the prior roster (406, 647, 406
+and 429). No CI job was restarted. The combined client display
+still needs separate real-GPU review.
