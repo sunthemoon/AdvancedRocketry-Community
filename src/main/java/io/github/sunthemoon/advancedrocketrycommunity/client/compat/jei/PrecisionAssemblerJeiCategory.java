@@ -26,7 +26,7 @@ final class PrecisionAssemblerJeiCategory extends AbstractRecipeCategory<Precisi
     private final IDrawable arrow;
 
     PrecisionAssemblerJeiCategory(IGuiHelper helper) {
-        super(TYPE, Component.translatable("menu.advancedrocketrycommunity.precision_assembler"),
+        super(TYPE, Component.translatable("jei.advancedrocketrycommunity.precision_assembler"),
                 helper.createDrawableItemLike(ModItems.PRECISION_ASSEMBLER.get()),
                 PrecisionRecipeCostCaption.CARD_WIDTH, PrecisionRecipeCostCaption.CARD_HEIGHT);
         arrow = helper.getRecipeArrow();

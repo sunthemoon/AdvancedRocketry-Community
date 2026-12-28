@@ -2,8 +2,11 @@ package io.github.sunthemoon.advancedrocketrycommunity.client;
 
 import io.github.sunthemoon.advancedrocketrycommunity.atmosphere.AtmosphereLimits;
 import io.github.sunthemoon.advancedrocketrycommunity.atmosphere.life.BreathabilityState;
+import io.github.sunthemoon.advancedrocketrycommunity.atmosphere.life.PlayerProtectionStatus;
 import io.github.sunthemoon.advancedrocketrycommunity.atmosphere.network.LifeSupportClientCache;
 import io.github.sunthemoon.advancedrocketrycommunity.atmosphere.server.PlayerLifeSupportSnapshot;
+import io.github.sunthemoon.advancedrocketrycommunity.celestial.network.CelestialClientCache;
+import io.github.sunthemoon.advancedrocketrycommunity.celestial.network.CelestialSnapshot;
 import io.github.sunthemoon.advancedrocketrycommunity.client.LifeSupportHudLayout.Anchor;
 import io.github.sunthemoon.advancedrocketrycommunity.client.LifeSupportHudLayout.Mode;
 import io.github.sunthemoon.advancedrocketrycommunity.client.LifeSupportHudLayout.Panel;
@@ -18,19 +21,22 @@ import io.github.sunthemoon.advancedrocketrycommunity.rocket.entity.RocketEntity
 import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import java.util.Optional;
 import net.minecraft.ChatFormatting;
 import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.MutableComponent;
+import net.minecraft.resources.ResourceLocation;
 import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.util.Mth;
 import net.minecraftforge.client.gui.overlay.ForgeGui;
 import net.minecraftforge.client.gui.overlay.IGuiOverlay;
 
 /**
- * Compact high-contrast HUD; all values are display-only server-synchronized data. Environment and oxygen come from
- * the life-support snapshot, hydrogen and modules from the worn suit (ADR-066 section 7.1), and the rocket readout
+ * Compact high-contrast HUD; all values are display-only server-synchronized data. Protection and oxygen come from
+ * the life-support snapshot, ambient pressure from the celestial catalog, hydrogen and modules from the worn suit
+ * (ADR-066 section 7.1), and the rocket readout
  * from the ridden rocket's synchronized flight state and fuel. Every visible panel is placed in one layout pass.
  */
 public final class LifeSupportHud {
@@ -65,10 +71,7 @@ public final class LifeSupportHud {
             }
             Component status = Component.translatable(
                     "hud.advancedrocketrycommunity.life_support.status",
-                    Component.translatable(
-                            "hud.advancedrocketrycommunity.life_support.state."
-                                    + snapshot.status().diagnosticKey()
-                    )
+                    statusLabel(snapshot.status(), player.level().dimension().location(), CelestialClientCache.snapshot())
             ).withStyle(ChatFormatting.WHITE);
             Component oxygen = Component.translatable(
                     "hud.advancedrocketrycommunity.life_support.oxygen",
@@ -123,6 +126,21 @@ public final class LifeSupportHud {
         return hasPlayer && !hideGui && !debug;
     }
 
+    static Component statusLabel(PlayerProtectionStatus status, ResourceLocation level,
+                                 Optional<CelestialSnapshot> catalog) {
+        String key = status.diagnosticKey();
+        if (status == PlayerProtectionStatus.EXPOSED) {
+            // ADR-066 3.1: use the actual Level's ambient pressure, never an orbited body's surface profile.
+            // Until the catalog knows this Level, report only the server-known lack of breathable air.
+            key = catalog.stream().flatMap(view -> view.entries().stream())
+                    .filter(entry -> entry.levelId().filter(level::equals).isPresent())
+                    .findFirst()
+                    .map(entry -> entry.vacuum() ? "vacuum" : "non_breathable_atmosphere")
+                    .orElse("no_air");
+        }
+        return Component.translatable("hud.advancedrocketrycommunity.life_support.state." + key);
+    }
+
     private static Component modules(List<ModuleKind> kinds) {
         MutableComponent labels = Component.empty();
         for (int i = 0; i < kinds.size(); i++) {
@@ -135,7 +153,7 @@ public final class LifeSupportHud {
         return Component.translatable("hud.advancedrocketrycommunity.suit", labels);
     }
 
-    private static PanelText measure(Font font, Component text, int screenWidth, boolean gauge) {
+    static PanelText measure(Font font, Component text, int screenWidth, boolean gauge) {
         int lineHeight = font.lineHeight;
         int normalWidth = Math.toIntExact(Math.max(NORMAL_MIN_WIDTH, (long) font.width(text) + 14L));
         int normalHeight = Math.toIntExact((long) lineHeight + (gauge ? 19L : 10L));
@@ -176,15 +194,6 @@ public final class LifeSupportHud {
             graphics.pose().translate((double) bounds.x(), (double) bounds.y(), 0.0);
             graphics.fill(0, 0, bounds.width(), bounds.height(), 0xC8101820);
             graphics.fill(0, 0, 2, bounds.height(), content.accent());
-            if (compact) {
-                int y = textY;
-                for (FormattedCharSequence line : text.compactLines()) {
-                    graphics.drawString(font, line, padding, y, content.color(), false);
-                    y = Math.addExact(y, font.lineHeight);
-                }
-            } else {
-                graphics.drawString(font, text.full(), padding, textY, content.color(), false);
-            }
             if (content.gauge()) {
                 graphics.fill(padding, barY, barRight, barBottom, 0xFF263746);
                 graphics.fill(padding, barY, Math.addExact(padding, filled), barBottom, 0xFF5FBFF9);
@@ -192,7 +201,25 @@ public final class LifeSupportHud {
         } finally {
             graphics.pose().popPose();
         }
+        if (compact) {
+            // COMPACT and UNFIT use the complete rows already measured for this panel.
+            for (int i = 0; i < text.compactLines().size(); i++) {
+                graphics.drawString(font, text.compactLines().get(i), Math.toIntExact(bounds.x() + padding),
+                        Math.toIntExact(bounds.y() + textY + (long) i * font.lineHeight), content.color(), false);
+            }
+        } else {
+            // Normal panels are measured from the full text, with fourteen pixels of padding.
+            drawPanelLabel(graphics, font, new ScreenText(), bounds, text.full(), padding, textY, content.color());
+        }
     }
+
+    static void drawPanelLabel(GuiGraphics graphics, Font font, ScreenText labels, Rect bounds, Component full,
+                               int padding, int textY, int color) {
+        labels.draw(graphics, font, full, Math.toIntExact(bounds.x() + padding), Math.toIntExact(bounds.y() + textY),
+                Math.max(1, bounds.width() - 2 * padding), color);
+    }
+
+    // No renderTooltip hook: a screen can cover a HUD panel, and compact rows are drawn whole.
 
     /** One visible panel's display data; a gauge draws {@code value / capacity} under the text. */
     private record PanelContent(
@@ -206,7 +233,7 @@ public final class LifeSupportHud {
     ) {
     }
 
-    private record PanelText(
+    record PanelText(
             Component full,
             List<FormattedCharSequence> compactLines,
             Size normalSize,

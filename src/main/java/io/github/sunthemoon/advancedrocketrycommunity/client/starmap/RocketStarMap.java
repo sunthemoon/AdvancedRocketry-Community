@@ -3,6 +3,7 @@ package io.github.sunthemoon.advancedrocketrycommunity.client.starmap;
 import io.github.sunthemoon.advancedrocketrycommunity.celestial.network.CelestialClientCache;
 import io.github.sunthemoon.advancedrocketrycommunity.celestial.network.CelestialSnapshot;
 import io.github.sunthemoon.advancedrocketrycommunity.client.BodyDisplayNames;
+import io.github.sunthemoon.advancedrocketrycommunity.client.ScreenText;
 import io.github.sunthemoon.advancedrocketrycommunity.rocket.menu.RocketFlightMenu;
 import io.github.sunthemoon.advancedrocketrycommunity.rocket.menu.RocketFlightQuotes;
 import io.github.sunthemoon.advancedrocketrycommunity.rocket.menu.RocketNavigation;
@@ -33,26 +34,27 @@ public final class RocketStarMap {
     private Button surfaceButton, stationButton, chooseStationButton;
     private int x, y, width, height, mapHeight;
     private boolean dragging;
+    private final ScreenText labels = new ScreenText();
 
     public RocketStarMap(RocketFlightMenu menu, Consumer<TravelTarget> choose) {
         this.menu = menu;
         this.choose = choose;
     }
 
-    public void init(int x, int y, int width, int height, Consumer<Button> add, Runnable back) {
+    public void init(int x, int y, int width, int height, Font font, Consumer<Button> add, Runnable back) {
         this.x = x; this.y = y; this.width = width; this.height = height;
         mapHeight = Math.max(24, height - 144);
         add.accept(Button.builder(Component.literal("<"), b -> step(-1)).bounds(x + width - 137, y + 7, 26, 20).build());
         add.accept(Button.builder(Component.literal(">"), b -> step(1)).bounds(x + width - 107, y + 7, 26, 20).build());
-        add.accept(Button.builder(text("back"), b -> back.run()).bounds(x + width - 77, y + 7, 67, 20).build());
+        add.accept(ScreenText.button(text("back"), b -> back.run(), x + width - 77, y + 7, 67, 20, font));
         int cell = (width - 28) / 3;
-        surfaceButton = Button.builder(text("surface"), b -> {
+        surfaceButton = ScreenText.button(text("surface"), b -> {
             if (surfaceButton.active && selectedBody != null) { choose.accept(new TravelTarget.BodySurface(selectedBody)); }
-        }).bounds(x + 10, y + height - 30, cell, 20).build();
-        stationButton = Button.builder(text("stations"), b -> cycleStation()).bounds(x + 14 + cell, y + height - 30, cell, 20).build();
-        chooseStationButton = Button.builder(text("use_station"), b -> {
+        }, x + 10, y + height - 30, cell, 20, font);
+        stationButton = ScreenText.button(text("stations"), b -> cycleStation(), x + 14 + cell, y + height - 30, cell, 20, font);
+        chooseStationButton = ScreenText.button(text("use_station"), b -> {
             if (chooseStationButton.active && selectedStation != null) { choose.accept(new TravelTarget.Station(selectedStation)); }
-        }).bounds(x + 18 + cell * 2, y + height - 30, cell, 20).build();
+        }, x + 18 + cell * 2, y + height - 30, cell, 20, font);
         add.accept(surfaceButton); add.accept(stationButton); add.accept(chooseStationButton);
         viewport = null;
         dragging = false;
@@ -106,11 +108,12 @@ public final class RocketStarMap {
         var station = index < 0 ? null : stations.get(index);
         Component detail = station == null ? text("no_stations") : Component.literal(station.name()).append(" / ")
                 .append(Component.translatable(menu.quotes().forTarget(new TravelTarget.Station(station.stationId())).status().translationKey()));
-        stationButton.setTooltip(Tooltip.create(detail));
-        chooseStationButton.setTooltip(Tooltip.create(detail));
+        stationButton.setTooltip(Tooltip.create(stationButton.getMessage().copy().append("\n").append(detail)));
+        chooseStationButton.setTooltip(Tooltip.create(chooseStationButton.getMessage().copy().append("\n").append(detail)));
     }
 
     public void render(GuiGraphics graphics, Font font) {
+        labels.clear();
         graphics.fill(x + 10, y + 44, x + width - 10, y + 44 + mapHeight, 0xFF081318);
         graphics.renderOutline(x + 10, y + 44, width - 20, mapHeight, 0xFF40565D);
         line(graphics, font, text("title"), x + 12, y + 11, width - 156, 0xFFE7F0F2);
@@ -217,8 +220,12 @@ public final class RocketStarMap {
     private int sx(StarMapLayout.Node node) { return (int) Math.round(viewport.screenX(node.x())); }
     private int sy(StarMapLayout.Node node) { return (int) Math.round(viewport.screenY(node.y())); }
     private static String number(double value) { return String.format(Locale.ROOT, "%.2f", value); }
-    private static void line(GuiGraphics graphics, Font font, Component text, int x, int y, int width, int color) {
-        graphics.drawString(font, font.plainSubstrByWidth(text.getString(), Math.max(0, width)), x, y, color, false);
+    private void line(GuiGraphics graphics, Font font, Component text, int x, int y, int width, int color) {
+        labels.draw(graphics, font, text, x, y, Math.max(1, width), color);
+    }
+
+    public void renderTooltip(GuiGraphics graphics, Font font, int mouseX, int mouseY) {
+        labels.renderTooltip(graphics, font, 0, 0, mouseX, mouseY);
     }
 
     public static boolean coherent(RocketFlightMenu menu) {

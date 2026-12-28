@@ -61,7 +61,8 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
                 SatelliteTerminalMenu.BUTTON_ASSEMBLE));
         Button launch = button(52, 105, 46, "screen.advancedrocketrycommunity.satellite.launch_short",
                 SatelliteTerminalMenu.BUTTON_LAUNCH);
-        launch.setTooltip(Tooltip.create(Component.translatable("screen.advancedrocketrycommunity.satellite.launch")));
+        launch.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                launch.getMessage().copy().append("\n").append(Component.translatable("screen.advancedrocketrycommunity.satellite.launch"))));
         addRenderableWidget(launch);
         addRenderableWidget(button(100, 105, 46,
                 "screen.advancedrocketrycommunity.satellite.claim",
@@ -72,14 +73,14 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
         Button decommission = button(10, 123, 76,
                 "screen.advancedrocketrycommunity.satellite.decommission",
                 SatelliteTerminalMenu.BUTTON_DECOMMISSION);
-        decommission.setTooltip(Tooltip.create(
-                Component.translatable("tooltip.advancedrocketrycommunity.satellite.decommission")));
+        decommission.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                decommission.getMessage().copy().append("\n").append(Component.translatable("tooltip.advancedrocketrycommunity.satellite.decommission"))));
         addRenderableWidget(decommission);
         Button unlink = button(90, 123, 76,
                 "screen.advancedrocketrycommunity.satellite.unlink",
                 SatelliteTerminalMenu.BUTTON_UNLINK);
-        unlink.setTooltip(Tooltip.create(
-                Component.translatable("tooltip.advancedrocketrycommunity.satellite.unlink")));
+        unlink.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
+                unlink.getMessage().copy().append("\n").append(Component.translatable("tooltip.advancedrocketrycommunity.satellite.unlink"))));
         addRenderableWidget(unlink);
         addRenderableWidget(button(PANEL_X, 18, 16, "<", SatelliteTerminalMenu.BUTTON_OPTION_PREVIOUS));
         addRenderableWidget(button(PANEL_X + PANEL_WIDTH - 16, 18, 16, ">", SatelliteTerminalMenu.BUTTON_OPTION_NEXT));
@@ -100,11 +101,11 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
 
     private Button button(int x, int y, int width, String label, int buttonId) {
         Component text = label.length() == 1 ? Component.literal(label) : Component.translatable(label);
-        return ScreenText.fitButton(Button.builder(text, ignored -> {
+        return ScreenText.button(text, ignored -> {
             if (minecraft != null && minecraft.gameMode != null) {
                 minecraft.gameMode.handleInventoryButtonClick(menu.containerId, buttonId);
             }
-        }).bounds(leftPos + x, topPos + y, width, 16).build(), font);
+        }, leftPos + x, topPos + y, width, 16, font);
     }
 
     @Override
@@ -190,7 +191,7 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
                 .orElse(null);
         Component targetName = target == null
                 ? Component.translatable("screen.advancedrocketrycommunity.satellite.no_target")
-                : Component.translatable("body." + target.getNamespace() + "." + target.getPath());
+                : BodyDisplayNames.bodyName(target.toString());
         Component targetDisplay = target == null
                 ? targetName
                 : Component.empty()
@@ -246,16 +247,16 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
             centered(graphics, Component.translatable(DELIVERY + "product", itemName(view.product().id().orElseThrow()),
                     view.product().position() + 1, view.product().size()), 22, TEXT);
         } else {
-            centered(graphics, Component.translatable(DELIVERY + "none"), 22, MUTED);
+            centered(graphics, Component.translatable(DELIVERY + "none_short"), 22, MUTED);
         }
         int items = view.buffer().stream().mapToInt(RewardEntry::count).sum();
         text(graphics, Component.translatable(DELIVERY + "buffer", items, SatelliteTerminalViewPacket.MAX_BUFFER_ITEMS), 88,
                 items > 0 ? GOLD : MUTED);
         entries(graphics, view.buffer(), 99, 3);
-        text(graphics, Component.translatable(DELIVERY + "missions", view.missionPages() == 0 ? 0 : view.missionPage() + 1,
+        text(graphics, Component.translatable(DELIVERY + "deliveries", view.missionPages() == 0 ? 0 : view.missionPage() + 1,
                 view.missionPages()), 148, CYAN);
         if (view.missions().isEmpty()) {
-            text(graphics, Component.translatable(DELIVERY + "no_missions"), 159, MUTED);
+            text(graphics, Component.translatable(DELIVERY + "no_deliveries"), 159, MUTED);
         }
         int line = 159;
         for (SatelliteTerminalViewPacket.MissionSummary mission : view.missions()) {
@@ -305,7 +306,7 @@ public final class SatelliteTerminalScreen extends AbstractContainerScreen<Satel
                 + current.kind().orElseThrow().id());
         return Optional.of(current.orbitBody()
                 .<Component>map(body -> Component.translatable("screen.advancedrocketrycommunity.satellite.kind_orbit",
-                        kind, Component.translatable("body." + body.getNamespace() + "." + body.getPath())))
+                        kind, BodyDisplayNames.bodyName(body.toString())))
                 .orElse(Component.translatable("screen.advancedrocketrycommunity.satellite.kind_idle", kind)));
     }
 

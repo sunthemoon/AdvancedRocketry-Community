@@ -69,43 +69,44 @@ public final class RocketFlightScreen extends AbstractContainerScreen<RocketFlig
         super.init();
         initializeSelection();
         if (mapMode) {
-            starMap.init(leftPos, topPos, imageWidth, imageHeight, this::addRenderableWidget, () -> act(() -> showMap(false)));
+            starMap.init(leftPos, topPos, imageWidth, imageHeight, font, this::addRenderableWidget, () -> act(() -> showMap(false)));
             return;
         }
-        addRenderableWidget(Button.builder(RocketStarMap.text("open"), b -> act(() -> showMap(true)))
-                .bounds(leftPos + imageWidth - 74, topPos + 5, 64, 20).build());
-        earthButton = addRenderableWidget(Button.builder(
+        addRenderableWidget(ScreenText.button(RocketStarMap.text("open"), b -> act(() -> showMap(true)), leftPos + imageWidth - 74, topPos + 5, 64, 20, font));
+        earthButton = addRenderableWidget(ScreenText.button(
                 body(RocketDestination.EARTH),
-                button -> act(() -> selection.select(RocketDestination.EARTH))
-        ).bounds(leftPos + 22, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20).build());
-        moonButton = addRenderableWidget(Button.builder(
+                button -> act(() -> selection.select(RocketDestination.EARTH)),
+                leftPos + 22, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20, font));
+        moonButton = addRenderableWidget(ScreenText.button(
                 body(RocketDestination.MOON),
-                button -> act(() -> selection.select(RocketDestination.MOON))
-        ).bounds(leftPos + 132, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20).build());
-        otherBodyButton = addRenderableWidget(Button.builder(
+                button -> act(() -> selection.select(RocketDestination.MOON)),
+                leftPos + 132, topPos + RocketFlightScreenLayout.DESTINATION_BUTTON_Y, 94, 20, font));
+        otherBodyButton = addRenderableWidget(ScreenText.button(
                 otherBodyLabel(),
-                button -> act(this::selectNextOtherBody)
-        ).bounds(leftPos + 22, topPos + 114, 98, 20).build());
-        stationButton = addRenderableWidget(Button.builder(
+                button -> act(this::selectNextOtherBody),
+                leftPos + 22, topPos + 114, 98, 20, font));
+        stationButton = addRenderableWidget(ScreenText.button(
                 stationLabel(),
-                button -> act(this::selectNextStation)
-        ).bounds(leftPos + 128, topPos + 114, RocketFlightScreenLayout.STATION_BUTTON_WIDTH, 20).build());
-        launchButton = addRenderableWidget(Button.builder(
+                button -> act(this::selectNextStation),
+                leftPos + 128, topPos + 114, RocketFlightScreenLayout.STATION_BUTTON_WIDTH, 20, font));
+        launchButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.launch"),
-                button -> act(() -> send(RocketFlightAction.LAUNCH))
-        ).bounds(leftPos + 22, topPos + 176, 204, 24).build());
-        cancelButton = addRenderableWidget(Button.builder(
+                button -> act(() -> send(RocketFlightAction.LAUNCH)),
+                leftPos + 22, topPos + 176, 204, 24, font));
+        cancelButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.cancel"),
-                button -> act(() -> send(RocketFlightAction.CANCEL))
-        ).bounds(leftPos + 22, topPos + 176, 204, 24).build());
-        boardButton = addRenderableWidget(Button.builder(
+                button -> act(() -> send(RocketFlightAction.CANCEL)),
+                leftPos + 22, topPos + 176, 204, 24, font));
+        boardButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.board"),
-                button -> act(() -> send(RocketFlightAction.BOARD))
-        ).bounds(leftPos + 22, topPos + 148, 98, 20).build());
-        leaveButton = addRenderableWidget(Button.builder(
+                button -> act(() -> send(RocketFlightAction.BOARD)),
+                leftPos + 22, topPos + RocketFlightScreenLayout.BOARD_BUTTON_Y, 98,
+                RocketFlightScreenLayout.BOARD_BUTTON_HEIGHT, font));
+        leaveButton = addRenderableWidget(ScreenText.button(
                 Component.translatable("screen.advancedrocketrycommunity.rocket.leave"),
-                button -> act(() -> send(RocketFlightAction.LEAVE))
-        ).bounds(leftPos + 128, topPos + 148, 98, 20).build());
+                button -> act(() -> send(RocketFlightAction.LEAVE)),
+                leftPos + 128, topPos + RocketFlightScreenLayout.BOARD_BUTTON_Y, 98,
+                RocketFlightScreenLayout.BOARD_BUTTON_HEIGHT, font));
         updateButtons();
     }
 
@@ -164,7 +165,7 @@ public final class RocketFlightScreen extends AbstractContainerScreen<RocketFlig
             otherBodyIndex = selectedIndex < 0 ? 0 : (selectedIndex + 1) % bodies.size();
         }
         selection.select(bodies.get(otherBodyIndex));
-        otherBodyButton.setMessage(otherBodyLabel());
+        updateButtons();
     }
 
     @Override
@@ -200,13 +201,15 @@ public final class RocketFlightScreen extends AbstractContainerScreen<RocketFlig
         earthButton.setMessage(choiceLabel(RocketDestination.EARTH));
         moonButton.setMessage(choiceLabel(RocketDestination.MOON));
         Component fullStationLabel = stationLabel();
-        var fittedStationLabel = RocketFlightScreenLayout.stationLabel(fullStationLabel.getString(), font::width);
-        stationButton.setMessage(fittedStationLabel.shortened()
-                ? Component.literal(fittedStationLabel.text()) : fullStationLabel);
+        stationButton.setMessage(fullStationLabel);
         stationButton.setTooltip(menu.accessibleStations().isEmpty()
                 ? Tooltip.create(Component.translatable("screen.advancedrocketrycommunity.rocket.no_stations"))
                 : Tooltip.create(fullStationLabel));
-        otherBodyButton.setMessage(otherBodyLabel());
+        Component fullBodyLabel = otherBodyLabel();
+        otherBodyButton.setMessage(fullBodyLabel);
+        var bodies = otherBodies();
+        otherBodyButton.setTooltip(bodies.isEmpty() ? null : Tooltip.create(fullBodyLabel.copy()
+                .append("\n" + bodies.get(otherBodyIndex).bodyId())));
         boolean countdown = menu.state() == RocketFlightState.COUNTDOWN;
         launchButton.visible = !countdown;
         boolean quotedLaunch = menu.quotes().forTarget(
@@ -291,10 +294,10 @@ public final class RocketFlightScreen extends AbstractContainerScreen<RocketFlig
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
-        if (!mapMode && mouseX >= leftPos + 22 && mouseX < leftPos + 226
-                && mouseY >= topPos + 33 && mouseY < topPos + 43) {
-            graphics.renderTooltip(font, font.split(routeLabel(), 300), mouseX, mouseY);
-        }
+        if (mapMode) { starMap.renderTooltip(graphics, font, mouseX, mouseY); }
+        RocketFlightScreenLayout.renderReadoutTooltip(mapMode, mouseX - leftPos, mouseY - topPos,
+                () -> graphics.renderTooltip(font, font.split(routeLabel(), 300), mouseX, mouseY),
+                () -> text.renderTooltip(graphics, font, leftPos, topPos, mouseX, mouseY));
     }
 
     @Override
@@ -326,49 +329,37 @@ public final class RocketFlightScreen extends AbstractContainerScreen<RocketFlig
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
         if (mapMode) { return; }
-        graphics.drawString(font, font.plainSubstrByWidth(title.getString(), imageWidth - 94), titleLabelX, titleLabelY, 0xFFE7F0F2, false);
+        text.draw(graphics, font, title, titleLabelX, titleLabelY, imageWidth - 94, 0xFFE7F0F2);
         TravelTarget selected = displayedTarget();
         Component route = routeLabel();
         text.draw(graphics, font, route, 22, 33, 204, 0xFFD6E2E5);
-        graphics.drawString(
-                font,
-                Component.translatable(
+        text.draw(graphics, font, Component.translatable(
                         "screen.advancedrocketrycommunity.rocket.state",
                         Component.translatable(stateKey(menu.state()))
-                ),
-                22,
-                46,
-                MUTED,
-                false
-        );
-        graphics.drawString(
-                font,
-                Component.translatable(
+                ), 22, 46, 204, MUTED);
+        text.draw(graphics, font, Component.translatable(
                         "screen.advancedrocketrycommunity.rocket.fuel",
                         menu.fuelAmount(),
                         menu.fuelCapacity(),
                         displayedRequiredFuel()
-                ),
-                22,
-                RocketFlightScreenLayout.FUEL_TEXT_Y,
-                MUTED,
-                false
-        );
+                ), 22, RocketFlightScreenLayout.FUEL_TEXT_Y, 204, MUTED);
         if (menu.state() == RocketFlightState.COUNTDOWN) {
-            graphics.drawCenteredString(
-                    font,
+            text.centeredShadow(
+                    graphics, font,
                     Component.translatable(
                             "screen.advancedrocketrycommunity.rocket.countdown",
                             menu.countdownRemaining()
                     ),
-                    imageWidth / 2,
+                    22,
                     140,
+                    204,
                     ACCENT
             );
         } else {
             var status = !RocketStarMap.coherent(menu) ? RocketStarMap.text("syncing")
                     : Component.translatable(menu.quotes().forTarget(selected).status().translationKey());
-            graphics.drawString(font, font.plainSubstrByWidth(status.getString(), 204), 22, 136, MUTED, false);
+            text.wrapped(graphics, font, status, 22, RocketFlightScreenLayout.STATUS_Y,
+                    RocketFlightScreenLayout.STATUS_WIDTH, RocketFlightScreenLayout.STATUS_ROWS, MUTED);
         }
     }
 

@@ -27,6 +27,7 @@ public final class SurveyScanScreen extends Screen {
     private static final int OTHER_COLOR = 0xFFFFFFFF;
 
     private final SurveyScanResultPacket result;
+    private final ScreenText labels = new ScreenText();
 
     public SurveyScanScreen(SurveyScanResultPacket result) {
         super(Component.translatable("screen.advancedrocketrycommunity.survey_scan.title",
@@ -37,6 +38,7 @@ public final class SurveyScanScreen extends Screen {
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
+        labels.clear();
         int side = result.side();
         int cellPixels = MAP / side;
         int width = 2 * 8 + MAP + 120;
@@ -44,7 +46,7 @@ public final class SurveyScanScreen extends Screen {
         int top = (this.height - (MAP + 36)) / 2;
         graphics.fill(left, top, left + width, top + MAP + 36, PANEL);
         graphics.renderOutline(left, top, width, MAP + 36, EDGE);
-        graphics.drawString(font, title, left + 8, top + 8, TEXT, false);
+        labels.draw(graphics, font, title, left + 8, top + 8, width - 16, TEXT);
         int mapLeft = left + 8;
         int mapTop = top + 24;
         Component hovered = null;
@@ -66,8 +68,8 @@ public final class SurveyScanScreen extends Screen {
         graphics.renderOutline(mapLeft - 1, mapTop - 1, MAP + 2, MAP + 2, EDGE);
         int legendLeft = mapLeft + MAP + 8;
         int legendTop = mapTop;
-        graphics.drawString(font, Component.translatable("screen.advancedrocketrycommunity.survey_scan.legend"),
-                legendLeft, legendTop, MUTED, false);
+        labels.draw(graphics, font, Component.translatable("screen.advancedrocketrycommunity.survey_scan.legend"),
+                legendLeft, legendTop, 112, MUTED);
         List<Component> names = new ArrayList<>();
         for (ResourceLocation biome : result.palette()) {
             names.add(Component.translatable("biome." + biome.getNamespace() + "." + biome.getPath()));
@@ -75,13 +77,13 @@ public final class SurveyScanScreen extends Screen {
         for (int index = 0; index < names.size(); index++) {
             int y = legendTop + 12 + index * 10;
             graphics.fill(legendLeft, y, legendLeft + 6, y + 6, biomeColor(index));
-            graphics.drawString(font, font.plainSubstrByWidth(names.get(index).getString(), 100),
-                    legendLeft + 9, y - 1, TEXT, false);
+            labels.draw(graphics, font, names.get(index), legendLeft + 9, y - 1, 100, TEXT);
         }
         super.render(graphics, mouseX, mouseY, partialTick);
         if (hovered != null) {
             graphics.renderTooltip(font, hovered, mouseX, mouseY);
         }
+        labels.renderTooltip(graphics, font, 0, 0, mouseX, mouseY);
     }
 
     private Component describe(SurveyScanResultPacket.Cell cell) {

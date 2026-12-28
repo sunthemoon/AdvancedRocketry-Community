@@ -53,8 +53,8 @@ public final class OrientationControllerMenu extends StationControllerMenu {
             for (int step = 0; step < steps.length; step++) {
                 buttons.add(new Button(axis.ordinal() * 4 + step, KEY + steps[step], 44 + step * 28, y, 26));
             }
-            buttons.add(new Button(FIRST_PHASE_BUTTON + axis.ordinal() * 2, KEY + "phase_down", 160, y, 20));
-            buttons.add(new Button(FIRST_PHASE_BUTTON + axis.ordinal() * 2 + 1, KEY + "phase_up", 182, y, 20));
+            buttons.add(new Button(FIRST_PHASE_BUTTON + axis.ordinal() * 2, KEY + "phase_down", 160, y, 32));
+            buttons.add(new Button(FIRST_PHASE_BUTTON + axis.ordinal() * 2 + 1, KEY + "phase_up", 194, y, 32));
         }
         buttons.add(new Button(BUTTON_STOP, KEY + "stop", 8, 74, 194));
         return List.copyOf(buttons);

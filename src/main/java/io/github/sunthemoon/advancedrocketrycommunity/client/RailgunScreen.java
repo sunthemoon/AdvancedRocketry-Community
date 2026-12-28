@@ -51,7 +51,7 @@ public final class RailgunScreen extends EndgameRefusalScreen<RailgunMenu> {
         Button redstone = button(RailgunMenu.BUTTON_REDSTONE, "screen.advancedrocketrycommunity.railgun.redstone_short",
                 128, 76, 40);
         redstone.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
-                Component.translatable("screen.advancedrocketrycommunity.railgun.redstone")));
+                redstone.getMessage().copy().append("\n").append(Component.translatable("screen.advancedrocketrycommunity.railgun.redstone"))));
         addRenderableWidget(redstone);
         addRenderableWidget(button(RailgunMenu.BUTTON_MIN_DOWN_16,
                 "screen.advancedrocketrycommunity.railgun.min_down_16",
@@ -65,8 +65,8 @@ public final class RailgunScreen extends EndgameRefusalScreen<RailgunMenu> {
     }
 
     private Button button(int id, String key, int x, int y, int width) {
-        return ScreenText.fitButton(Button.builder(Component.translatable(key),
-                ignored -> sendButton(id)).bounds(leftPos + x, topPos + y, width, 14).build(), font);
+        return ScreenText.button(Component.translatable(key),
+                ignored -> sendButton(id), leftPos + x, topPos + y, width, 14, font);
     }
 
     @Override

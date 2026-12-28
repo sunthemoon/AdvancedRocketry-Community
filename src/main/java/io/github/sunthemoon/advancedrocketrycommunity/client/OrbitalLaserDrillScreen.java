@@ -48,7 +48,7 @@ public final class OrbitalLaserDrillScreen extends EndgameRefusalScreen<OrbitalL
         Button redstone = button(OrbitalLaserDrillMenu.BUTTON_REDSTONE,
                 "screen.advancedrocketrycommunity.orbital_laser_drill.redstone_short", 88, 76, 42);
         redstone.setTooltip(net.minecraft.client.gui.components.Tooltip.create(
-                Component.translatable("screen.advancedrocketrycommunity.orbital_laser_drill.redstone")));
+                redstone.getMessage().copy().append("\n").append(Component.translatable("screen.advancedrocketrycommunity.orbital_laser_drill.redstone"))));
         addRenderableWidget(redstone);
         addRenderableWidget(button(OrbitalLaserDrillMenu.BUTTON_MODE,
                 "screen.advancedrocketrycommunity.orbital_laser_drill.mode", 132, 76, 36));
@@ -65,8 +65,8 @@ public final class OrbitalLaserDrillScreen extends EndgameRefusalScreen<OrbitalL
     }
 
     private Button button(int id, String key, int x, int y, int width) {
-        return ScreenText.fitButton(Button.builder(Component.translatable(key),
-                ignored -> sendButton(id)).bounds(leftPos + x, topPos + y, width, 14).build(), font);
+        return ScreenText.button(Component.translatable(key),
+                ignored -> sendButton(id), leftPos + x, topPos + y, width, 14, font);
     }
 
     @Override

@@ -6,18 +6,17 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.multiblock.pattern
 import io.github.sunthemoon.advancedrocketrycommunity.machine.precision.PrecisionAssemblerMenu;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessFailureCode;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessMachineState;
-import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import javax.annotation.Nullable;
 import net.minecraft.client.gui.GuiGraphics;
-import net.minecraft.client.gui.screens.inventory.AbstractContainerScreen;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Code-drawn panel; only the server menu supplies machine state and resources. */
-public final class PrecisionAssemblerScreen extends AbstractContainerScreen<PrecisionAssemblerMenu> {
+public final class PrecisionAssemblerScreen extends BoundedContainerScreen<PrecisionAssemblerMenu> {
     public static final int RESOURCE_LABEL_Y = 23;
     public static final int OUTPUT_LABEL_RIGHT = 230;
     public static final int ENERGY_GAUGE_Y = 34;
@@ -31,6 +30,8 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     static final int INPUT_LABEL_LEFT = 18;
     static final int INPUT_LABEL_RIGHT = ENERGY_GAUGE_LEFT - 4;
     static final int OUTPUT_LABEL_LEFT = ENERGY_GAUGE_LEFT + ENERGY_GAUGE_WIDTH + 4;
+    public static final int INPUT_LABEL_WIDTH = INPUT_LABEL_RIGHT - INPUT_LABEL_LEFT;
+    public static final int OUTPUT_LABEL_WIDTH = OUTPUT_LABEL_RIGHT - OUTPUT_LABEL_LEFT;
     static final int STATUS_LABEL_INSET = 6;
     private static final int PROGRESS_LEFT = 18;
     private static final int PROGRESS_TOP = 71;
@@ -48,7 +49,7 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     private static final int ACTIVE = 0xFF61D7D3;
     // Set by the optional recipe browser's client-thread runtime callbacks.
     private static boolean recipeShortcutAvailable;
-    private final ScreenText text = new ScreenText();
+    @Nullable private Component drawnLocation;
 
     public PrecisionAssemblerScreen(PrecisionAssemblerMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -84,26 +85,26 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+    }
 
-        var shortened = text.shortenedAt(mouseX - leftPos, mouseY - topPos);
-        if (shortened.isPresent()) {
-            int wrapWidth = Math.max(1, Math.min(240, width - 24));
-            var lines = new ArrayList<>(font.split(shortened.orElseThrow(), wrapWidth));
-            if (isHovering(8, 109, 228, 11, mouseX, mouseY) && menu.diagnosticReason().isPresent()) {
-                lines.addAll(font.split(diagnosticLocation(), wrapWidth));
-            }
-            graphics.renderTooltip(font, lines, mouseX, mouseY);
-        } else if (isOverProgress(mouseX - leftPos, mouseY - topPos)) {
+    @Override
+    protected void renderTextTooltips(GuiGraphics graphics, int mouseX, int mouseY) {
+        // Use the coordinates drawn with this diagnostic, not a second read of the menu during hover.
+        List<Component> details = drawnLocation != null && isHovering(8, 109, 228, 11, mouseX, mouseY)
+                ? List.of(drawnLocation) : List.of();
+        if (labels.renderTooltip(graphics, font, leftPos, topPos, mouseX, mouseY, details)) {
+            return;
+        }
+        if (isOverProgress(mouseX - leftPos, mouseY - topPos)) {
             graphics.renderComponentTooltip(font,
                     progressTooltip(menu.progress(), menu.totalProcessingTicks(), recipeShortcutAvailable),
                     mouseX, mouseY);
-        } else if (isHovering(ENERGY_GAUGE_LEFT, ENERGY_GAUGE_Y, ENERGY_GAUGE_WIDTH, ENERGY_GAUGE_HEIGHT, mouseX, mouseY)) {
+        } else if (isHovering(151, ENERGY_GAUGE_Y, 14, ENERGY_GAUGE_HEIGHT, mouseX, mouseY)) {
             graphics.renderTooltip(font, Component.translatable(
                     "tooltip.advancedrocketrycommunity.energy",
                     menu.energyStored(), menu.energyCapacity()), mouseX, mouseY);
-        } else if (isHovering(8, 109, 228, 21, mouseX, mouseY)) {
-            menu.diagnosticReason().ifPresent(reason -> graphics.renderTooltip(
-                    font, diagnosticLocation(), mouseX, mouseY));
+        } else if (drawnLocation != null && isHovering(8, 109, 228, 21, mouseX, mouseY)) {
+            graphics.renderTooltip(font, drawnLocation, mouseX, mouseY);
         }
     }
 
@@ -132,16 +133,12 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
 
     @Override
     protected void renderLabels(GuiGraphics graphics, int mouseX, int mouseY) {
-        text.clear();
-        text.draw(graphics, font, title, titleLabelX, titleLabelY, PANEL_LABEL_RIGHT - titleLabelX, TEXT);
-        text.draw(graphics, font, playerInventoryTitle, inventoryLabelX, inventoryLabelY,
+        labels.draw(graphics, font, title, titleLabelX, titleLabelY, PANEL_LABEL_RIGHT - titleLabelX, TEXT);
+        labels.draw(graphics, font, playerInventoryTitle, inventoryLabelX, inventoryLabelY,
                 PANEL_LABEL_RIGHT - inventoryLabelX, MUTED);
-        text.draw(graphics, font, Component.translatable("screen.advancedrocketrycommunity.precision_assembler.inputs"),
-                INPUT_LABEL_LEFT, RESOURCE_LABEL_Y, INPUT_LABEL_RIGHT - INPUT_LABEL_LEFT, MUTED);
-        text.centered(graphics, font, Component.translatable("screen.advancedrocketrycommunity.precision_assembler.outputs"),
-                OUTPUT_LABEL_LEFT, RESOURCE_LABEL_Y, OUTPUT_LABEL_RIGHT - OUTPUT_LABEL_LEFT, MUTED);
-        text.centered(graphics, font, Component.literal("FE"), ENERGY_GAUGE_LEFT, RESOURCE_LABEL_Y,
-                ENERGY_GAUGE_WIDTH, MUTED);
+        drawResourceLabels(graphics, font, labels, Component.translatable(
+                "screen.advancedrocketrycommunity.precision_assembler.inputs"),
+                Component.translatable("screen.advancedrocketrycommunity.precision_assembler.outputs"));
         for (int slot = 0; slot < 5; slot++) {
             graphics.drawCenteredString(font, Integer.toString(slot), 26 + slot * 22, 56, MUTED);
         }
@@ -159,11 +156,13 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
                 Component.translatable(statusKey("process", state.name()))),
                 99, processColor(state));
 
+        drawnLocation = null;
         menu.diagnosticReason().ifPresentOrElse(
                 reason -> {
                     drawStatus(graphics, Component.translatable(statusKey("diagnostic", reason.name())),
                             110, ALERT);
-                    drawStatus(graphics, diagnosticLocation(), 121, MUTED);
+                    drawnLocation = diagnosticLocation();
+                    drawCenteredFit(graphics, drawnLocation, 121, MUTED);
                 },
                 () -> {
                     ProcessFailureCode failure = menu.processFailure();
@@ -186,6 +185,15 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
                 world.getX(), world.getY(), world.getZ(), local.x(), local.y(), local.z());
     }
 
+    static void drawResourceLabels(GuiGraphics graphics, net.minecraft.client.gui.Font font, ScreenText labels,
+                                   Component inputs, Component outputs) {
+        labels.draw(graphics, font, inputs, INPUT_LABEL_LEFT, RESOURCE_LABEL_Y, INPUT_LABEL_WIDTH, MUTED);
+        labels.rightAligned(graphics, font, outputs, OUTPUT_LABEL_LEFT,
+                RESOURCE_LABEL_Y, OUTPUT_LABEL_WIDTH, MUTED);
+        labels.centered(graphics, font, Component.literal("FE"), ENERGY_GAUGE_LEFT,
+                RESOURCE_LABEL_Y, ENERGY_GAUGE_WIDTH, MUTED);
+    }
+
     private static int processColor(ProcessMachineState state) {
         return switch (state) {
             case RUNNING -> ACTIVE;
@@ -200,7 +208,12 @@ public final class PrecisionAssemblerScreen extends AbstractContainerScreen<Prec
     }
 
     private void drawStatus(GuiGraphics graphics, Component value, int y, int color) {
-        text.centered(graphics, font, value, STATUS_LABEL_INSET, y, imageWidth - 2 * STATUS_LABEL_INSET, color);
+        labels.centeredShadow(graphics, font, value, STATUS_LABEL_INSET, y, imageWidth - 2 * STATUS_LABEL_INSET, color);
+    }
+
+    /** Coordinates are a single value: keep both triples visible and offer the unscaled line on hover. */
+    private void drawCenteredFit(GuiGraphics graphics, Component value, int y, int color) {
+        labels.centeredScaled(graphics, font, value, imageWidth / 2, y, imageWidth - 2 * STATUS_LABEL_INSET, color);
     }
 
     private static void drawVerticalGauge(
