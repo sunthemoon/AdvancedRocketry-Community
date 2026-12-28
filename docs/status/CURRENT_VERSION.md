@@ -536,7 +536,10 @@ in the linked task evidence, not additional owner-packet items.
   records 1,111 passing requests. The vertical aluminum
   click at mine-535 missed the air predicate before the
   stock check. The cleanup error remains recorded. No
-  restart or successor is admitted.
+  restart or successor is admitted. A [private aluminum
+  control](../work/v1.8.0-root-queue/records/W601.md#r1401-verify-the-vertical-aluminum-click-and-preserve-the-ore-below)
+  verified the new hold, four raw aluminum and an intact
+  lower ore. Continuous confirmation remains open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
