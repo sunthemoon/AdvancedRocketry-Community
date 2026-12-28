@@ -337,10 +337,11 @@ in the linked task evidence, not additional owner-packet items.
   warnings are retained; this is not performance acceptance.
   There is no visual verdict for this combined JAR.
   [W615](../work/v1.8.0-root-queue/TASK-W615-SATELLITE-INVALID-CONTROL.md)
-  confirmed result 18 and an unobstructed terminal hotbar
-  in four no-JEI A13 profiles on W614. The original pointer
-  misses the status in all four. The full-text hover is a
-  separate open check.
+  confirmed result 18, a clear hotbar and full status hover
+  text on W614 without JEI. The two input series cover English
+  and Simplified Chinese at 1280×720, GUI scales 2 and 3. These
+  56 frames do not change the C6 verdict or cover the suit
+  workstation.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the

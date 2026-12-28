@@ -1,6 +1,6 @@
 # W615 — Compare the invalid-components banner with the original A13 controls
 
-Version: v1.8.0. Root: Codex. Status: original controls reviewed; status hover in progress.
+Version: v1.8.0. Root: Codex. Status: isolated comparisons reviewed.
 
 [W599](records/W599.md) found that the satellite mission
 terminal's refusal banner covers the hotbar at windowed GUI
@@ -147,9 +147,33 @@ does not replace an original frame or rerun its judgment.
 - `test_w615_status_review.py`: eight reader tests,
   `bc03f6b9ac5aa4887a35960ef05f2393c3c8bd8226e1bac1387bb90fc0734d54`.
 
-Run only the missing status probes with
-`run_w615_status.py --run CASE PREVIOUS_SEAL DISPATCH_SEAL`.
-Use the original review for R1's time receipt, then require
-each immediate predecessor in R1, R4, R0, R3 order. Check
-events, native directories, owner exit and the 90-second
-interval. Keep both input series separate.
+## Status hover results
+
+The follow-up completed all 72 fixed requests on fresh copies
+using the same W614 JAR, still without JEI. Each control
+retained one output and 9,000 FE after server result 18.
+The 28 additional F2 observations are independent of the
+original pointer series.
+
+| Profile | Last move | Tooltip | Terminal |
+|---|---|---|---|
+| R1 | 561, 303 | Two lines | `ce451001ed0eab24bbabc8a1b05f520803a4c2f0351020f745ca8ccde304dbc6` |
+| R4 | 561, 303 | Two lines | `23ea6ca584db70dd87e5a7bd8db6374c2ff399c59fa690598a0d6bfcfc64d87f` |
+| R0 | 588, 322 | Two lines | `803c57b5a60410b52cae1d3b695fd6a94027d36508a281dec98faade9bf28dd4` |
+| R3 | 588, 322 | One line | `e466c9f789e008837dde8f3cfbcd15af0063afe392408cbc6dfe243a596fda18` |
+
+The instruction and `[INVALID_COMPONENTS]` are complete on
+hover in both languages at both scales. The transient box
+crosses the end of the inline status, and in the two-line
+cases reaches the top edge of Cancel. It does not cover
+the hotbar. The non-hover frames show all actions and slots.
+This does not establish the behavior of a click through a
+tooltip, any other display size or the suit workstation.
+
+`audit_w615_status.py --review w615-status-notes.json`
+binds the images, exact effective actions, display profiles,
+device logs and server readbacks. The review under
+`w615-a13-status/visual-review-evidence` is sealed as
+`2a845e31d9b89463d689dc3531f8df2f476b284210cab479094f2e0846e68124`.
+R3 released at 02:10:05 Taipei on December 29. Both owners
+exited normally. No world transferred and no Gate changed.
