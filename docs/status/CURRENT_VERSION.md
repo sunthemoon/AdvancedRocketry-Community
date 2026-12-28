@@ -43,7 +43,7 @@ latest_local_regression: 9a6091e25 on 2026-12-03; clean build, 6766 unit tests, 
 ledger_planned_units: 0
 asset_review_items: 0
 required_gates_approved: none
-last_updated: 2026-12-28
+last_updated: 2026-12-29
 ```
 
 ## Current state
@@ -328,6 +328,9 @@ in the linked task evidence, not additional owner-packet items.
   and [five native controls](../work/v1.8.0-root-queue/records/W601.md#r1367-review-the-satellite-terminal-status-on-w613).
   The mirrored status stays off the titles, hotbar and JEI
   buttons. Full I08 acceptance and integration remain open.
+  [W614](../work/v1.8.0-root-queue/TASK-W614-PACKAGE-COMPATIBILITY.md)
+  combines W607 and W613 for testing only. The exact two-parent
+  tree and 24 target digests match. Package checks are pending.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -469,8 +472,12 @@ in the linked task evidence, not additional owner-packet items.
   [guarded controls](../work/v1.8.0-root-queue/records/W601.md#r1365-verify-the-guarded-natural-mine-521-cut-without-movement)
   verify one movement per supported shaft and a separate
   natural pickup without movement. There is no export or r17 queue.
-  The 16 later J14 sessions are scheduled
-  but unbound. They need a complete new parent and restart.
+  The fresh [q615 parent](../work/v1.8.0-root-queue/records/W601.md#r1368-start-the-guarded-full-quarry-on-the-original-world)
+  has started from K16/v2 with 1,707 fixed requests.
+  Its initial prefix is verified, not the full session.
+  The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
+  are scheduled but unbound. They need a complete new parent
+  and restart.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
