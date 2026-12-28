@@ -330,7 +330,12 @@ in the linked task evidence, not additional owner-packet items.
   buttons. Full I08 acceptance and integration remain open.
   [W614](../work/v1.8.0-root-queue/TASK-W614-PACKAGE-COMPATIBILITY.md)
   combines W607 and W613 for testing only. The exact two-parent
-  tree and 24 target digests match. Package checks are pending.
+  tree and 24 target digests match.
+  The hosted JAR matches all 6,703 intended members. All
+  6,875 unit tests, two DataGen runs and 1,888 GameTests
+  verified, including 6,000 vent passes. The 16 server-overload
+  warnings are retained; this is not performance acceptance.
+  There is no visual verdict for this combined JAR.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -472,12 +477,19 @@ in the linked task evidence, not additional owner-packet items.
   [guarded controls](../work/v1.8.0-root-queue/records/W601.md#r1365-verify-the-guarded-natural-mine-521-cut-without-movement)
   verify one movement per supported shaft and a separate
   natural pickup without movement. There is no export or r17 queue.
-  The fresh [q615 parent](../work/v1.8.0-root-queue/records/W601.md#r1368-start-the-guarded-full-quarry-on-the-original-world)
-  has started from K16/v2 with 1,707 fixed requests.
-  Its initial prefix is verified, not the full session.
+  The [q615 comparison](../work/v1.8.0-root-queue/records/W601.md#r1370-trace-the-q615-stop-at-mine-222-to-an-occupied-stock-slot)
+  stopped at mine-222 after 462 fixed requests. Slot 13 held a
+  helmet instead of one cobblestone. The charged suit already
+  showed 3/4 before mining. The failed snapshot was refused;
+  the cleanup exception remains recorded. No export exists.
+  The [private suit check](../work/v1.8.0-root-queue/records/W601.md#r1371-verify-helmet-restoration-before-mining)
+  verifies 13 requests and all five new readbacks. It does not
+  attempt the dig.
+  [q616](../work/v1.8.0-root-queue/records/W601.md#r1373-verify-the-opening-of-q616-and-isolate-its-restart-binder)
+  starts a fresh full comparison. Its live entry confirms all
+  five suit markers. A complete parent and r17 remain unverified.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
-  are scheduled but unbound. They need a complete new parent
-  and restart.
+  remain unbound. The q615-only binder is unusable.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),

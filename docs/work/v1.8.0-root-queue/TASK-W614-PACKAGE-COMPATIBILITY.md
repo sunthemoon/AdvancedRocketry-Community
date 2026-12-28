@@ -1,6 +1,6 @@
 # W614 — Check the client fixes and original art in one development package
 
-Version: v1.8.0. Root and integrator: Codex. Status: in progress.
+Version: v1.8.0. Root and integrator: Codex. Status: hosted package verified.
 
 The [W613 terminal review](TASK-W613-TERMINAL-NOTICE.md)
 and the [W607 fixture regression](records/W607.md) used
@@ -50,3 +50,48 @@ identities and modes, match the union in tree
 The 24 distinct target digests match the three existing
 provenance records. This is a byte comparison, not human
 originality or licence approval.
+
+## Hosted package
+
+The isolated build ran 6,875 tests in 1,231 suites without
+failures, errors or skips. Both DataGen checks left the tree
+clean. The combination JAR has SHA-256
+`3d5078a9e964e6c8830454b04eb9616009be7c5d5b98466160b5af7dc0172993`.
+All 6,703 non-directory members match the intended parents:
+6,664 unchanged W613 entries plus 24 audited asset entries and
+15 compiled classes from W607. All 1,950 asset and data paths,
+including both translations and the solar array panel recipe,
+were checked. The five negative tests cover either old parent,
+a duplicate path, altered provenance, reverted recipe data and
+a substituted vent class.
+
+The external records are in
+`D:/GitHub/ARCE-Task-Evidence/root-queue/W614-package-compatibility-hosted-52337740792`.
+The verification scripts are in
+`D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes`.
+
+- `verify_w614_hosted.py --build`: `8890231ba3a0af355c66540dd04a289feda398add105d3f94b8d480b71e2f37f`.
+- `test_w614_package.py`: `cb82fedc7010091116bf3ebdd160f46e04bf5766cc8c6297f2f5fd81d35570f8`.
+- Verified runtime: `0455af78a5ae7d451dcc4f27b2ec279f6558774d42bca6448ffd8fdc1345c80d`.
+- `verify_w614_game_tests.py --union`: `bb6202dabd36a4c4077540b2151f49b86d983e46295c371f1084117d1bdcc7d9`.
+
+## Hosted regression
+
+All six jobs succeeded. Replaying the exact revision's
+checkers on the four raw logs gave the same 406/647/406/429
+tests and 826 batches as the aggregate, with the unchanged
+W613 roster. All 1,888 tests used the same runtime bundle,
+`2595a8a90e1cd99e1392fab49ebebf943861106a7ec8e5bdf4fd92056a4ca74f`.
+The logs include 16 server-overload warnings (4/5/4/3);
+this is functional evidence, not a reference-node result.
+
+The shard 3 vent fixture was ready after 382 ms. The trace
+shows all 16 vents at tick 1 and 16 providers at tick 2.
+The original 90 warmup ticks and 6,000 authority passes
+completed. The peak inspection count was 112, with zero
+additional inspections during measurement. The console
+and archived logs agree.
+
+The package is compatible in these automated checks. There
+is no native visual claim on this combination, no approval of
+the artwork and no shared product change.
