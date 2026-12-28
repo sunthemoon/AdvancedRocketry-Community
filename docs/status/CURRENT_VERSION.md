@@ -343,13 +343,14 @@ in the linked task evidence, not additional owner-packet items.
   56 frames do not change the C6 verdict or cover the suit
   workstation.
   [W616](../work/v1.8.0-root-queue/TASK-W616-WORKSTATION-INSTALL-FEEDBACK.md)
-  adds the empty module install message on W614 at
-  `093964a89`. The hosted regression covers 6,876 unit tests,
-  two clean DataGen runs and 1,889 GameTests. Six native
-  controls await the desktop. [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md)
-  found that test chat overlaps both scale-3 vent refusals.
+  at `093964a89` on W614 has 6,876 unit tests, two clean
+  DataGen runs, 1,889 GameTests and six reviewed sessions.
+  Four show a repeated empty-module message. The client
+  change in [W619](../work/v1.8.0-root-queue/TASK-W619-WORKSTATION-NOTICE.md)
+  at `cf1375d85` needs hosted and native verification.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
-  has two controls prepared for use after the workstation review.
+  isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
+  Without test chat the vent refusals are readable in both languages.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the

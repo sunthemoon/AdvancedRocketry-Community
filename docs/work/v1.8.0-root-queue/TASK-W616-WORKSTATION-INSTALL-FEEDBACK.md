@@ -1,6 +1,6 @@
 # W616 — Explain an empty workstation install
 
-Version: v1.8.0. Root: Codex. Status: hosted regression verified; six native controls prepared.
+Version: v1.8.0. Root: Codex. Status: six native comparisons reviewed; separate display finding in W619.
 
 [W536](records/W536.md) and [W599](records/W599.md) distinguish
 the missing workstation explanation from the satellite refusal.
@@ -138,3 +138,49 @@ Directory: `D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes/w616-a13-workstation
 The first launch requires the independent terminal of
 `phase2/q618` and the release of both owners. No native case
 or client verdict is included in these offline receipts.
+
+## Native comparison on December 29
+
+`run_w616_a13.py --run` and `audit_w616_a13.py --case`
+verified all six controls on the W616 JAR with no JEI
+and an RTX 3070 Laptop GPU. In total, the sessions supplied
+46 authored groups, 100 fixed requests, and 118 native F2
+images including setup. All six runs exited cleanly without
+a world export. The two F11 pairs entered 2560 × 1440
+and returned to the 1920 × 1080 launch resolution.
+
+The 54 reviewed images cover the profile, suit, open menu,
+hotbar items, input items, installed state and second Install
+action in both languages. The pressure tank moved to the
+center socket. On reopening, the right input was empty.
+The second press left the installed tank in place. Each
+session independently returned `W536_UNCHANGED_MODULE`.
+The English and Chinese instructions are legible. The six
+controls do not establish that the message has only one
+visible rendering.
+
+| Cases | Effective view | Finding |
+| --- | --- | --- |
+| 1, 4 | 1280 × 720 at GUI 3 | The strip is above the panel, clear of the title and slots. |
+| 0, 3 | 1280 × 720 at GUI 2 | The strip crosses the inactive background hotbar. The dimmed action bar repeats the text just below the panel. |
+| 2, 5 | 2560 × 1440 at GUI 4 | Both languages show the same two visible copies as GUI 2. |
+
+The four lower strips do not cover the open container's
+clickable slots. Track the display issue separately in
+[W619](TASK-W619-WORKSTATION-NOTICE.md). Keep W616 sealed
+as the pre-change comparison. The first workstation session
+used only q618's release time. The last release at
+04:10:31.932 Taipei supplies only time to W618.
+
+Each case is under `native/a13-w593-rN/terminal-evidence`
+in the comparison directory. The independent review binds
+every terminal, frame hash and judgment to its case.
+
+- Case 1: `284c543e964660d4621d7111b70971530ff8dbb09faa8d3d6e22439fd8271fdd`.
+- Case 4: `0de2096e3c724cd3d1a7f8878bc9ac010a1d1aa38dc6beb40f1d1c7fb5355b60`.
+- Case 0: `297c3503d6bc6366e5023357721fd81298eea706e214c91e7b4b327896ea35f4`.
+- Case 3: `c211ae483abb9d568d668c63d2924e3bd2c2512fd4550e9da8bf6c75c59a486b`.
+- Case 2: `0629397e7283faae569cfb9502da3efa2bd1fb6200d546ffb0773afb6ec89b96`.
+- Case 5: `dc6d050fa6ca064f330c168659e599e037ab99c985b5c94beb9e6d841d08c21e`.
+- `audit_w616_a13.py --review`, `visual-review-evidence`:
+  `949796c1d32d17e024557be2095a5e32f26dd4c0228b3b89f94761fa4818ae26`.

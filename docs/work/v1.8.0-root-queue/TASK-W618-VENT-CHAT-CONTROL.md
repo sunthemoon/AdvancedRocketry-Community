@@ -1,6 +1,6 @@
 # W618 — Isolate chat interference in the vent feedback
 
-Version: v1.8.0. Root: Codex. Status: two controls prepared; W616 frame review required before launch.
+Version: v1.8.0. Root: Codex. Status: two native comparisons reviewed on W616.
 
 [W617](TASK-W617-VENT-HAND-REVIEW.md) found overlapping test
 messages in both 1280 × 720 scale-3 vent refusal frames. Use
@@ -56,3 +56,29 @@ Directory: `D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes/w618-vent-chat-contr
 Keep both launches behind the completed W616 frame review.
 Check the hand, HUD text and remaining items in the native
 frames before reaching a conclusion on the chat overlap.
+
+## Native results on December 29
+
+Using W616 `093964a89`, no JEI and an RTX 3070 Laptop GPU,
+`run_w618_a13.py --run` completed both controls. The reader
+checked all 32 requests and the two process exits per case.
+Ten selected F2 images include the profile and suit in
+addition to the three measured clicks in each language.
+Setup chat is still visible before the controls.
+
+At 1280 × 720 and scale 3 both languages show the shared
+room in standby with zero oxygen and energy, then 1,000
+after one canister. The full vent refuses a whole canister
+at 4,000. The closing parenthesis is close to the held
+canister in English but readable. The Chinese line has more
+space. Both final readings remain at 4,000 with one full
+canister left. No test chat crosses the three measured
+lines. This isolates the overlap in W617 without requiring
+a vent code change. It does not test general gameplay chat
+or replace C6 captures. No world transferred. Last release:
+04:17:40.777 Taipei.
+
+- `audit_w618_a13.py --case 1`: `bc2744b2e90e8ac6bfd07c8820c81bd1dfe89b722c3c34d60af47208757ee986`.
+- `audit_w618_a13.py --case 4`: `3a0fdc883e3fe41117138096967886a86687db8658041d3b0397a4991bafa5b2`.
+- `audit_w618_a13.py --review`, `visual-review-evidence`:
+  `e5442eecbfc5ee482d70dd9b1f882a72cd272e342182f14f7209a874f3fb4c02`.
