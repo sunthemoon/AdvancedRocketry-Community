@@ -322,9 +322,12 @@ in the linked task evidence, not additional owner-packet items.
   verify 132 fixed requests and 69 native task frames. Long
   costs expand on hover, the Chinese Laser Etcher uses localized
   units and the English warp actions show complete first words.
-  The receiver notice still overlaps headings or background UI.
+  The W612 receiver notice still overlaps headings or background UI.
   [W613](../work/v1.8.0-root-queue/TASK-W613-TERMINAL-NOTICE.md)
-  addresses that issue on a separate branch. Integration is open.
+  verifies 6,869 unit tests, two DataGen passes, 1,888 GameTests
+  and [five native controls](../work/v1.8.0-root-queue/records/W601.md#r1367-review-the-satellite-terminal-status-on-w613).
+  The mirrored status stays off the titles, hotbar and JEI
+  buttons. Full I08 acceptance and integration remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -463,8 +466,9 @@ in the linked task evidence, not additional owner-packet items.
   snapshot refusal and cleanup error are retained. A matched
   private cut passes with 24 cobblestone and intact lower tin.
   Neither nearby shaft is a confirmed landing. The
-  [two controlled drops](../work/v1.8.0-root-queue/records/W601.md#r1360-isolate-the-two-deep-mine-521-pickup-positions)
-  have offline checks only. There is no export or r17 queue.
+  [guarded controls](../work/v1.8.0-root-queue/records/W601.md#r1365-verify-the-guarded-natural-mine-521-cut-without-movement)
+  verify one movement per supported shaft and a separate
+  natural pickup without movement. There is no export or r17 queue.
   The 16 later J14 sessions are scheduled
   but unbound. They need a complete new parent and restart.
   See
