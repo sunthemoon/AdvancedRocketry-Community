@@ -1,6 +1,7 @@
 package io.github.sunthemoon.advancedrocketrycommunity.client;
 
 import io.github.sunthemoon.advancedrocketrycommunity.ModIdentity;
+import io.github.sunthemoon.advancedrocketrycommunity.client.equipment.SuitWorkstationScreen;
 import io.github.sunthemoon.advancedrocketrycommunity.client.station.StationControllerScreen;
 import io.github.sunthemoon.advancedrocketrycommunity.satellite.mission.SatelliteOperationCode;
 import java.util.Optional;
@@ -68,6 +69,10 @@ public final class ScreenActionMessages {
         return Component.translatable(status.translationKey()).equals(message);
     }
 
+    static boolean missingModule(Component message) {
+        return Component.translatable("message.advancedrocketrycommunity.suit.missing_module").equals(message);
+    }
+
     @SubscribeEvent
     public static void render(ScreenEvent.Render.Post event) {
         Screen screen = event.getScreen();
@@ -75,13 +80,21 @@ public final class ScreenActionMessages {
         if (message == null || screen.width < 32 || screen.height < 32) { return; }
         var graphics = event.getGuiGraphics();
         var font = Minecraft.getInstance().font;
-        ScreenNoticeLayout.Bounds bounds = noticeBounds(screen, message).orElse(null);
+        ScreenNoticeLayout.Bounds bounds;
+        int background = 0xF0101820;
+        if (screen instanceof SuitWorkstationScreen workstation && missingModule(message)) {
+            bounds = ScreenNoticeLayout.forWorkstation(screen.width, screen.height,
+                    workstation.getGuiTop(), workstation.getYSize());
+            background = 0xFF101820;
+        } else {
+            bounds = noticeBounds(screen, message).orElse(null);
+        }
         if (bounds == null) { return; }
         int x = bounds.x(), y = bounds.y();
         graphics.pose().pushPose();
         try {
             graphics.pose().translate(0, 0, 400);
-            graphics.fill(x, y, x + bounds.width(), y + bounds.height(), 0xF0101820);
+            graphics.fill(x, y, x + bounds.width(), y + bounds.height(), background);
             graphics.renderOutline(x, y, bounds.width(), bounds.height(), 0xFFFFC857);
             TEXT.clear();
             TEXT.centered(graphics, font, message, x + 4, y + 4, bounds.width() - 8, 0xFFFFE5AE);

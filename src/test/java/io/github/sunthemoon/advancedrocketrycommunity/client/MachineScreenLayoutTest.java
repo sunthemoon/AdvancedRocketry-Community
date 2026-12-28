@@ -11,6 +11,7 @@ import io.github.sunthemoon.advancedrocketrycommunity.testsupport.MinecraftBoots
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.SimpleContainer;
 import net.minecraft.world.inventory.Slot;
@@ -147,6 +148,46 @@ class MachineScreenLayoutTest {
             var notice = ScreenNoticeLayout.forContainer(w, h, (w - 176) / 2, top, 176, SuitWorkstationScreen.PANEL_HEIGHT);
             assertTrue(notice.y() + notice.height() <= top || notice.y() >= top + SuitWorkstationScreen.PANEL_HEIGHT);
             for (String text : java.util.List.of(english, chinese)) {
+                assertFalse(text.isBlank());
+                assertTrue(width(text) <= notice.width() - 8, text);
+            }
+        }
+    }
+
+    @Test void onlyTheUnmodifiedEmptyModuleNoticeUsesWorkstationPlacement() {
+        String key = "message.advancedrocketrycommunity.suit.missing_module";
+        assertTrue(ScreenActionMessages.missingModule(Component.translatable(key).copy()));
+        assertFalse(ScreenActionMessages.missingModule(Component.literal(key)));
+        assertFalse(ScreenActionMessages.missingModule(Component.translatable(key).append(" detail")));
+        assertFalse(ScreenActionMessages.missingModule(Component.translatable("screen.advancedrocketrycommunity.suit.install")));
+    }
+
+    @Test void workstationNoticeLeavesThePanelAndSurvivalHudClear() {
+        int panel = SuitWorkstationScreen.PANEL_HEIGHT;
+        for (int h = 240; h <= 540; h++) {
+            int top = (h - panel) / 2;
+            var notice = ScreenNoticeLayout.forWorkstation(427, h, top, panel);
+            assertTrue(notice.y() >= 0 && notice.y() + notice.height() <= h - 52);
+            assertTrue(notice.y() + notice.height() <= top || notice.y() >= top + panel);
+            if (h - 68 - 8 >= top + panel) {
+                assertEquals(h - 68, notice.y() + notice.height() / 2);
+            } else if (top + panel + notice.height() <= h - 52) {
+                assertEquals(top + panel, notice.y());
+            } else {
+                assertEquals(0, notice.y());
+            }
+        }
+    }
+
+    @Test void workstationRefusalCoversTheActionBarTextAtBothWideProfiles() {
+        int panel = SuitWorkstationScreen.PANEL_HEIGHT;
+        for (int[] profile : new int[][]{{1280, 720, 2}, {1280, 720, 3}, {2560, 1440, 4}}) {
+            int w = (profile[0] + profile[2] - 1) / profile[2], h = profile[1] / profile[2];
+            var notice = ScreenNoticeLayout.forWorkstation(w, h, (h - panel) / 2, panel);
+            assertEquals(h == 240 ? 0 : 284, notice.y());
+            assertTrue(notice.x() >= 0 && notice.x() + notice.width() <= w);
+            for (boolean chinese : new boolean[]{false, true}) {
+                String text = V180EquipmentData.language(chinese).get("message.advancedrocketrycommunity.suit.missing_module");
                 assertFalse(text.isBlank());
                 assertTrue(width(text) <= notice.width() - 8, text);
             }

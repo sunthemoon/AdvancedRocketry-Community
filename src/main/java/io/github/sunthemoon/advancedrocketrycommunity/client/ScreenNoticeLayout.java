@@ -7,11 +7,18 @@ public final class ScreenNoticeLayout {
     private static final int HEIGHT = 17;
     private static final int GAP = 4;
     private static final int HUD_RESERVE = 52; // Hotbar, survival meters and armor.
+    private static final int ACTION_BAR_CENTER_FROM_BOTTOM = 68;
 
     private ScreenNoticeLayout() { }
 
     public static Bounds bottom(int width, int height) {
         return new Bounds(8, height - 24, width - 16, HEIGHT);
+    }
+
+    /** Cover the dim action-bar copy unless the workstation already covers it. */
+    static Bounds forWorkstation(int width, int height, int top, int panelHeight) {
+        int y = Math.max(top + panelHeight, height - ACTION_BAR_CENTER_FROM_BOTTOM - HEIGHT / 2);
+        return new Bounds(8, y + HEIGHT <= height - HUD_RESERVE ? y : 0, width - 16, HEIGHT);
     }
 
     /** Container slots remain clickable under a notice, so never put the notice over the panel. */
