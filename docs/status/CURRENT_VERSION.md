@@ -529,8 +529,11 @@ in the linked task evidence, not additional owner-packet items.
   [The new q619 comparison](../work/v1.8.0-root-queue/records/W601.md#r1394-bind-the-two-column-option-to-a-fresh-quarry-input)
   verified the join and all five suit markers. [The prefix
   through mine-521](../work/v1.8.0-root-queue/records/W601.md#r1398-verify-the-original-stock-and-empty-ground-through-mine-521)
-  has 1,084 verified fixed requests. The independent binding
-  checks admit no restart or successor yet.
+  and the mine-505 replay were verified. [The terminal](../work/v1.8.0-root-queue/records/W601.md#r1399-stop-q619-at-the-air-check-for-the-vertical-aluminum-ore)
+  records 1,111 passing requests. The vertical aluminum
+  click at mine-535 missed the air predicate before the
+  stock check. The cleanup error remains recorded. No
+  restart or successor is admitted.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
