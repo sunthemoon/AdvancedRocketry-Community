@@ -342,6 +342,10 @@ in the linked task evidence, not additional owner-packet items.
   and Simplified Chinese at 1280×720, GUI scales 2 and 3. These
   56 frames do not change the C6 verdict or cover the suit
   workstation.
+  [W616](../work/v1.8.0-root-queue/TASK-W616-WORKSTATION-INSTALL-FEEDBACK.md)
+  isolates the empty module install refusal for comparison
+  on the W614 stack. The A13 workstation and vent checks
+  remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -497,9 +501,9 @@ in the linked task evidence, not additional owner-packet items.
   cobblestone. One nearby entity matched; its origin is
   unknown. The cleanup error remains recorded. There is no
   restart snapshot.
-  The [reach model](../work/v1.8.0-root-queue/records/W601.md#r1376-check-the-mine-427-reach-and-prepare-an-isolated-pickup)
-  leaves a 0.038-block gap even at the stone. The west
-  control is prepared, not a verified pickup.
+  [The two private controls](../work/v1.8.0-root-queue/records/W601.md#r1377-verify-one-west-pickup-and-prepare-the-original-dig)
+  each verified 63 cobblestone. Only the controlled west
+  drop required a move. The natural cut did not.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. Neither the q615 nor the q616 binder is usable.
   See
