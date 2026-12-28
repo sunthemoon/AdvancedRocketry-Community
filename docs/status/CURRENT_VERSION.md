@@ -291,8 +291,11 @@ in the linked task evidence, not additional owner-packet items.
   integration and complete I08 acceptance remain open.
   [R1345](../work/v1.8.0-root-queue/records/W601.md#r1345-admit-the-remaining-full-i08-production-cases-on-w610)
   admits the 17 unexecuted full S47–S63 production cases on that
-  JAR. All original fixed requests match. Native execution and
-  visual review of these full cases remain open.
+  JAR. All original fixed requests match. The separate
+  [R1346](../work/v1.8.0-root-queue/records/W601.md#r1346-guard-the-unexecuted-i08-production-dispatch)
+  dispatcher checks pass offline. The failed J14 parent cannot
+  provide its clean release. A verified time-only handoff, native
+  execution and visual review of these full cases remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -423,13 +426,14 @@ in the linked task evidence, not additional owner-packet items.
   passes with the supported-cell branch and independently replays
   the actual western pickup. The fresh `q614r1` comparison uses
   that verified change without altering the fixed parent or r17
-  requests. Its original fixture, join and 86 fixed requests up to
-  `mine-35` verify; the parent is still running. The last stopped
-  full run never reaches `mine-484` and supplies no export or r17
-  queue. The 16 later J14 sessions have a new dated schedule
-  with their original requests. Binding them and the r17 media
-  definition still requires the independently verified complete
-  parent and restart.
+  requests. Both shelf pickups are natural. The original 484,
+  505 and 506 stock checks pass without a recovery move.
+  The parent stops at `mine-521` after 1,071 of 1,703 fixed
+  requests. The target is air. Slot 18 has 23 rather than 24
+  cobblestone, and no item appears within three blocks. The
+  snapshot refusal and cleanup error are retained. There is no
+  export or r17 queue. The 16 later J14 sessions are scheduled
+  but unbound. They need a complete new parent and restart.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
@@ -451,7 +455,10 @@ in the linked task evidence, not additional owner-packet items.
   [R1341](../work/v1.8.0-root-queue/records/W601.md#r1341-renew-the-expired-slot-and-verify-the-north-edge-pickup)
   [R1342](../work/v1.8.0-root-queue/records/W601.md#r1342-verify-the-supported-western-cell-on-the-original-dig)
   [R1343](../work/v1.8.0-root-queue/records/W601.md#r1343-bind-the-verified-western-pickup-into-the-original-full-comparison)
-  and [R1344](../work/v1.8.0-root-queue/records/W601.md#r1344-renew-the-successor-calendar-without-binding-a-world).
+  [R1344](../work/v1.8.0-root-queue/records/W601.md#r1344-renew-the-successor-calendar-without-binding-a-world),
+  [R1347](../work/v1.8.0-root-queue/records/W601.md#r1347-verify-the-original-shelf-and-vertical-tin-in-q614r1)
+  [R1348](../work/v1.8.0-root-queue/records/W601.md#r1348-pass-the-original-484-and-505-stock-checks-in-the-same-quarry)
+  and [R1349](../work/v1.8.0-root-queue/records/W601.md#r1349-preserve-the-original-mine-521-stock-stop).
 
   Earlier intermittent [menu](../work/v1.8.0-root-queue/records/W601.md#r1141-compare-the-two-native-mine-54-outcomes-and-qualify-observation),
   [foreground](../work/v1.8.0-root-queue/records/W601.md#r1152-seal-the-new-c6-stop-at-the-mine-149-input-guard)
