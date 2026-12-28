@@ -1,6 +1,6 @@
 # W615 — Compare the invalid-components banner with the original A13 controls
 
-Version: v1.8.0. Root: Codex. Status: offline inputs verified.
+Version: v1.8.0. Root: Codex. Status: original controls reviewed; status hover in progress.
 
 [W599](records/W599.md) found that the satellite mission
 terminal's refusal banner covers the hotbar at windowed GUI
@@ -74,13 +74,82 @@ runtime checks. No J14 settings check changed.
   settings and refusal. Seal:
   `937c0146f19223c4a8214d7a43ee31fa6067b283a91061b4ef39aad1636e4fb3`.
 
-The only native order is R1, R4, R0, R3. After the q616
-controller exits and its final session is independently
-verified, `run_w615_a13.py --run CASE PRIOR_SEAL DISPATCH_PROOF`
-can start one control in the original test window (before
-06:30 Taipei on December 29). The first prior seal is the
-independent q616 terminal review, never a live prefix.
-Subsequent controls require the immediately preceding control
-terminal and a 90-second interval. Once the later J14
-sequence starts, this desktop order is no longer available.
-No W615 native capture or visual judgment is claimed.
+The original native order is R1, R4, R0, R3. The first
+time receipt is the independent q616 terminal seal. Later
+controls require the preceding terminal and a 90-second
+interval. No world transfers.
+
+## Image review protocol
+
+Each control must supply seven specific F2 frames: the final
+display identity, the open terminal, the energy hover, the
+loaded components, the built package, the refusal and the
+refusal hover. `audit_w615_a13.py` checks the exact action
+names, client resolution, native screenshot source, raw
+hashes, GPU log and corresponding server responses before
+binding the observations to the terminal seal.
+
+`test_w615_review.py` passed seven new reader tests. The
+archived inputs exercise the reader only. There were 28
+distinct target frames across the four controls, not 28
+new observations in those tests. Byte changes, non-native sources, swapped
+or missing frames and disconnected notes are rejected.
+The reader test seal is
+`8b5284f6685650b746134f1c66ef050b2a6ebc55f3f52837e5adef3fc4fb0196`.
+
+## Original controls on W614
+
+`run_w615_a13.py` and `audit_w615_a13.py --review` verified
+all 24 authored groups, 72 fixed requests and 28 task frames
+on the RTX 3070 Laptop GPU. All four sessions closed cleanly.
+The successful action left 9,000 FE and one package. The
+subsequent refusal reported result 18 and retained both.
+
+| Profile | Language | GUI | Terminal |
+|---|---|---:|---|
+| R1 | en_us | 3 | `136aaa91298e9ed27e41a90850271d571d16c9a05fd64b3bb1b773d2fd7a58db` |
+| R4 | zh_cn | 3 | `59b182dbbbdeab34bc6308da7ec2c10e39549053b46bd33c2673f3bb9d7d1e70` |
+| R0 | en_us | 2 | `9ff7f3bc2013e0331c87823b1e275367eb120885655a7c1c945b71d79a29f11c` |
+| R3 | zh_cn | 2 | `f8176bb74df74b55ad96df9122661fed4dd8fdd916a7fc70cf176af6d66a20e9` |
+
+In both languages at scale 3, the red inline reason is
+shortened and retains `[INVALID_COMPONENTS]`. There is no
+second strip. The headings, six actions and all nine hotbar
+cells remain visible. At scale 2 a separate strip above
+the panel lists all four components. These are visual
+observations, not click tests. They do not change W599's
+finding on C6.
+
+The four input findings in `visual-review-evidence` refer
+to one issue across the four profiles: the original S04
+move is above the status. The energy hover works, but the
+S04 screenshots cannot establish full-text status hover.
+Review seal: `d269db76cc15a3f0cca53043112c46728ca0fdb72a9c9363f5ec21b9ec45091b`.
+
+## Additional status hover
+
+Use `w615-a13-status` with fresh copies only. The panel
+height is 234 GUI units. The status begins at 94 from the
+top of the panel. Preserve X and aim four units below that
+edge. Only the last pointer Y changes, from 231 to 303 at
+scale 3 and from 274 to 322 at scale 2. The preparer
+compares every other field against the original W615
+inputs and recomputes the staging plan. This experiment
+does not replace an original frame or rerun its judgment.
+
+- `prepare_w615_status.py --prepare`: 580 command checks;
+  admission `2664eae8dc0c859d66a2f897c98bb464aad819ea7baa149a8659bfc02a7d7ae0`,
+  offline seal `17e2d716308c56845e061c821bef18b2cfbf683c4a624b806af4eb16410ec03b`.
+- `test_w615_status.py --seal`: 20 tests,
+  `41f5dec404e0297e993dfe3c11879be90209948398327e993928a9405fda33fc`.
+- `test_w615_status_dispatch.py`: 14 tests,
+  `d8c17c4a2f0e7929295bc07dcb38f517e88b0d7c154ca2af2ada354f4c43eab1`.
+- `test_w615_status_review.py`: eight reader tests,
+  `bc03f6b9ac5aa4887a35960ef05f2393c3c8bd8226e1bac1387bb90fc0734d54`.
+
+Run only the missing status probes with
+`run_w615_status.py --run CASE PREVIOUS_SEAL DISPATCH_SEAL`.
+Use the original review for R1's time receipt, then require
+each immediate predecessor in R1, R4, R0, R3 order. Check
+events, native directories, owner exit and the 90-second
+interval. Keep both input series separate.

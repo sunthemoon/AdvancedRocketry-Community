@@ -337,10 +337,10 @@ in the linked task evidence, not additional owner-packet items.
   warnings are retained; this is not performance acceptance.
   There is no visual verdict for this combined JAR.
   [W615](../work/v1.8.0-root-queue/TASK-W615-SATELLITE-INVALID-CONTROL.md)
-  prepares four no-JEI A13 comparisons for the combined JAR.
-  The original result-18 refusal differs from W613's result
-  16. Offline checks cover the actual four profiles and the
-  controller; all four visual observations remain open.
+  confirmed result 18 and an unobstructed terminal hotbar
+  in four no-JEI A13 profiles on W614. The original pointer
+  misses the status in all four. The full-text hover is a
+  separate open check.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
@@ -490,12 +490,17 @@ in the linked task evidence, not additional owner-packet items.
   The [private suit check](../work/v1.8.0-root-queue/records/W601.md#r1371-verify-helmet-restoration-before-mining)
   verifies 13 requests and all five new readbacks. It does not
   attempt the dig.
-  The [q616 parent](../work/v1.8.0-root-queue/records/W601.md#r1374-verify-the-original-mine-222-stock-in-q616)
-  passed the unchanged mine-222 stock and verified 556 fixed
-  requests through the mine-268 pickup. A complete parent
-  and r17 remain unverified.
+  The [q616 parent](../work/v1.8.0-root-queue/records/W601.md#r1375-stop-q616-at-mine-427-without-a-restart)
+  confirmed the original mine-222 stock, then stopped at
+  mine-427 after 879 fixed requests. Slot 16 lacked one
+  cobblestone. One nearby entity matched; its origin is
+  unknown. The cleanup error remains recorded. There is no
+  restart snapshot.
+  The [reach model](../work/v1.8.0-root-queue/records/W601.md#r1376-check-the-mine-427-reach-and-prepare-an-isolated-pickup)
+  leaves a 0.038-block gap even at the stone. The west
+  control is prepared, not a verified pickup.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
-  remain unbound. The q615-only binder is unusable.
+  remain unbound. Neither the q615 nor the q616 binder is usable.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
