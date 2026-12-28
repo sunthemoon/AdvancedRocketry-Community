@@ -1,0 +1,60 @@
+{
+  "schema_version": 2,
+  "batch_id": "v1.8.0-w605-classic-advancement-art",
+  "target_version": "v1.8.0",
+  "license": "MIT",
+  "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+  "declaration": "Original Classic Progress backdrop. No prior image was an authoring input.",
+  "origin": {
+    "agent": "gemini-4-carbon-low",
+    "conversation_id": "773bd8e1-213a-4153-8190-284167fbd5ec",
+    "brief_sha256": "5caad2cf7b7a930cf9eeb2b12df910a34608f6d5e7b2a687f02c16563ce937df",
+    "raw_art_result_sha256": "254105984d379e82f079e63ab88b22870bf1917b98f7d35a6be7eb41a6d60ef2",
+    "pixel_screen_report_sha256": "8ee84aab77a669e815e0e666bec60746aad49b2e50c7fbedad3aa1787e85cb96",
+    "draft_evidence_manifest_sha256": "62fca0a3e4931c7fdf7827c282b1c1c93e86f30147dc075facbf6bd09f896dfe"
+  },
+  "review": {
+    "status": "PENDING_HUMAN_REVIEW"
+  },
+  "entries": [
+    {
+      "target_path": "src/generated/v1.8/resources/assets/advancedrocketrycommunity/textures/gui/advancements/backgrounds/classic_progress.png",
+      "target_sha256": "3c6d410e628e6deb60a440d0cd6c7930b4dd98d93dfd8eedc5f3a70063aa2ad6",
+      "status": "NEW",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w605-classic-advancement-art",
+      "source_commit": "fa10cad086452970d2e81c17061201cddfcbed73",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/datagen/V180ClassicProgressArt.java",
+      "source_sha256": "ab294174311f700df6960bcd0adb5c88fbc1d6b5e306dcf8c013468eeab5c0a3",
+      "authoring_commit": "fa10cad086452970d2e81c17061201cddfcbed73",
+      "base_commit": "d6bb4e7e9a699504d87a62e1129e956877c80398",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "assets/advancedrocketrycommunity/textures/gui/advancements/backgrounds/classic_progress.png",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180ClassicProgressArt",
+      "transformation": [
+        "Encode the original indexed tile as a 16 by 16 opaque PNG, preserving every RGBA pixel."
+      ],
+      "pixel_sha256": "a26d5f4480fca8e6d9fa0df5b37d2f7bd8703573ad863d7bfafe49b4a1ab798e"
+    },
+    {
+      "target_path": "src/generated/v1.8/resources/data/advancedrocketrycommunity/advancements/classic/root.json",
+      "target_sha256": "704dd883b2805c19a0e49a2e60714b8e34cbccdc0f3755b8d0a862a4b976fd9d",
+      "status": "GENERATED",
+      "source_repository": "https://github.com/sunthemoon/AdvancedRocketry-Community",
+      "source_branch": "codex/v1.8.0-w605-classic-advancement-art",
+      "source_commit": "fa10cad086452970d2e81c17061201cddfcbed73",
+      "source_path": "src/main/java/io/github/sunthemoon/advancedrocketrycommunity/progression/classic/ClassicInventoryAdvancements.java",
+      "source_sha256": "ec70dae1a5b7b6a47af0dba614b62857ca3ba6daea135de143660335d608204b",
+      "authoring_commit": "fa10cad086452970d2e81c17061201cddfcbed73",
+      "base_commit": "d6bb4e7e9a699504d87a62e1129e956877c80398",
+      "license": "MIT",
+      "copyright_notice": "Copyright (c) 2026 Advanced Rocketry: Community Edition contributors",
+      "jar_path": "data/advancedrocketrycommunity/advancements/classic/root.json",
+      "generator_class": "io.github.sunthemoon.advancedrocketrycommunity.datagen.V180ClassicAdvancementData",
+      "transformation": [
+        "Point the root advancement display at the project-owned background; all other bytes are unchanged."
+      ]
+    }
+  ]
+}

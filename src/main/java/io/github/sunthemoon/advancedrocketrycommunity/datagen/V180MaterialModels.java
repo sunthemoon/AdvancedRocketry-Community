@@ -18,8 +18,8 @@ import net.minecraftforge.common.data.ExistingFileHelper;
 
 /**
  * v1.8 block states and models for the material set and the small plate press (ADR-063). Shared template models
- * carry tint index 0, which the client colour handlers fill with each material's colour; ore models keep the vanilla
- * stone or deepslate texture as an untinted base (referenced by resource location, never copied).
+ * carry tint index 0, which the client colour handlers fill with each material's colour. Ore models pair that
+ * tinted overlay with an untinted, project-owned rock texture.
  */
 public final class V180MaterialModels extends BlockStateProvider {
     private static final ExistingFileHelper.ResourceType TEXTURE =
@@ -36,6 +36,9 @@ public final class V180MaterialModels extends BlockStateProvider {
     protected void registerStatesAndModels() {
         // The textures come from V180MaterialArt in the same run.
         for (String texture : V180MaterialArt.textures().keySet()) {
+            existingFiles.trackGenerated(modLoc(texture), TEXTURE);
+        }
+        for (String texture : V180OreBaseArt.textures().keySet()) {
             existingFiles.trackGenerated(modLoc(texture), TEXTURE);
         }
         BlockModelBuilder tintedCube = models().getBuilder("block/material/tinted_cube_all")
@@ -62,12 +65,10 @@ public final class V180MaterialModels extends BlockStateProvider {
                 .texture("all", modLoc("block/material/storage"));
         ModelFile coil = models().getBuilder("block/material/coil").parent(tintedColumn)
                 .texture("side", modLoc("block/material/coil_side")).texture("end", modLoc("block/material/coil_top"));
-        ModelFile stoneOre = ore(tintedOre, "block/material/stone_ore", "block/stone", "block/material/ore_overlay");
-        ModelFile deepslateOre = ore(tintedOre, "block/material/deepslate_ore", "block/deepslate",
-                "block/material/ore_overlay");
-        ModelFile stoneCrystalOre = ore(tintedOre, "block/material/stone_crystal_ore", "block/stone",
-                "block/material/crystal_ore_overlay");
-        ModelFile deepslateCrystalOre = ore(tintedOre, "block/material/deepslate_crystal_ore", "block/deepslate",
+        ModelFile stoneOre = ore(tintedOre, "block/material/stone_ore", "block/material/ore_overlay");
+        ModelFile deepslateOre = ore(tintedOre, "block/material/deepslate_ore", "block/material/ore_overlay");
+        ModelFile stoneCrystalOre = ore(tintedOre, "block/material/stone_crystal_ore", "block/material/crystal_ore_overlay");
+        ModelFile deepslateCrystalOre = ore(tintedOre, "block/material/deepslate_crystal_ore",
                 "block/material/crystal_ore_overlay");
 
         for (Entry entry : MaterialCatalog.entries()) {
@@ -97,8 +98,8 @@ public final class V180MaterialModels extends BlockStateProvider {
         V180ExoplanetModels.register(this, existingFiles);
     }
 
-    private ModelFile ore(ModelFile template, String name, String base, String overlay) {
+    private ModelFile ore(ModelFile template, String name, String overlay) {
         return models().getBuilder(name).parent(template)
-                .texture("base", mcLoc(base)).texture("overlay", modLoc(overlay));
+                .texture("base", modLoc(name + "_base")).texture("overlay", modLoc(overlay));
     }
 }

@@ -34,6 +34,7 @@ public final class BootstrapDataGenerators {
         generator.addProvider(event.includeClient(), new V180MotorModelData(output));
         generator.addProvider(event.includeClient(), new V180FuelTankModelData(output));
         generator.addProvider(event.includeClient(), new V180ItemIconModelProvider(output, existingFiles));
+        generator.addProvider(event.includeClient(), new V180SpaceflightItemArt(output));
         generator.addProvider(event.includeClient(), new V180MaterialArt(output));
         generator.addProvider(event.includeClient() || event.includeServer(),
                 new V180LifeSupportData(output, event.includeClient(), event.includeServer()));
@@ -79,6 +80,7 @@ public final class BootstrapDataGenerators {
                 blockTags.contentsGetter(), existingFiles));
         generator.addProvider(event.includeServer(), new V180MaterialRecipes(output));
         generator.addProvider(event.includeServer(), new V180ClassicAdvancementData(output));
+        generator.addProvider(event.includeClient(), new V180ClassicProgressArt(output));
         generator.addProvider(event.includeServer(), new V180ClassicMilestoneAdvancementData(output));
         generator.addProvider(event.includeClient() || event.includeServer(),
                 new V180AtmosphereAnalyzerData(output, event.includeClient(), event.includeServer()));

@@ -15,7 +15,7 @@
   },
   "display": {
     "announce_to_chat": false,
-    "background": "minecraft:textures/gui/advancements/backgrounds/stone.png",
+    "background": "advancedrocketrycommunity:textures/gui/advancements/backgrounds/classic_progress.png",
     "description": {
       "translate": "advancement.advancedrocketrycommunity.classic.root.description"
     },
