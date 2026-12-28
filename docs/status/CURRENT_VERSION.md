@@ -262,7 +262,7 @@ in the linked task evidence, not additional owner-packet items.
   passes 15 authored groups and 26 requests, with the genuine
   JEI recipe confirmed in the native capture. The K13 scale-2
   Precision Assembler long-text layout fails: the title overflows
-  and resource labels overlap. S47–S63 remain offline only. See
+  and resource labels overlap. See
   [R1277](../work/v1.8.0-root-queue/records/W601.md#r1277-verify-the-native-s46-result-and-retain-the-long-text-defect).
   [W608](../work/v1.8.0-root-queue/TASK-W608-PRECISION-ASSEMBLER-LONG-TEXT.md)
   bounds those labels and restores the full text on hover on a
@@ -290,12 +290,18 @@ in the linked task evidence, not additional owner-packet items.
   English and Chinese fit without a redundant tooltip. W610
   integration and complete I08 acceptance remain open.
   [R1345](../work/v1.8.0-root-queue/records/W601.md#r1345-admit-the-remaining-full-i08-production-cases-on-w610)
-  admits the 17 unexecuted full S47–S63 production cases on that
+  admits the 17 full S47–S63 production cases on that
   JAR. All original fixed requests match. The separate
   [R1346](../work/v1.8.0-root-queue/records/W601.md#r1346-guard-the-unexecuted-i08-production-dispatch)
-  dispatcher checks pass offline. The failed J14 parent cannot
-  provide its clean release. A verified time-only handoff, native
-  execution and visual review of these full cases remain open.
+  dispatcher checks pass offline. [R1352–R1353](../work/v1.8.0-root-queue/records/W601.md#r1352-run-the-original-w610-production-route-for-s47)
+  verify a clean time-only handoff and correct the S48 pre-Java
+  refusal by checking the new private S8 copy separately.
+  [R1354](../work/v1.8.0-root-queue/records/W601.md#r1354-pass-s48-and-review-the-first-two-full-production-captures)
+  verifies S47–S48, 52 fixed requests and 14 reviewed task frames.
+  Partial English warp button captions remain visible on W610.
+  The W517 fitted buttons are on a separate branch. Three client
+  conflicts require resolution for combined verification.
+  S49–S63 remain in the serial production queue.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
