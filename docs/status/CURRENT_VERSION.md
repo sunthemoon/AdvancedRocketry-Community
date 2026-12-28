@@ -347,7 +347,9 @@ in the linked task evidence, not additional owner-packet items.
   DataGen runs, 1,889 GameTests and six reviewed sessions.
   Four show a repeated empty-module message. The client
   change in [W619](../work/v1.8.0-root-queue/TASK-W619-WORKSTATION-NOTICE.md)
-  at `cf1375d85` needs hosted and native verification.
+  at `cf1375d85` has 6,879 verified unit tests, two clean
+  DataGen runs and the same 1,889 GameTests. The six native
+  comparisons await the release of the q619 desktop.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.
