@@ -74,3 +74,30 @@ contains the following independent receipts:
 - JAR: `e2d207e3d111cc2d424470f68fdb675524e928b91b55b05e0c6c6387e536c707`.
 - Build seal: `38738583030755422133ab78d9871b840c412d289d4265903ff3c35d0416dc94`.
 - GameTest runtime seal: `816985c018f89cc11c32319a1070b299197b9d05c0046d94316a79f14c0cdf46`.
+- Union seal: `4ffe4272c3bc60686dfb1940d8ec8316ba0904b422727bbee4b96cbbcc715cb5`.
+
+All six jobs pass. Independent comparison of all four raw Forge
+shards, the single runtime, the union copy and the W611 roster
+verifies 1,888 tests in 826 batches. No test moved or vanished.
+
+## Combined visual controls
+
+`D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes/w612-combined-view`
+is a separate workspace for the new W612 JAR. The five inputs
+come from the S47 and S50 scale-three K13 profiles, S51 at scale
+four, and S52 and S55 with the default English and Chinese text.
+The scenario adds cost and Quote button hovers. It also samples
+the assembler header, energy and progress, and opens JEI via
+the progress bar on the three profiles with prior click geometry.
+These controls do not count toward W610 production totals.
+
+The offline command model checks the candidate and all 132 fixed
+requests. Removing the inserted view actions leaves the original
+requests, commands, waits and stock checks byte for byte. The
+five sessions require 69 task frames. All 16 offline controls pass.
+The first new session needs the complete W610 receipts and a free
+desktop after the last operator exits and its cooldown ends.
+
+- Admission: `b9f5f4d1d7da2301464e1086ef912d7ee779fefd4f09d6234c8391e019902f54`.
+- Offline receipt: `c46b1da4caed0d36116f1c39b8af9e4b8053def4fbeccb26489905f2f63fb72b`.
+- Qualification: `6817772684cd17cd7b81fc75bef2c59d5ad924090dabe87fbc7db0592095ebee`.

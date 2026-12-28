@@ -301,9 +301,10 @@ in the linked task evidence, not additional owner-packet items.
   verify S47–S51.
   [R1356](../work/v1.8.0-root-queue/records/W601.md#r1356-verify-the-two-resized-english-sessions-and-retain-the-s54-interruption)
   and [R1357](../work/v1.8.0-root-queue/records/W601.md#r1357-verify-s54-from-the-original-inputs-after-the-interruption)
-  extend coverage through S54, including the independent S54
-  after external interference. There are 211 fixed requests
-  and 56 reviewed task frames. S55–S63 are in the serial queue.
+  cover the independent S54 after external interference.
+  [R1358](../work/v1.8.0-root-queue/records/W601.md#r1358-complete-the-resized-chinese-production-cases)
+  extends coverage through S57: 292 fixed requests and 77
+  reviewed task frames. S58–S63 are the fullscreen cases.
   The English warp captions are partial. The S50 receiver banner
   crosses the hotbar and the Chinese Laser Etcher still says
   `ticks` on W610.
@@ -313,8 +314,9 @@ in the linked task evidence, not additional owner-packet items.
   both DataGen passes and all 1,888 GameTests.
   [W612](../work/v1.8.0-root-queue/TASK-W612-CLASSIC-JEI-COST.md)
   adds localized classic costs. All 6,865 hosted unit tests
-  and two DataGen checks pass. GameTest verification and the
-  combined real-GPU checks remain open.
+  and two DataGen checks pass, as do all 1,888 GameTests.
+  The five combined real-GPU controls pass offline validation.
+  Their native results and integration remain open.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
