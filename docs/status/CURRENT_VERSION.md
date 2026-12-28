@@ -347,7 +347,9 @@ in the linked task evidence, not additional owner-packet items.
   `093964a89`. Its 6,876 unit tests and two clean DataGen
   runs are verified. GameTests and native comparison remain
   open. [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md)
-  covers the stored C6 vent interactions separately.
+  found that test chat overlaps both scale-3 vent refusals.
+  [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
+  isolates the capture problem without changing C6.
 
   **J14 on C6.** The clean replay from the original fixture, with no
   observer, passes all eight scoped stock groups, including the
