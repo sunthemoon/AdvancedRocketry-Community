@@ -521,7 +521,10 @@ in the linked task evidence, not additional owner-packet items.
   passed 777 fixed requests and stopped at mine-376. Slot 16
   lacked one cobblestone. The observed item straddled two
   columns outside the previously verified landing band.
-  There is no export. The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
+  There is no export. [Separate controls](../work/v1.8.0-root-queue/records/W601.md#r1393-verify-a-drop-across-two-columns-and-the-original-mine-376-cut)
+  verified 14 in slot 16 both after a single step for a
+  grounded seam drop and after an unassisted original cut.
+  The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
   remain unbound. None of the q615–q617 binders is usable.
