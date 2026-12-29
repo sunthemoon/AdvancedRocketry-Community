@@ -629,6 +629,12 @@ in the linked task evidence, not additional owner-packet items.
   [The two ledge setups](../work/v1.8.0-root-queue/records/W601.md#r1462-verify-the-decimal-placement-before-checking-old-stock)
   stopped before a pickup attempt. Correcting Z verified
   the placement but not the prior inventory.
+  [The sampled Q drop](../work/v1.8.0-root-queue/records/W601.md#r1463-collect-a-single-controlled-drop-on-the-northern-tin-edge)
+  verified one northern ledge move and all 19 slots.
+  It cannot establish the earlier landing positions.
+  [The original dig](../work/v1.8.0-root-queue/records/W601.md#r1464-verify-the-original-mine-521-dig-with-the-new-ledge-check)
+  passed without a pickup move in a separate short.
+  Neither short supplies a continuation world.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
