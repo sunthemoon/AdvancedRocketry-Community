@@ -605,7 +605,12 @@ in the linked task evidence, not additional owner-packet items.
   kept both fixed wires. [The q625 entry](../work/v1.8.0-root-queue/records/W601.md#r1451-verify-q625-entry-and-require-the-matching-restart-source)
   verified the suit and mine-35. [The additional failure
   diagnostics](../work/v1.8.0-root-queue/records/W601.md#r1452-compare-failure-only-sampling-at-166-unobserved-sites)
-  are offline only. They do not change the running input.
+  are offline only. They were not applied to q625.
+  [The q625 terminal](../work/v1.8.0-root-queue/records/W601.md#r1454-close-q625-at-the-second-aluminum-cut)
+  matched 1,119 passing fixed requests through the
+  upper aluminum cut. The lower cut failed the air
+  check before stock. The pose matched; the cause is
+  open. There is no export, r17 or restart source.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
