@@ -673,6 +673,11 @@ in the linked task evidence, not additional owner-packet items.
   [The feedback comparison](../work/v1.8.0-root-queue/records/W601.md#r1476-verify-the-bounded-release-on-fifteen-cuts-and-isolate-the-mine-551-stock-failure) verified
   15 single-target breaks and failed at mine-551
   stock. The new 548 step was not needed.
+  [The isolated final pickup](../work/v1.8.0-root-queue/records/W601.md#r1477-verify-the-isolated-final-aluminum-stock-without-another-dig-in-the-prefix) verified
+  13 raw aluminum without moving. Neither optional
+  pickup movement is verified in a native fixture.
+  The correction to the m538c observer flag does
+  not change its stock failure.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
