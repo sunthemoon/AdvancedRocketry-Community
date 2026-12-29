@@ -670,6 +670,9 @@ in the linked task evidence, not additional owner-packet items.
   [The revised short](../work/v1.8.0-root-queue/records/W601.md#r1475-verify-the-mine-540-abort-on-the-original-aluminum-target) stopped with a
   recorded mine-540 abort on the expected target.
   The conditional pickup did not run.
+  [The feedback comparison](../work/v1.8.0-root-queue/records/W601.md#r1476-verify-the-bounded-release-on-fifteen-cuts-and-isolate-the-mine-551-stock-failure) verified
+  15 single-target breaks and failed at mine-551
+  stock. The new 548 step was not needed.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
