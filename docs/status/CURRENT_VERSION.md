@@ -591,7 +591,15 @@ in the linked task evidence, not additional owner-packet items.
   [completed the original dig](../work/v1.8.0-root-queue/records/W601.md#r1440-verify-the-original-mine-399-dig-in-a-fresh-session)
   without movement. The login timeout remains open.
   [The continuous comparison](../work/v1.8.0-root-queue/records/W601.md#r1441-prepare-the-continuous-quarry-with-a-guarded-southwest-pickup)
-  is prepared offline only. No r17 or successor ran.
+  [stopped at mine-376](../work/v1.8.0-root-queue/records/W601.md#r1444-close-q624-at-the-mine-376-x-boundary)
+  after 777 passing requests. The item crossed X = 31.
+  Slot 16 held 13/14 cobblestone. Neither mine-399 nor
+  r17 ran. The first X control failed offline because
+  the starting stance could already reach the item.
+  [The controlled X pickup](../work/v1.8.0-root-queue/records/W601.md#r1446-collect-a-player-drop-across-the-x-boundary)
+  and [the original cut](../work/v1.8.0-root-queue/records/W601.md#r1448-verify-the-original-cut-with-a-west-cell-pickup)
+  both reached 14. The latter used the earlier west
+  cell. Natural recovery at X = 31 remains unobserved.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
