@@ -583,8 +583,12 @@ in the linked task evidence, not additional owner-packet items.
   verified the suit sequence and both natural shelf
   pickups. It stopped at mine-399 after 823 fixed
   requests. Slot 16 held 35/36 cobblestone. No world
-  was exported. The southwest drop lacks a live
-  movement check. No r17 or successor ran.
+  was exported. [The southwest control](../work/v1.8.0-root-queue/records/W601.md#r1437-collect-one-controlled-drop-in-the-southwest-pocket)
+  collected one controlled drop. The separate original
+  dig did not run: [entry timed out](../work/v1.8.0-root-queue/records/W601.md#r1438-separate-the-prejoin-timeout-from-the-original-dig)
+  with the same missing login receipts as q622.
+  [The fresh input](../work/v1.8.0-root-queue/records/W601.md#r1439-check-a-fresh-copy-of-the-unplayed-mine-399-input)
+  is verified offline only. No r17 or successor ran.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
