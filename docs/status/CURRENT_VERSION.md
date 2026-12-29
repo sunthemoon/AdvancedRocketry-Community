@@ -667,6 +667,9 @@ in the linked task evidence, not additional owner-packet items.
   at the mine-548 stock check after six exact ore
   breaks and six stone or support follow-throughs.
   The missing stock component is unverified.
+  [The revised short](../work/v1.8.0-root-queue/records/W601.md#r1475-verify-the-mine-540-abort-on-the-original-aluminum-target) stopped with a
+  recorded mine-540 abort on the expected target.
+  The conditional pickup did not run.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
