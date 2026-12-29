@@ -654,8 +654,11 @@ in the linked task evidence, not additional owner-packet items.
   24 contract tests and seven transport tests offline.
   [The in-window check](../work/v1.8.0-root-queue/records/W601.md#r1471-qualify-the-q628-controller-and-deployed-reader-without-starting-a-session) confirmed both
   runtime sequences. The reader passed 22 tests and
-  the controller passed eight time cases. No desktop
-  time is reserved and the real session is outstanding.
+  the controller passed eight time cases.
+  [The q628 entry](../work/v1.8.0-root-queue/records/W601.md#r1472-verify-the-q628-entry-and-require-the-deployed-west-pickup-for-a-restart) matched identity,
+  the five suit markers and 86 fixed requests through
+  mine-35. The 46 restart binding checks did not
+  provide a continuation world.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
