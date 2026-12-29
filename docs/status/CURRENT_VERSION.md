@@ -659,6 +659,10 @@ in the linked task evidence, not additional owner-packet items.
   the five suit markers and 86 fixed requests through
   mine-35. The 46 restart binding checks did not
   provide a continuation world.
+  [The q628 terminal](../work/v1.8.0-root-queue/records/W601.md#r1473-verify-the-continuous-lower-aluminum-cut-and-close-q628-at-mine-538) verified 1,129
+  fixed requests including the two vertical aluminum cuts.
+  Mine-538 stopped at the air check. There is no export
+  or r17.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
