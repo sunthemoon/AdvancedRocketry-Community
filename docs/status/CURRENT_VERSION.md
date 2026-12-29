@@ -43,7 +43,7 @@ latest_local_regression: 9a6091e25 on 2026-12-03; clean build, 6766 unit tests, 
 ledger_planned_units: 0
 asset_review_items: 0
 required_gates_approved: none
-last_updated: 2026-12-29
+last_updated: 2026-12-30
 ```
 
 ## Current state
@@ -638,6 +638,9 @@ in the linked task evidence, not additional owner-packet items.
   [The q627 input](../work/v1.8.0-root-queue/records/W601.md#r1465-bind-the-ledge-control-to-the-unchanged-full-quarry-requests)
   retains both fixed sequences and the restart code.
   Its 22 contract tests and 18 reader tests are offline.
+  [The q627 entry](../work/v1.8.0-root-queue/records/W601.md#r1466-verify-the-q627-entry-and-the-deployed-ledge-reader)
+  confirmed all five suit checks and 86 requests through
+  mine-35. The 41 binding tests do not supply a world.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
