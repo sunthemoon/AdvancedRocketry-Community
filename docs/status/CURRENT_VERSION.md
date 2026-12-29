@@ -652,7 +652,10 @@ in the linked task evidence, not additional owner-packet items.
   reached 9/9. Neither proves a full session.
   [The q628 comparison](../work/v1.8.0-root-queue/records/W601.md#r1470-check-the-q628-stock-split-and-failure-capture-offline) passed
   24 contract tests and seven transport tests offline.
-  The early preflight did not start a session.
+  [The in-window check](../work/v1.8.0-root-queue/records/W601.md#r1471-qualify-the-q628-controller-and-deployed-reader-without-starting-a-session) confirmed both
+  runtime sequences. The reader passed 22 tests and
+  the controller passed eight time cases. No desktop
+  time is reserved and the real session is outstanding.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
