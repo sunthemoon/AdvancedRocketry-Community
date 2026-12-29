@@ -367,9 +367,9 @@ in the linked task evidence, not additional owner-packet items.
   The five console views show one tooltip each. The
   scale-4 first card is unobstructed before hover. The
   [right edge](../work/v1.8.0-root-queue/TASK-W622-ROLLING-TOOLTIP-EDGE.md)
-  correction at `89fb172c5` passed 53 focused tests.
-  Its hosted review, client comparison and integration
-  remain open.
+  correction at `89fb172c5` passed 53 focused and
+  6,886 hosted unit tests. The shard review, client
+  comparison and integration remain open.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.
@@ -570,7 +570,12 @@ in the linked task evidence, not additional owner-packet items.
   passed for a player drop. The [fresh natural cut](../work/v1.8.0-root-queue/records/W601.md#r1419-verify-the-original-cut-without-a-stance-change)
   passed without movement. A natural west pickup was
   not observed. [The new q622 input](../work/v1.8.0-root-queue/records/W601.md#r1421-qualify-the-upper-pickup-on-the-new-continuous-input)
-  passed offline verification only.
+  passed offline verification only. [The full attempt](../work/v1.8.0-root-queue/records/W601.md#r1428-separate-the-q622-login-timeout-from-the-upper-cut)
+  timed out before login. No mining or r17 ran. The
+  cause of the missing Forge login receipts is open. The
+  [entry-only comparison](../work/v1.8.0-root-queue/records/W601.md#r1430-verify-a-fresh-entry-without-running-the-quarry)
+  completed the original identity request. It did not
+  run any gameplay or supply a world.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)

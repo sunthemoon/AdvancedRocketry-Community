@@ -65,4 +65,26 @@ are not visual approval.
 
 - Evidence: `D:/GitHub/ARCE-Task-Evidence/root-queue/W622-rolling-tooltip-edge/focused-evidence`.
 - Seal: `ec509f6555359b95ef376cf40a55f2d43b6dee189a5a165da8d20185be93f18c`.
-- [Hosted run 52519377781](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/52519377781) and new client review are pending.
+
+## Hosted build
+
+[Run 52519377781](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/52519377781)
+built `89fb172c5` and passed 6,886 tests in 1,232
+suites with no skips, errors or failures. Both data
+generation checks were clean. `verify_w622_hosted.py --build`
+found changes only to the Rolling Machine screen and its
+generated switch table. The latter has the exact one-byte
+source line change from 209 to 229 and identical instructions.
+
+The first local reader expected the development name of
+the positioner method. The release build uses the Forge
+mapping `m_262814_`. The corrected reader checks the
+mapped call, its six-int descriptor and the new layout
+references in the packaged class with `javap`.
+`verify_w622_game_tests.py --runtime` verified the runtime
+identity separately. Neither step is a shard result.
+
+- Root: `D:/GitHub/ARCE-Task-Evidence/root-queue/W622-rolling-tooltip-edge-hosted-52519377781`.
+- JAR: `a18f7dc1c25119f929f385b5ffa8676f674dbc824be0b3a7e3b4e81e24505ee3`.
+- Build: `71b895639e84f451d981a2985ef2fe2ef15cfec9fe41c46acb8cab8eb7996b07`.
+- Runtime: `767e1981130d6b04d6b3baecad5eb9eeb0cdb6741172c2bda694d9bbcbb70094`.
