@@ -353,6 +353,10 @@ in the linked task evidence, not additional owner-packet items.
   W616 and W619 foreground masks confirm the same text.
   One instruction is visible in each W619 refusal, clear
   of the menu and hotbar. This is branch evidence only.
+  [W620](../work/v1.8.0-root-queue/TASK-W620-ROLLING-JEI-COST.md)
+  on W619 bounds the Rolling Machine cost at `157ddd412`.
+  All 25 focused checks passed. Hosted and native
+  comparisons are open.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.
@@ -543,12 +547,14 @@ in the linked task evidence, not additional owner-packet items.
   has 16 offline checks and a dispatch qualification.
   [The first controller](../work/v1.8.0-root-queue/records/W601.md#r1403-preserve-the-desktop-refusal-before-the-first-quarry-request)
   stopped at the desktop check. No Java process, game
-  queue or input resulted. Continuous confirmation still
-  requires an available foreground desktop.
+  queue or input resulted. Its interval has expired.
+  [The new comparison](../work/v1.8.0-root-queue/records/W601.md#r1407-verify-the-q621-join-and-reject-premature-successor-binding)
+  on q621 verified 86 fixed requests and all five suit
+  markers. The complete parent and restart remain open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
-  The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1369-prepare-the-unmounted-successors-for-the-new-quarry)
-  remain unbound. None of the q615–q617 binders is usable.
+  The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
+  remain unbound. Only a verified q621 chain is eligible.
   See
   [R1245–R1246](../work/v1.8.0-root-queue/records/W601.md#r1245-pass-mine-348-in-the-clean-continuous-c6-replay),
   [R1280–R1283](../work/v1.8.0-root-queue/records/W601.md#r1280-separate-q606s-mine-268-inventory-stop-from-its-successful-entry),
