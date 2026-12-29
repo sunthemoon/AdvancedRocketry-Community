@@ -8,6 +8,7 @@ import net.minecraft.network.chat.Component;
 /** Geometry and overflow policy shared by the recipe draw and hover handlers. */
 record RecipeCostCaption(int left, int top, int cardWidth, int bottomLimit) {
     static final RecipeCostCaption PRECISION = new RecipeCostCaption(5, 48, 190, 61);
+    static final RecipeCostCaption ROLLING = new RecipeCostCaption(5, 37, 146, 55);
 
     int width() {
         return cardWidth - 2 * left;
