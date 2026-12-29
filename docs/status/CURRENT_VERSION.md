@@ -361,9 +361,14 @@ in the linked task evidence, not additional owner-packet items.
   costs fit and K13 expands. The scale-4 upper cost
   already had a tooltip on entry. Console progress and
   the JEI shortcut overlap in four of the five profiles.
-  [W621](../work/v1.8.0-root-queue/TASK-W621-ROLLING-PROGRESS-TOOLTIP.md)
+  [W621](../work/v1.8.0-root-queue/TASK-W621-ROLLING-PROGRESS-TOOLTIP.md#five-profile-review)
   at `0c8b9e9e2` passed 51 focused and 6,884 hosted unit
-  tests. Shard review, native checks and integration remain open.
+  tests, two clean DataGen runs and 1,889 GameTests.
+  The five console views show one tooltip each. The
+  scale-4 first card is unobstructed before hover. The
+  [right edge](../work/v1.8.0-root-queue/TASK-W622-ROLLING-TOOLTIP-EDGE.md)
+  of the English K13 console tooltip at scale 4 and
+  integration remain open.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.

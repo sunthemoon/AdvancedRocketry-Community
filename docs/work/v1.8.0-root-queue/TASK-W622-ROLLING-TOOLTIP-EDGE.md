@@ -1,0 +1,37 @@
+# W622 — Rolling Machine tooltip viewport edge
+
+Version: v1.8.0. Root: Codex. Status: in progress.
+
+## Observation and scope
+
+[W621](TASK-W621-ROLLING-PROGRESS-TOOLTIP.md#five-profile-review)
+resolved the competing progress tooltips. In the English
+K13 progress frame at 1920 × 1080 and GUI scale 4,
+the last bright glyph pixel of the first line is at
+x=1911. The background continues to x=1919 with no
+vertical right border. The text remains legible.
+
+Use `D:/GitHub/arce-v180-w622` on
+`codex/v1.8.0-w622-rolling-tooltip-edge` from
+`0c8b9e9e2b8806a7d0af574fb3a41bed03eacf71`. This is
+separate from the C6 quarry input q622. Limit changes
+to `RollingMachineScreen.java` and `MachineScreenLayoutTest.java`.
+Root maintains the task, queue, handoff, status,
+implementation log and external test evidence.
+
+## Checks and exclusions
+
+Check the available width and tooltip position on both
+sides of the cursor, including the observed frame. Keep
+the complete progress value and optional recipe hint
+together. Check translation wrapping, ordinary short
+labels and all original click bounds. Verify a new build
+on the affected profile and a default control. Preserve
+all prior observations; do not replay W621.
+
+No change to recipes, JEI routing, the cost caption,
+translation packs, shared panel rendering, the server,
+persistence, C6 product sources or release decisions.
+
+- Frame: `D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes/w621-rolling-progress/native/c07-w621-s2/terminal-evidence/w621-2-progress.png`.
+- SHA-256: `41ff3194b9e1e52562bc44e5f6b1694312c098778b5c43d002227f9da41c1fa3`.
