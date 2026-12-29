@@ -7,12 +7,17 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.multiblock.pattern
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessFailureCode;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessMachineState;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.rolling.RollingMachineMenu;
+import java.util.ArrayList;
 import java.util.List;
 import java.util.Locale;
+import net.minecraft.client.gui.Font;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.gui.screens.inventory.tooltip.ClientTooltipPositioner;
+import net.minecraft.client.gui.screens.inventory.tooltip.DefaultTooltipPositioner;
 import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
+import net.minecraft.util.FormattedCharSequence;
 import net.minecraft.world.entity.player.Inventory;
 
 /** Original code-drawn industrial panel; it renders only server-synchronized menu state. */
@@ -32,6 +37,12 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
     private static final int PROGRESS_TOP = 43;
     private static final int PROGRESS_WIDTH = 47;
     private static final int PROGRESS_HEIGHT = 12;
+    private static final int TOOLTIP_OFFSET = 12;
+    private static final int TOOLTIP_EDGE = 5;
+    // Vanilla switches sides based on the text width, excluding the frame and its outer margin.
+    static final ClientTooltipPositioner PROGRESS_POSITION = (width, height, x, y, textWidth, textHeight) ->
+            DefaultTooltipPositioner.INSTANCE.positionTooltip(
+                    width - TOOLTIP_EDGE, height, x, y, textWidth, textHeight);
     private static boolean recipeShortcutAvailable;
 
     public RollingMachineScreen(RollingMachineMenu menu, Inventory inventory, Component title) {
@@ -61,6 +72,15 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
         Component value = Component.translatable(
                 "tooltip.advancedrocketrycommunity.rolling_machine.progress", progress, totalTicks);
         return showShortcut ? List.of(value, Component.translatable("jei.tooltip.show.recipes")) : List.of(value);
+    }
+
+    static List<FormattedCharSequence> progressLines(Font font, List<Component> messages, int width, int mouseX) {
+        int room = Math.max(mouseX, width - mouseX) - TOOLTIP_OFFSET - TOOLTIP_EDGE;
+        var lines = new ArrayList<FormattedCharSequence>();
+        for (Component message : messages) {
+            lines.addAll(font.split(message, Math.max(1, room)));
+        }
+        return lines;
     }
 
     @Override
@@ -95,9 +115,9 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
                     mouseY
             );
         } else if (isOverProgress(mouseX - leftPos, mouseY - topPos)) {
-            graphics.renderComponentTooltip(font,
-                    progressTooltip(menu.progress(), menu.totalProcessingTicks(), recipeShortcutAvailable),
-                    mouseX, mouseY);
+            var messages = progressTooltip(menu.progress(), menu.totalProcessingTicks(), recipeShortcutAvailable);
+            graphics.renderTooltip(font, progressLines(font, messages, graphics.guiWidth(), mouseX),
+                    PROGRESS_POSITION, mouseX, mouseY);
         }
     }
 

@@ -11,6 +11,7 @@ import io.github.sunthemoon.advancedrocketrycommunity.testsupport.MinecraftBoots
 import java.nio.file.Files;
 import java.nio.file.Path;
 import java.util.ArrayList;
+import java.util.List;
 import net.minecraft.network.chat.Component;
 import net.minecraft.network.chat.contents.TranslatableContents;
 import net.minecraft.world.SimpleContainer;
@@ -121,6 +122,46 @@ class MachineScreenLayoutTest {
             assertEquals(plain.get(0), withRecipe.get(0));
             var hint = assertInstanceOf(TranslatableContents.class, withRecipe.get(1).getContents());
             assertEquals("jei.tooltip.show.recipes", hint.getKey());
+        }
+    }
+
+    @Test void rollingTooltipReservesTheFrameWhenTheTextAloneFitsOnTheRight() {
+        // At 1920 x 1080, scale 4, the observed progress line ends within the last two GUI pixels.
+        var position = RollingMachineScreen.PROGRESS_POSITION;
+        var edge = position.positionTooltip(480, 270, 261, 78, 206, 30);
+        assertTrue(edge.x() >= 5);
+        assertEquals(261 - 12, edge.x() + 206);
+        var shortLine = position.positionTooltip(480, 270, 261, 78, 110, 20);
+        assertEquals(261 + 12, shortLine.x());
+        assertEquals(78 - 12, shortLine.y());
+    }
+
+    @Test void rollingTooltipWrapsBothLanguagesWithoutDroppingTheShortcutOrClippingTheFrame() throws Exception {
+        var font = new TextRenderFixture.MetricsFont();
+        for (String locale : List.of("en_us", "zh_cn")) {
+            String text = TextRenderFixture.language(locale)
+                    .get("tooltip.advancedrocketrycommunity.rolling_machine.progress").formatted(37, 100);
+            Component longValue = Component.literal((text + " ").repeat(3).strip());
+            Component hint = Component.literal(locale.equals("en_us") ? "Show all recipes" : "显示配方");
+            for (int width : new int[]{320, 427, 480, 640}) {
+                for (int x : new int[]{4, width / 2, width / 2 + 21, width - 4}) {
+                    var lines = RollingMachineScreen.progressLines(font, List.of(longValue, hint), width, x);
+                    StringBuilder progress = new StringBuilder();
+                    for (var line : lines.subList(0, lines.size() - 1)) {
+                        progress.append(TextRenderFixture.string(line));
+                    }
+                    assertEquals(longValue.getString().replace(" ", ""), progress.toString().replace(" ", ""));
+                    assertEquals(hint.getString(), TextRenderFixture.string(lines.get(lines.size() - 1)));
+                    int widest = lines.stream().mapToInt(font::width).max().orElseThrow();
+                    var pos = RollingMachineScreen.PROGRESS_POSITION.positionTooltip(
+                            width, 240, x, 78, widest, 10 * lines.size());
+                    assertTrue(pos.x() >= 5 && pos.x() + widest + 5 <= width);
+                    assertTrue(pos.x() + widest <= x - 12 || pos.x() >= x + 12);
+                }
+            }
+            var plain = RollingMachineScreen.progressLines(font, List.of(Component.literal(text)), 480, 261);
+            assertEquals(1, plain.size());
+            assertEquals(text, TextRenderFixture.string(plain.get(0)));
         }
     }
 
