@@ -642,6 +642,10 @@ in the linked task evidence, not additional owner-packet items.
   [The q627 entry](../work/v1.8.0-root-queue/records/W601.md#r1466-verify-the-q627-entry-and-the-deployed-ledge-reader)
   confirmed all five suit checks and 86 requests through
   mine-35. The 41 binding tests do not supply a world.
+  [The q627 terminal](../work/v1.8.0-root-queue/records/W601.md#r1468-close-q627-after-the-mine-437-west-ledge-drop)
+  verified 907 passing fixed requests and stopped at
+  mine-437 with 8/9 cobblestone. The western item was
+  outside pickup reach. No export or r17 exists.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
