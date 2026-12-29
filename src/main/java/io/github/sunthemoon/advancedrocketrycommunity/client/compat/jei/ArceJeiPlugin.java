@@ -17,12 +17,14 @@ import io.github.sunthemoon.advancedrocketrycommunity.registry.ModRecipes;
 import java.util.List;
 import java.util.function.Function;
 import java.util.function.Predicate;
+import java.util.function.Supplier;
 import mezz.jei.api.IModPlugin;
 import mezz.jei.api.JeiPlugin;
 import mezz.jei.api.gui.handlers.IGuiClickableArea;
 import mezz.jei.api.gui.handlers.IGuiContainerHandler;
 import mezz.jei.api.recipe.IFocusFactory;
 import mezz.jei.api.recipe.IRecipeManager;
+import mezz.jei.api.recipe.RecipeType;
 import mezz.jei.api.registration.IGuiHandlerRegistration;
 import mezz.jei.api.registration.IRecipeCatalystRegistration;
 import mezz.jei.api.registration.IRecipeCategoryRegistration;
@@ -134,14 +136,27 @@ public final class ArceJeiPlugin implements IModPlugin {
                 8,
                 ElectrolyzerJeiCategory.TYPE
         );
-        registration.addRecipeClickArea(
-                RollingMachineScreen.class, 96, 43, 47, 12,
-                RollingMachineJeiCategory.TYPE
-        );
-        IGuiClickableArea progressArea = new IGuiClickableArea() {
+        var rolling = progressShortcut(RollingMachineScreen::progressArea, RollingMachineJeiCategory.TYPE);
+        registration.addGuiContainerHandler(RollingMachineScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<IGuiClickableArea> getGuiClickableAreas(RollingMachineScreen screen, double x, double y) {
+                return RollingMachineScreen.isOverProgress(x, y) ? rolling : List.of();
+            }
+        });
+        var assembler = progressShortcut(PrecisionAssemblerScreen::progressArea, PrecisionAssemblerJeiCategory.TYPE);
+        registration.addGuiContainerHandler(PrecisionAssemblerScreen.class, new IGuiContainerHandler<>() {
+            @Override
+            public List<IGuiClickableArea> getGuiClickableAreas(PrecisionAssemblerScreen screen, double x, double y) {
+                return PrecisionAssemblerScreen.isOverProgress(x, y) ? assembler : List.of();
+            }
+        });
+    }
+
+    private static List<IGuiClickableArea> progressShortcut(Supplier<Rect2i> bounds, RecipeType<?> category) {
+        return List.of(new IGuiClickableArea() {
             @Override
             public Rect2i getArea() {
-                return PrecisionAssemblerScreen.progressArea();
+                return bounds.get();
             }
 
             @Override
@@ -151,14 +166,7 @@ public final class ArceJeiPlugin implements IModPlugin {
 
             @Override
             public void onClick(IFocusFactory focusFactory, IRecipesGui recipesGui) {
-                recipesGui.showTypes(List.of(PrecisionAssemblerJeiCategory.TYPE));
-            }
-        };
-        var progressAreas = List.of(progressArea);
-        registration.addGuiContainerHandler(PrecisionAssemblerScreen.class, new IGuiContainerHandler<>() {
-            @Override
-            public List<IGuiClickableArea> getGuiClickableAreas(PrecisionAssemblerScreen screen, double x, double y) {
-                return PrecisionAssemblerScreen.isOverProgress(x, y) ? progressAreas : List.of();
+                recipesGui.showTypes(List.of(category));
             }
         });
     }
@@ -166,6 +174,7 @@ public final class ArceJeiPlugin implements IModPlugin {
     @Override
     public void onRuntimeAvailable(IJeiRuntime jeiRuntime) {
         runtime = jeiRuntime;
+        RollingMachineScreen.setRecipeShortcutAvailable(true);
         PrecisionAssemblerScreen.setRecipeShortcutAvailable(true);
         release();
     }
@@ -173,6 +182,7 @@ public final class ArceJeiPlugin implements IModPlugin {
     @Override
     public void onRuntimeUnavailable() {
         runtime = null;
+        RollingMachineScreen.setRecipeShortcutAvailable(false);
         PrecisionAssemblerScreen.setRecipeShortcutAvailable(false);
         gate.runtimeStopped();
     }

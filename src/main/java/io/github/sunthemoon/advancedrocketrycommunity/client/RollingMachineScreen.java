@@ -7,8 +7,10 @@ import io.github.sunthemoon.advancedrocketrycommunity.machine.multiblock.pattern
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessFailureCode;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.process.ProcessMachineState;
 import io.github.sunthemoon.advancedrocketrycommunity.machine.rolling.RollingMachineMenu;
+import java.util.List;
 import java.util.Locale;
 import net.minecraft.client.gui.GuiGraphics;
+import net.minecraft.client.renderer.Rect2i;
 import net.minecraft.core.BlockPos;
 import net.minecraft.network.chat.Component;
 import net.minecraft.world.entity.player.Inventory;
@@ -26,6 +28,11 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
     private static final int ENERGY = 0xFFF0A342;
     private static final int WATER = 0xFF3A9BD9;
     private static final int PROGRESS = 0xFF62D7C9;
+    private static final int PROGRESS_LEFT = 96;
+    private static final int PROGRESS_TOP = 43;
+    private static final int PROGRESS_WIDTH = 47;
+    private static final int PROGRESS_HEIGHT = 12;
+    private static boolean recipeShortcutAvailable;
 
     public RollingMachineScreen(RollingMachineMenu menu, Inventory inventory, Component title) {
         super(menu, inventory, title);
@@ -37,12 +44,34 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
         inventoryLabelY = 117;
     }
 
+    public static Rect2i progressArea() {
+        return new Rect2i(PROGRESS_LEFT, PROGRESS_TOP, PROGRESS_WIDTH, PROGRESS_HEIGHT);
+    }
+
+    public static boolean isOverProgress(double x, double y) {
+        return x >= PROGRESS_LEFT && x < PROGRESS_LEFT + PROGRESS_WIDTH
+                && y >= PROGRESS_TOP && y < PROGRESS_TOP + PROGRESS_HEIGHT;
+    }
+
+    public static void setRecipeShortcutAvailable(boolean available) {
+        recipeShortcutAvailable = available;
+    }
+
+    static List<Component> progressTooltip(int progress, int totalTicks, boolean showShortcut) {
+        Component value = Component.translatable(
+                "tooltip.advancedrocketrycommunity.rolling_machine.progress", progress, totalTicks);
+        return showShortcut ? List.of(value, Component.translatable("jei.tooltip.show.recipes")) : List.of(value);
+    }
+
     @Override
     public void render(GuiGraphics graphics, int mouseX, int mouseY, float partialTick) {
         renderBackground(graphics);
         super.render(graphics, mouseX, mouseY, partialTick);
         renderTooltip(graphics, mouseX, mouseY);
+    }
 
+    @Override
+    protected void renderPanelTooltip(GuiGraphics graphics, int mouseX, int mouseY) {
         if (isHovering(58, 27, 12, 43, mouseX, mouseY)) {
             graphics.renderTooltip(
                     font,
@@ -65,17 +94,10 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
                     mouseX,
                     mouseY
             );
-        } else if (isHovering(96, 43, 47, 12, mouseX, mouseY)) {
-            graphics.renderTooltip(
-                    font,
-                    Component.translatable(
-                            "tooltip.advancedrocketrycommunity.rolling_machine.progress",
-                            menu.progress(),
-                            menu.totalProcessingTicks()
-                    ),
-                    mouseX,
-                    mouseY
-            );
+        } else if (isOverProgress(mouseX - leftPos, mouseY - topPos)) {
+            graphics.renderComponentTooltip(font,
+                    progressTooltip(menu.progress(), menu.totalProcessingTicks(), recipeShortcutAvailable),
+                    mouseX, mouseY);
         }
     }
 
@@ -110,11 +132,13 @@ public final class RollingMachineScreen extends BoundedContainerScreen<RollingMa
                 WATER
         );
 
-        graphics.fill(x + 96, y + 43, x + 143, y + 55, SLOT_EDGE);
-        graphics.fill(x + 97, y + 44, x + 142, y + 54, RECESS);
-        int width = scale(menu.progress(), menu.totalProcessingTicks(), 43);
+        int barX = x + PROGRESS_LEFT;
+        int barY = y + PROGRESS_TOP;
+        graphics.fill(barX, barY, barX + PROGRESS_WIDTH, barY + PROGRESS_HEIGHT, SLOT_EDGE);
+        graphics.fill(barX + 1, barY + 1, barX + PROGRESS_WIDTH - 1, barY + PROGRESS_HEIGHT - 1, RECESS);
+        int width = scale(menu.progress(), menu.totalProcessingTicks(), PROGRESS_WIDTH - 4);
         if (width > 0) {
-            graphics.fill(x + 98, y + 45, x + 98 + width, y + 53, PROGRESS);
+            graphics.fill(barX + 2, barY + 2, barX + 2 + width, barY + PROGRESS_HEIGHT - 2, PROGRESS);
         }
     }
 

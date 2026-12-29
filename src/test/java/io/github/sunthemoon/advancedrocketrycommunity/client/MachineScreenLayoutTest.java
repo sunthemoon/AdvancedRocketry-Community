@@ -90,6 +90,40 @@ class MachineScreenLayoutTest {
         }
     }
 
+    @Test void rollingProgressAndRecipeShortcutShareTheDrawnPixels() {
+        var area = RollingMachineScreen.progressArea();
+        assertArrayEquals(new int[]{96, 43, 47, 12},
+                new int[]{area.getX(), area.getY(), area.getWidth(), area.getHeight()});
+        for (int y = 42; y <= 55; y++) {
+            for (int x = 95; x <= 143; x++) {
+                boolean drawn = x >= 96 && x < 143 && y >= 43 && y < 55;
+                assertEquals(drawn, RollingMachineScreen.isOverProgress(x, y), x + "," + y);
+            }
+        }
+        assertTrue(RollingMachineScreen.isOverProgress(142.99, 54.99));
+        assertFalse(RollingMachineScreen.isOverProgress(95.99, 48.5));
+        assertFalse(RollingMachineScreen.isOverProgress(119.5, 42.99));
+        assertFalse(RollingMachineScreen.isOverProgress(64, 48));
+        assertFalse(RollingMachineScreen.isOverProgress(82, 48));
+    }
+
+    @Test void rollingProgressKeepsTheValueWithOrWithoutTheRecipeHint() {
+        for (int ticks : new int[]{0, 100}) {
+            int progress = ticks == 0 ? 0 : 37;
+            var plain = RollingMachineScreen.progressTooltip(progress, ticks, false);
+            assertEquals(1, plain.size());
+            var value = assertInstanceOf(TranslatableContents.class, plain.get(0).getContents());
+            assertEquals("tooltip.advancedrocketrycommunity.rolling_machine.progress", value.getKey());
+            assertArrayEquals(new Object[]{progress, ticks}, value.getArgs());
+
+            var withRecipe = RollingMachineScreen.progressTooltip(progress, ticks, true);
+            assertEquals(2, withRecipe.size());
+            assertEquals(plain.get(0), withRecipe.get(0));
+            var hint = assertInstanceOf(TranslatableContents.class, withRecipe.get(1).getContents());
+            assertEquals("jei.tooltip.show.recipes", hint.getKey());
+        }
+    }
+
     @Test void assemblerProgressHoverAndRecipeShortcutShareTheDrawnBar() {
         var area = PrecisionAssemblerScreen.progressArea();
         assertArrayEquals(new int[]{18, 71, 212, 11},
