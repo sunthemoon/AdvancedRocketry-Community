@@ -680,10 +680,11 @@ in the linked task evidence, not additional owner-packet items.
   one 548 stance and both 551 stances, including
   the decimal Z correction. The full quarry and
   restart remain open.
-  [The q629 entry](../work/v1.8.0-root-queue/records/W601.md#r1481-verify-the-q629-entry-and-require-all-fifteen-release-signals-before-binding) verified the source,
-  identity, suit sequence and 86 fixed requests. All
-  55 restart checks passed. The full parent and r17
-  remain open. The 16 successors are unbound.
+  [The q629 stop](../work/v1.8.0-root-queue/records/W601.md#r1482-close-q629-at-mine-300-and-separate-both-stock-observations) verified 619 fixed
+  requests and stopped at mine-300 with 8/9 cobblestone
+  in slot 15. The separate collector projection passed
+  12 tests. A western pickup stance remains untested.
+  No export, r17 or successor was produced.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
