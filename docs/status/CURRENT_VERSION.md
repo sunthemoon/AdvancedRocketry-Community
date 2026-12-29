@@ -682,9 +682,10 @@ in the linked task evidence, not additional owner-packet items.
   restart remain open.
   [The q629 stop](../work/v1.8.0-root-queue/records/W601.md#r1482-close-q629-at-mine-300-and-separate-both-stock-observations) verified 619 fixed
   requests and stopped at mine-300 with 8/9 cobblestone
-  in slot 15. The separate collector projection passed
-  12 tests. A western pickup stance remains untested.
-  No export, r17 or successor was produced.
+  in slot 15. The collector projection passed 12 tests.
+  [The private mine-300 checks](../work/v1.8.0-root-queue/records/W601.md#r1483-verify-the-mine-300-west-pickup-and-the-original-dig-in-separate-copies) verified
+  the western pickup and natural dig separately. Neither
+  supplies the full parent, r17 or successors.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
