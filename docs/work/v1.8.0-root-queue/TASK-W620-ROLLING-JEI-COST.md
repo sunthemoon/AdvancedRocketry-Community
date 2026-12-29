@@ -113,3 +113,56 @@ production batch is repeated or credited.
 - Admission: `6164f6c1b3c74bee6f4639f42c66415e0b51b346f3eeddd779aff5efa72c34f9`.
 - Offline: `c5de0109f093d6504b2cc89c947855efaa304fbc3f0e2d5f624f67d153c913d0`.
 - Live controls, review and integration remain open.
+
+## Dispatch qualification
+
+`test_w620_rolling.py` passed 13 checks of the package,
+exact machine actions, load guards, profile selection,
+hover bounds, and missing or mismatched receipts.
+`test_w620_dispatch.py` passed 14 checks of the dispatch
+order, source separation, prior process exit, cooldown,
+active options and occupied controls. Native dispatch
+requires the sealed runner and a second desktop check.
+No world is taken from q621 or a preceding menu session.
+
+Seals under `w620-rolling-card`:
+
+- Reader tests: `9ecd35fb415a8a2027da4acbb8b20f9574e7627afcd659e35a2c38f0b2a54f9b`.
+- Dispatch tests: `a9e48ac76b6226266141f64ec052a8cd704738f2db3def5cb787ada4848902a4`.
+
+## First connection and unexecuted controls
+
+At 18:42 Taipei on December 29, the first English scale-3
+client in `w620-rolling-card` attempted to join the local
+server. The server began the Forge handshake and logged
+a disconnect at 18:43:06 without a player join. The F2
+capture reads "Failed to connect to the server / Timed out".
+The identity check exhausted its 60 attempts. The only
+other requests were the failure capture and stop. The
+summary counts one failed request; its `COMPLETE` field
+records harness shutdown, not a successful comparison.
+
+`audit_w620_prejoin.py --observe` verified zero fixed requests,
+the unchanged source and both exits (controller 7524 and
+operator 6416, code 1). The operator released at 18:44:26.723.
+The private copies were removed. There is no menu observation
+or exported world. The reason for the stalled handshake is
+unknown. Keep this failure and do not reuse its reservation.
+
+- Terminal: `6394a765c1baa95b5eabc4488342d8fb4427e33b99bfaec2d3c659c604dee10d`.
+- `w620-rolling-card/prejoin-evidence`: `8d5cc945f3099b2f533528a162000fe9f5a66db163e2e054f203d8f743ccff75`.
+
+`prepare_w620r_rolling.py --prepare` uses new labels and
+a separate directory, `w620-rolling-fresh`. It compared
+all 25 lists of operations and the five profiles with the
+unexecuted plan, verified 105 command checks and bound the
+same JAR, JEI, K13 and K16/v2 inputs. The first session
+must follow the prejoin release, not just the earlier
+quarry. `test_w620r_rolling.py` passed 13 checks and
+`test_w620r_dispatch.py` passed 16. There is no automatic
+retry or change to the 90-second separation.
+
+- Admission: `97c4802cd18990cdf4c2c6936daa2435f58b6ed85e26f5ed8dcc942b1beb4b17`.
+- Offline: `370473822dbbd82e1410d38cc79f03bd76da231404781670c9bca7067d2653f8`.
+- Reader tests: `f8bd4556d66987e025365fa91ecc94b1b164d04e36c82d6db57d1cf8fd3ac886`.
+- Dispatch tests: `d6128851557217fda6f63bf0b34e5595564917ca41cf54c31ccaf3bc6ec23d42`.
