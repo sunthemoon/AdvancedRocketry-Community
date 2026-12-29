@@ -1,6 +1,6 @@
 # W622 — Rolling Machine tooltip viewport edge
 
-Version: v1.8.0. Root: Codex. Status: in progress.
+Version: v1.8.0. Root: Codex. Status: scoped branch checks complete.
 
 ## Observation and scope
 
@@ -88,3 +88,80 @@ identity separately. Neither step is a shard result.
 - JAR: `a18f7dc1c25119f929f385b5ffa8676f674dbc824be0b3a7e3b4e81e24505ee3`.
 - Build: `71b895639e84f451d981a2985ef2fe2ef15cfec9fe41c46acb8cab8eb7996b07`.
 - Runtime: `767e1981130d6b04d6b3baecad5eb9eeb0cdb6741172c2bda694d9bbcbb70094`.
+
+## Hosted workflow and comparison inputs
+
+GitHub reports success for all six jobs on attempt 1.
+`check_w622_jobs.py --jobs` checked the run, commit,
+workflow, runtime and published artifact identities. It
+checked the individual Forge, runtime identity, log and
+aggregate steps. The public download relay initially
+returned HTTP 500 for both the aggregate and individual
+shards. A job receipt is not an independent inspection
+of the raw logs. Keep `verify_w622_game_tests.py --union`
+separate from both client observations and release review.
+
+`prepare_w622_rolling.py --prepare` verified the hosted
+JAR, runtime, completed workflow and 105 commands.
+Each of the five profiles starts on a separate copy
+of K16/v2, with Forge 47.4.10 and JEI. The measured
+W621 input positions are unchanged; screenshot names
+identify the new build. No previous session or world
+is reused. The preceding q622j terminal only supplies
+the desktop release. `test_w622_rolling.py` passed 13
+checks and `test_w622_dispatch.py` passed 15.
+
+- Workflow receipt: `ddb2c73b733f915be614a1783a1d8385a2d60a87de00f365c2ec7e2cf68505cd`.
+- Native root: `D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes/w622-rolling-edge`.
+- Admission: `f6a5ba1a56c33b26b141a480cf021741b9c3043d45ba05632dffd19536fa1f32`.
+- Offline: `4c0bfba69264bc0114642d266ce41c174e558c21429d4561ba68bffb4e052cb7`.
+- Controls: `34fea62ece6d3126075da6fbd347172aa938f95ca3af000b520ea819198a8626`.
+- Dispatch: `8e80357d86c3bae8429dec6f2021981969d209dc098490e81fedd357a1d85a74`.
+
+## Five-profile review and log comparison
+
+All five controls completed between 21:09 and 21:20:58.766
+Taipei on December 29 on an RTX 3070 Laptop GPU.
+`audit_w622_rolling.py --case` verified the machine, click,
+effective profile, Forge, JEI, GPU, three captures, exits,
+separation and cleanup for each session. `--review` binds
+the 15 F2 observations to 25 fixed requests in ten groups.
+The K16/v2 source was unchanged. No world was exported.
+
+| Language, pack and scale | Progress and shortcut | Rolling Machine recipes |
+| --- | --- | --- |
+| English and Chinese, default, 2 | One box on the right, two readable rows. | Page 1/6. Full costs, no extra box on hover. |
+| English, K13, 3 | Left box. Two progress rows, then one shortcut. | Page 1/9. The first cost expands to two lines on hover. |
+| Chinese, K13, 3 | Left box. One row per message. | Page 1/9. The first cost expands to three lines on hover. |
+| English, K13, 4 | Left box, both sides visible, two progress rows and one shortcut. | Page 1/9. Both costs are clear before hover; the first expands to two lines. |
+
+`compare_w622_tooltip.py --compare` and
+`measure_w622_tooltip.ps1` checked the English K13
+scale-4 progress screenshots at 1920 × 1080. The
+colored frame previously reached x=1919, with only
+its two horizontal endpoints at the last column.
+It now runs from x=160 to x=1007. Both sides have
+36 of 36 logical samples. The three text bands have
+the same 690 bright samples and the same 262-column
+ink mask after removing empty columns. This compares
+shape, not the meaning of the translations.
+
+After the relay recovered, `verify_w622_game_tests.py --union`
+matched each download to GitHub's byte count and SHA-256.
+The local log audit matched the W621 roster: all 1,889
+GameTests across 826 batches (406, 647, 407, 429).
+The missing-module refusal remains in shard 2. The
+logs retain 3, 4, 1 and 2 overload notices respectively.
+The vent trace recorded 6,000 passes with no measured
+inspections after 90 warmup ticks. No test reran.
+
+`match_w622_artifact.py --match` linked the completed
+jobs, recovered artifacts, runtime, build, reviewed
+screens and edge measurement to the same JAR. This
+does not change C6, integrate a branch or approve a Gate.
+
+- Union: `906bb82d229a1cb0a1d2fb115fa5806a444bf94da2e2656ffe4398e36739b84b`.
+- Visual review: `326fb22a4cf6dd7664ca7a978d1770151f017c0eee173db66476632f3756921f`.
+- Scale-4 frame: `native/c07-w622-s2/terminal-evidence/w622-2-progress.png`, SHA-256 `ae61f6bcf44166c2e33059655c9ea7f2c8ecf3027cc9b9be586fb80d9319ef98`.
+- Viewport: `3075c741da3c31ffc246875f287f093fefb2ccb4ef4bb9ddc6e2cebcef59c6dc`.
+- Artifact comparison: `d685766a11fa8aecc632aa57e6f5ecd03fd1aafb5a76adafc6e95f839737abf9`.

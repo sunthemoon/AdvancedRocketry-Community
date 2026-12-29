@@ -366,10 +366,13 @@ in the linked task evidence, not additional owner-packet items.
   tests, two clean DataGen runs and 1,889 GameTests.
   The five console views show one tooltip each. The
   scale-4 first card is unobstructed before hover. The
-  [right edge](../work/v1.8.0-root-queue/TASK-W622-ROLLING-TOOLTIP-EDGE.md)
+  [right edge](../work/v1.8.0-root-queue/TASK-W622-ROLLING-TOOLTIP-EDGE.md#five-profile-review-and-log-comparison)
   correction at `89fb172c5` passed 53 focused and
-  6,886 hosted unit tests. The shard review, client
-  comparison and integration remain open.
+  6,886 hosted unit tests, two clean DataGen runs
+  and 1,889 GameTests. Five profiles and 15 F2 frames
+  verify the correction on this branch. The scale-4
+  frame is fully visible with the original text mask.
+  Integration and release review remain separate.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.
