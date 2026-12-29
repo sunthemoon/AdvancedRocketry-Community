@@ -621,6 +621,11 @@ in the linked task evidence, not additional owner-packet items.
   [The q626 entry](../work/v1.8.0-root-queue/records/W601.md#r1458-verify-the-q626-entry-and-isolate-the-restart-reader)
   matched the suit and mine-35. The separate restart
   reader passed 37 tests, not a native restart.
+  [The q626 terminal](../work/v1.8.0-root-queue/records/W601.md#r1460-close-q626-at-the-mine-521-ledge)
+  verified movement at mine-505. Mine-521 stopped with
+  23/24 cobblestone on the high ledge. No r17 or export
+  exists. The wall-clock gap at mine-438 remains unexplained;
+  all its predicates passed.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
