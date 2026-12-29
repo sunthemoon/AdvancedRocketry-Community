@@ -624,8 +624,9 @@ in the linked task evidence, not additional owner-packet items.
   [The q626 terminal](../work/v1.8.0-root-queue/records/W601.md#r1460-close-q626-at-the-mine-521-ledge)
   verified movement at mine-505. Mine-521 stopped with
   23/24 cobblestone on the high ledge. No r17 or export
-  exists. The wall-clock gap at mine-438 remains unexplained;
-  all its predicates passed.
+  exists. [Clock adjustments](../work/v1.8.0-root-queue/records/W601.md#r1467-reconcile-the-q626-wall-clock-gap-with-windows-time-steps)
+  explain the mine-438 timestamp gap. Actual elapsed
+  time is not independently available.
   [The two ledge setups](../work/v1.8.0-root-queue/records/W601.md#r1462-verify-the-decimal-placement-before-checking-old-stock)
   stopped before a pickup attempt. Correcting Z verified
   the placement but not the prior inventory.
