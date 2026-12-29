@@ -674,10 +674,12 @@ in the linked task evidence, not additional owner-packet items.
   15 single-target breaks and failed at mine-551
   stock. The new 548 step was not needed.
   [The isolated final pickup](../work/v1.8.0-root-queue/records/W601.md#r1477-verify-the-isolated-final-aluminum-stock-without-another-dig-in-the-prefix) verified
-  13 raw aluminum without moving. Neither optional
-  pickup movement is verified in a native fixture.
-  The correction to the m538c observer flag does
-  not change its stock failure.
+  13 raw aluminum without movement. The m538c
+  stock failure is unchanged.
+  [Controlled pickups](../work/v1.8.0-root-queue/records/W601.md#r1478-verify-both-pickup-policies-and-correct-the-half-block-offset-at-mine-551) verified
+  one 548 stance and both 551 stances, including
+  the decimal Z correction. The full quarry and
+  restart remain open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
