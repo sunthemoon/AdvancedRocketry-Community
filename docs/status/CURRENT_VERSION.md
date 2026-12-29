@@ -618,6 +618,9 @@ in the linked task evidence, not additional owner-packet items.
   qualified offline with 1,723 fixed parent requests
   and the original 607 child requests. Its successor
   calendar does not supply a world.
+  [The q626 entry](../work/v1.8.0-root-queue/records/W601.md#r1458-verify-the-q626-entry-and-isolate-the-restart-reader)
+  matched the suit and mine-35. The separate restart
+  reader passed 37 tests, not a native restart.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
