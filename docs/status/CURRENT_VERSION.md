@@ -626,6 +626,9 @@ in the linked task evidence, not additional owner-packet items.
   23/24 cobblestone on the high ledge. No r17 or export
   exists. The wall-clock gap at mine-438 remains unexplained;
   all its predicates passed.
+  [The two ledge setups](../work/v1.8.0-root-queue/records/W601.md#r1462-verify-the-decimal-placement-before-checking-old-stock)
+  stopped before a pickup attempt. Correcting Z verified
+  the placement but not the prior inventory.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
