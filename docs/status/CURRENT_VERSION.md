@@ -575,7 +575,10 @@ in the linked task evidence, not additional owner-packet items.
   cause of the missing Forge login receipts is open. The
   [entry-only comparison](../work/v1.8.0-root-queue/records/W601.md#r1430-verify-a-fresh-entry-without-running-the-quarry)
   completed the original identity request. It did not
-  run any gameplay or supply a world.
+  run any gameplay or supply a world. A [fresh calendar](../work/v1.8.0-root-queue/records/W601.md#r1431-prepare-the-unchanged-quarry-in-a-fresh-time-window)
+  preserves the fixed requests. Its 19 offline tests
+  passed. The launcher refused before opening. The
+  continuous parent and restart remain unverified.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
