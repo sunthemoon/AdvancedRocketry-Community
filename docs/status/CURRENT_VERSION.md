@@ -650,6 +650,9 @@ in the linked task evidence, not additional owner-packet items.
   verified the west ledge movement on a controlled drop
   and a separate original dig without a move. Both
   reached 9/9. Neither proves a full session.
+  [The q628 comparison](../work/v1.8.0-root-queue/records/W601.md#r1470-check-the-q628-stock-split-and-failure-capture-offline) passed
+  24 contract tests and seven transport tests offline.
+  The early preflight did not start a session.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
