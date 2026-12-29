@@ -56,4 +56,28 @@ availability and teardown calls. This is not client evidence.
 
 - Focus: `D:/GitHub/ARCE-Task-Evidence/root-queue/W621-rolling-progress-jei/focused-evidence`.
 - Seal: `1912e3b46b22dd8aaf3a18eddcc54f374d51ffbdcf32d6a28c05024ccce39c88`.
-- [Hosted run 52509281839](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/52509281839) and native review are pending.
+
+## Hosted build
+
+[Run 52509281839](https://github.com/sunthemoon/AdvancedRocketry-Community/actions/runs/52509281839)
+built the isolated commit above. `verify_w621_hosted.py --build`
+checked 6,884 tests in 1,232 suites without skips,
+errors or failures and two clean data generation runs.
+Only five class entries changed and one new handler was
+added relative to W620. The initial comparison stopped on
+`RollingMachineScreen$1.class`. Its single differing byte
+at offset 1083 is the line number of the state switch
+(185 to 209). Both source locations and the otherwise
+identical `javap -p -l -c` output are checked explicitly.
+
+`verify_w621_game_tests.py --runtime` checked the
+bundle and its build identity. This does not count
+as a shard result. The coordinate audit uses a neutral
+pointer position between the click and the first card
+capture for all five sessions.
+
+- Root: `D:/GitHub/ARCE-Task-Evidence/root-queue/W621-rolling-progress-jei-hosted-52509281839`.
+- JAR: `ba40a5b64afee0c0d7c5f5e5e7ca906979fac14225e51c38cb8d74c342229445`.
+- Build: `5f31127f3aef2ed800017e18f84767cc9ff6606ef0dff5cb797312426e1324cf`.
+- Runtime: `aef523d5e5cba9300f04d78d81bb89f5fcccddc42cdcfed1a3440f9626b78ea0`.
+- Coordinates: `24b67ec1b0ae42225a87cc160b9ad42bc4dd81a04786146484e85f997d243287`.

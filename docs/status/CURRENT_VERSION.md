@@ -362,8 +362,8 @@ in the linked task evidence, not additional owner-packet items.
   already had a tooltip on entry. Console progress and
   the JEI shortcut overlap in four of the five profiles.
   [W621](../work/v1.8.0-root-queue/TASK-W621-ROLLING-PROGRESS-TOOLTIP.md)
-  at `0c8b9e9e2` passed 51 focused tests. Its hosted
-  and native checks and integration remain open.
+  at `0c8b9e9e2` passed 51 focused and 6,884 hosted unit
+  tests. Shard review, native checks and integration remain open.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.
@@ -561,7 +561,10 @@ in the linked task evidence, not additional owner-packet items.
   was beyond the east pickup face. No movement or export
   occurred. Cleanup reported an error before the input copy
   was removed. The [private west control](../work/v1.8.0-root-queue/records/W601.md#r1416-collect-one-controlled-item-west-of-the-retained-lower-stone)
-  passed for a player drop, not yet for a natural cut.
+  passed for a player drop. The [fresh natural cut](../work/v1.8.0-root-queue/records/W601.md#r1419-verify-the-original-cut-without-a-stance-change)
+  passed without movement. A natural west pickup was
+  not observed. [The new q622 input](../work/v1.8.0-root-queue/records/W601.md#r1421-qualify-the-upper-pickup-on-the-new-continuous-input)
+  passed offline verification only.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
