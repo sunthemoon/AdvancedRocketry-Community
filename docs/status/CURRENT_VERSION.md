@@ -356,9 +356,12 @@ in the linked task evidence, not additional owner-packet items.
   [W620](../work/v1.8.0-root-queue/TASK-W620-ROLLING-JEI-COST.md)
   on W619 bounds the Rolling Machine cost at `157ddd412`.
   Its hosted run verified 6,882 unit tests, two clean
-  DataGen runs and 1,889 GameTests. The first connection
-  timed out before any controls. The five visual checks
-  remain open.
+  DataGen runs and 1,889 GameTests. After a prejoin
+  timeout, all five fresh controls completed. Default
+  costs fit and K13 expands. The scale-4 upper cost
+  already had a tooltip on entry. Console progress and
+  the JEI shortcut overlap in four of the five profiles.
+  Integration and the separate console fix are open.
   [W618](../work/v1.8.0-root-queue/TASK-W618-VENT-CHAT-CONTROL.md)
   isolated the scale-3 overlap from [W617](../work/v1.8.0-root-queue/TASK-W617-VENT-HAND-REVIEW.md).
   Without test chat the vent refusals are readable in both languages.

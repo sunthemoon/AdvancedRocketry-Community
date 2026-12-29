@@ -166,3 +166,42 @@ retry or change to the 90-second separation.
 - Offline: `370473822dbbd82e1410d38cc79f03bd76da231404781670c9bca7067d2653f8`.
 - Reader tests: `f8bd4556d66987e025365fa91ecc94b1b164d04e36c82d6db57d1cf8fd3ac886`.
 - Dispatch tests: `d6128851557217fda6f63bf0b34e5595564917ca41cf54c31ccaf3bc6ec23d42`.
+
+## Five-session review
+
+The isolated commit `157ddd412` ran on Forge 47.4.10
+with JEI and an RTX 3070 Laptop GPU. Five independently
+prepared K16/v2 copies ran between 18:55 and 19:06 Taipei
+on December 29. Every session checked the machine block,
+opened the console, clicked the progress area, hovered
+the iron bars cost and closed the menu. All ten authored
+groups and 25 fixed requests completed. The input copies
+were removed and the source matched its 64-file manifest.
+No world was exported. This does not explain the earlier
+prejoin timeout.
+
+`audit_w620r_rolling.py --case` verified the effective
+settings, driver and package hashes, order and 90-second
+spacing, each original F2 image and its dimensions, GPU
+and JEI log markers, the exits and cleanup. The subsequent
+`--review` binds 15 observations to the five terminals.
+
+| Profile | Cost on card and hover | Console before click |
+| --- | --- | --- |
+| English K13, scale 3 | Both lines end in ellipses; the top cost opens in two lines. | Progress and recipe hint collide. |
+| Chinese K13, scale 3 | The first cost wraps to three lines on hover. | Two distinct bubbles are legible on opposite sides. |
+| English default, scale 2 | 100 t / 20 FE/t fits. No extra tooltip appears. | Both hints occupy the same space. |
+| Chinese default, scale 2 | Both units fit. Hover adds no extra tooltip. | The shortcut covers the leading progress text. |
+| English K13, scale 4 | The lower cost fits with an ellipsis. The upper tooltip is already open before the explicit hover and moves left, remaining legible. | The long line and recipe hint collide. |
+
+The scale-4 capture does not establish an unobstructed
+first cost before hover. Move the pointer to neutral
+space in a new comparison on a changed build. Keep the
+four progress collisions separate from the card caption:
+the shortcut opens the correct category in all five cases.
+Do not reopen these controls. Integration, the full
+campaign and Gate decisions remain open.
+
+- Evidence: `D:/GitHub/ARCE-Task-Evidence/w604-solar-recipes/w620-rolling-fresh/visual-review-evidence`.
+- Seal: `4e5e3efa1220200a367c1f80942bdc86bd59382f72ea1b7403e5064e5a9f4126`.
+- Last terminal: `2d46cbc1f0fe64a7a772cb81041be324f36bac213a6847dff379268559a99647`.
