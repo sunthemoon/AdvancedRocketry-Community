@@ -646,6 +646,10 @@ in the linked task evidence, not additional owner-packet items.
   verified 907 passing fixed requests and stopped at
   mine-437 with 8/9 cobblestone. The western item was
   outside pickup reach. No export or r17 exists.
+  [The two private checks](../work/v1.8.0-root-queue/records/W601.md#r1469-verify-the-mine-437-west-pickup-and-original-dig-separately)
+  verified the west ledge movement on a controlled drop
+  and a separate original dig without a move. Both
+  reached 9/9. Neither proves a full session.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
