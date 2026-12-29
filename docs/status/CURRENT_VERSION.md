@@ -602,7 +602,10 @@ in the linked task evidence, not additional owner-packet items.
   cell. Natural recovery at X = 31 remains unobserved.
   [The new input](../work/v1.8.0-root-queue/records/W601.md#r1449-preserve-both-fixed-wires-with-a-separate-x-observation)
   and [reader](../work/v1.8.0-root-queue/records/W601.md#r1450-qualify-the-q625-controller-without-launching-it)
-  are qualified offline. Both fixed wires are unchanged.
+  kept both fixed wires. [The q625 entry](../work/v1.8.0-root-queue/records/W601.md#r1451-verify-q625-entry-and-require-the-matching-restart-source)
+  verified the suit and mine-35. [The additional failure
+  diagnostics](../work/v1.8.0-root-queue/records/W601.md#r1452-compare-failure-only-sampling-at-166-unobserved-sites)
+  are offline only. They do not change the running input.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
