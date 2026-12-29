@@ -600,6 +600,9 @@ in the linked task evidence, not additional owner-packet items.
   and [the original cut](../work/v1.8.0-root-queue/records/W601.md#r1448-verify-the-original-cut-with-a-west-cell-pickup)
   both reached 14. The latter used the earlier west
   cell. Natural recovery at X = 31 remains unobserved.
+  [The new input](../work/v1.8.0-root-queue/records/W601.md#r1449-preserve-both-fixed-wires-with-a-separate-x-observation)
+  and [reader](../work/v1.8.0-root-queue/records/W601.md#r1450-qualify-the-q625-controller-without-launching-it)
+  are qualified offline. Both fixed wires are unchanged.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
