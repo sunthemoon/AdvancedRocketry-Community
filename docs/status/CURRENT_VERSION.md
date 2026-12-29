@@ -680,9 +680,8 @@ in the linked task evidence, not additional owner-packet items.
   one 548 stance and both 551 stances, including
   the decimal Z correction. The full quarry and
   restart remain open.
-  [The offline transport](../work/v1.8.0-root-queue/records/W601.md#r1479-project-the-verified-quarry-actions-and-preserve-stock-failure-diagnostics) projects
-  1,761 parent requests and the unchanged restart.
-  No fresh input or native result is implied.
+  [The fresh q629 deployment](../work/v1.8.0-root-queue/records/W601.md#r1480-bind-the-projected-pocket-to-the-complete-parent-and-original-restart) has passed
+  runtime preflight. The 16 successors remain unbound.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
