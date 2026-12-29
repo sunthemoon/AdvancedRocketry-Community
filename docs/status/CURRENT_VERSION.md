@@ -611,6 +611,9 @@ in the linked task evidence, not additional owner-packet items.
   upper aluminum cut. The lower cut failed the air
   check before stock. The pose matched; the cause is
   open. There is no export, r17 or restart source.
+  [The two-cut control](../work/v1.8.0-root-queue/records/W601.md#r1455-verify-the-two-vertical-aluminum-cuts-in-a-fresh-pocket)
+  verified both breaks and the intact stone floor with
+  a 0.82 s lower hold. Continuous verification is open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
