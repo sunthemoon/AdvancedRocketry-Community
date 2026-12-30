@@ -734,26 +734,13 @@ in the linked task evidence, not additional owner-packet items.
   verified separate inventory checks and group
   credit for 454 and 470. Neither has been
   confirmed in a continuous run with these rules.
-  [The q634 input](../work/v1.8.0-root-queue/records/W601.md#r1506-admit-the-south-pickup-and-retain-the-later-west-check-in-q634)
-  preserved all 848 authored groups and 607
-  restart requests. The offline controls and
-  unmounted calendar do not establish a live run.
-  [The q634 entry](../work/v1.8.0-root-queue/records/W601.md#r1507-verify-q634-entry-and-require-both-guarded-outcomes-for-restart) verified
-  the suit and mine-35. The 83 successor checks
-  passed. No successor is mounted.
-  [The q634 stop](../work/v1.8.0-root-queue/records/W601.md#r1508-close-q634-at-mine-411-and-locate-the-upper-west-ledge) verified
-  mine-376 with the west approach. Mine-411
-  cleared the correct stone but slot 16 held
-  46/47 cobblestone. No successor was admitted.
-  Mine-454 and 470 were not reached.
-  [The separate mine-411 controls](../work/v1.8.0-root-queue/records/W601.md#r1509-verify-one-west-ledge-pickup-and-the-original-mine-411-cut-separately)
-  verified a single west-ledge pickup and a
-  natural cut. Neither replaces the stopped
-  continuous result.
-  [The combined projection](../work/v1.8.0-root-queue/records/W601.md#r1510-verify-independent-credit-for-mine-411-and-both-later-pickups-offline)
-  verified separate group credit for 411, 454
-  and 470 offline. Continuous verification is
-  still open.
+  [The q634 stop](../work/v1.8.0-root-queue/records/W601.md#r1508-close-q634-at-mine-411-and-locate-the-upper-west-ledge)
+  verified the west-cell approach at 376 but left
+  46/47 in slot 16 at mine-411. The separate
+  controlled and natural cuts each reached 47.
+  [The q635 deployment](../work/v1.8.0-root-queue/records/W601.md#r1511-deploy-the-west-ledge-option-and-verify-all-three-q635-stock-splits)
+  verified the combined schedule offline. The
+  continuous checks for 411, 454 and 470 are open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
