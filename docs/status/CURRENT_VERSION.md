@@ -604,9 +604,17 @@ in the linked task evidence, not additional owner-packet items.
   [The pocket comparison](../work/v1.8.0-root-queue/records/W601.md#r1513-compare-all-upper-stone-cuts-against-three-measured-neighborhoods)
   found no duplicate of any of the three measured
   neighborhoods among the upper stone cuts.
-  [The q635 entry](../work/v1.8.0-root-queue/records/W601.md#r1512-verify-the-q635-entry-and-require-separate-stock-records-before-restart)
-  verified the source and mine-35 prefix. The
-  continuous checks at 411, 454 and 470 are open.
+  [The continuous q635 prefix](../work/v1.8.0-root-queue/records/W601.md#r1514-verify-the-three-stock-splits-and-fifteen-guarded-breaks-in-one-continuous-quarry)
+  verified the three stock checks at 411, 454 and
+  470 in place, both vertical aluminum cuts and
+  all 15 bounded breaks through 551. Conditional
+  pickup at 411, 454 and 470 retains separate
+  control coverage only.
+  [The q635 stop](../work/v1.8.0-root-queue/records/W601.md#r1515-close-q635-at-the-first-unverified-vertical-rutile-break)
+  verified 1,229 fixed requests. The oblique
+  mine-562 cut passed. The mine-563 vertical
+  air predicate failed before inventory. The
+  cause is open. No export or r17 exists.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
