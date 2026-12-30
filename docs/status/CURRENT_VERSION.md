@@ -735,8 +735,9 @@ in the linked task evidence, not additional owner-packet items.
   rim, not on the earlier west floor. [A private
   control](../work/v1.8.0-root-queue/records/W601.md#r1557-recover-the-supported-rim-drop-privately-and-retire-the-contradictory-q645-check) recovered the upper drop.
   The q645 comparison refused before dispatch.
-  Continuous mine-588 and mine-614 evidence
-  is still required.
+  [The q646 input](../work/v1.8.0-root-queue/records/W601.md#r1558-require-separate-mine-588-rim-and-floor-receipts-on-the-unchanged-q646-wires) distinguishes the
+  two support heights. Continuous mine-588
+  and mine-614 evidence is still required.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
