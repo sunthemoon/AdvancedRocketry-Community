@@ -741,6 +741,11 @@ in the linked task evidence, not additional owner-packet items.
   [The q634 entry](../work/v1.8.0-root-queue/records/W601.md#r1507-verify-q634-entry-and-require-both-guarded-outcomes-for-restart) verified
   the suit and mine-35. The 83 successor checks
   passed. No successor is mounted.
+  [The q634 stop](../work/v1.8.0-root-queue/records/W601.md#r1508-close-q634-at-mine-411-and-locate-the-upper-west-ledge) verified
+  mine-376 with the west approach. Mine-411
+  cleared the correct stone but slot 16 held
+  46/47 cobblestone. No successor was admitted.
+  Mine-454 and 470 were not reached.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
