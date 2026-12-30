@@ -718,7 +718,9 @@ in the linked task evidence, not additional owner-packet items.
   [The mine-481 controlled pickup](../work/v1.8.0-root-queue/records/W601.md#r1547-verify-the-mine-481-next-stance-and-identify-a-second-prelogin-refusal) passed.
   A second login refusal in m481c remains
   unexplained. [The private dig](../work/v1.8.0-root-queue/records/W601.md#r1548-verify-the-mine-481-natural-dig-and-qualify-the-next-stance-for-q643) passed on
-  fresh entry. The q643 input is qualified offline.
+  fresh entry. [The q643 entry](../work/v1.8.0-root-queue/records/W601.md#r1549-check-the-q643-native-entry-and-the-binding-of-adjacent-guarded-stances) passed
+  through mine-35. A complete parent and r17
+  are still required.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
