@@ -655,7 +655,9 @@ in the linked task evidence, not additional owner-packet items.
   control supplies a restart.
   [The q639 deployment](../work/v1.8.0-root-queue/records/W601.md#r1529-deploy-the-mine-485-floor-check-and-verify-independent-stock-receipts)
   preserves six distinct stock checks and the
-  original r17. Neither session is verified yet.
+  original r17. [The q639 entry](../work/v1.8.0-root-queue/records/W601.md#r1530-verify-the-q639-entry-and-refuse-incomplete-restart-bindings)
+  verified the source, suit and first 86 fixed
+  requests. No complete pair has been verified.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
