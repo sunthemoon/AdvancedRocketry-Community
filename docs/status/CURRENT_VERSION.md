@@ -738,6 +738,9 @@ in the linked task evidence, not additional owner-packet items.
   preserved all 848 authored groups and 607
   restart requests. The offline controls and
   unmounted calendar do not establish a live run.
+  [The q634 entry](../work/v1.8.0-root-queue/records/W601.md#r1507-verify-q634-entry-and-require-both-guarded-outcomes-for-restart) verified
+  the suit and mine-35. The 83 successor checks
+  passed. No successor is mounted.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
