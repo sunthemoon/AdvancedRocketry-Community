@@ -709,11 +709,12 @@ in the linked task evidence, not additional owner-packet items.
   13 cobblestone naturally. The narrow selection
   has only offline coverage.
   [The q632 terminal](../work/v1.8.0-root-queue/records/W601.md#r1497-verify-both-shelf-pickups-and-locate-the-missing-mine-470-stock) verified both
-  shelf pickups naturally. Mine-470 stopped at
-  37/38 cobblestone after 983 fixed passes. A
-  temporary cleanup warning preceded verified
-  removal. The west position is modeled only.
-  No export or restart followed.
+  shelf pickups naturally and stopped at mine-470
+  with 37/38 after 983 fixed passes. A temporary
+  cleanup warning preceded verified removal.
+  [The separate controls](../work/v1.8.0-root-queue/records/W601.md#r1498-separate-a-grounded-west-pickup-from-the-natural-mine-470-dig) verified a grounded
+  west pickup and natural collection in place.
+  Neither provides a continuous result or restart.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
