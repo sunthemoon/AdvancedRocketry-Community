@@ -629,6 +629,11 @@ in the linked task evidence, not additional owner-packet items.
   No restart was exported.
   The unchanged 16-session successor schedule is
   unbound. A live prefix cannot authorize r17.
+  [The private mine-462 checks](../work/v1.8.0-root-queue/records/W601.md#r1523-verify-west-collection-and-the-original-mine-462-dig-in-separate-worlds)
+  separately verified the west pickup and the
+  original cut. These results do not establish a
+  continuous inventory or identify the original
+  dropped item.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
