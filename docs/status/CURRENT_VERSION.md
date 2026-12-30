@@ -691,6 +691,10 @@ in the linked task evidence, not additional owner-packet items.
   The first 781 fixed requests passed. Mine-376
   stopped with 13/14 cobblestone south of the earlier
   X-boundary control. No restart was supplied.
+  [The southern X control](../work/v1.8.0-root-queue/records/W601.md#r1488-verify-the-separate-southern-x-pickup-with-a-controlled-player-drop) verified the
+  movement on a controlled drop. The separate
+  readback distinguishes the player from the item.
+  The natural dig remains open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
