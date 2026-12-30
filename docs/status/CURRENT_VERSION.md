@@ -682,6 +682,10 @@ in the linked task evidence, not additional owner-packet items.
   [The private west stop](../work/v1.8.0-root-queue/records/W601.md#r1536-separate-the-mine-522-server-item-key-refusal-from-the-tin-inventory-stop)
   preceded any movement. Two corrected controls
   recognize the actual server item key offline.
+  [Both controlled drops](../work/v1.8.0-root-queue/records/W601.md#r1537-verify-both-mine-522-shaft-controls-and-the-pinned-west-admission)
+  reached 19 raw tin. The first corrected north
+  input failed preflight and was retired without
+  dispatch. Neither fixture was a natural dig.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
