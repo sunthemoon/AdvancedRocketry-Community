@@ -726,7 +726,9 @@ in the linked task evidence, not additional owner-packet items.
   stopped at mine-614 after 1,353 passing fixed
   requests. Slot 21 held 23 of 24 cobblestones.
   The southern drop spans two cells. No export
-  or r17 exists.
+  or r17 exists. [The private controls](../work/v1.8.0-root-queue/records/W601.md#r1553-verify-the-southern-mine-614-control-and-the-separate-original-click)
+  reached 24 separately. A continuous mine-614
+  check is still required.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
