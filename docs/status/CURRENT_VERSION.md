@@ -696,6 +696,10 @@ in the linked task evidence, not additional owner-packet items.
   reached 14 without movement in a separate copy.
   Neither private control supplies the continuous
   parent or r17.
+  [The new comparison](../work/v1.8.0-root-queue/records/W601.md#r1490-qualify-the-separate-mine-376-south-option-on-both-intact-q631-schedules) qualified the
+  separate southern option on the unchanged 1,765
+  parent and 607 restart requests. This is an
+  offline result only.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
