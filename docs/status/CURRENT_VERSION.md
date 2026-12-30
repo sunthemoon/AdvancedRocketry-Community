@@ -619,6 +619,10 @@ in the linked task evidence, not additional owner-packet items.
   verified both rutile breaks and the intact stone
   floor with a 0.82 s vertical hold. A complete
   quarry result is still required.
+  [The offline rutile comparison](../work/v1.8.0-root-queue/records/W601.md#r1517-project-the-guarded-rutile-click-and-preserve-stock-failure-diagnostics)
+  checked the single hold change, both required
+  stone checks and the original stock diagnostics.
+  It supplies no world or terminal.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
