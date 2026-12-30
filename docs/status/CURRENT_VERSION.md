@@ -674,6 +674,11 @@ in the linked task evidence, not additional owner-packet items.
   verified 86 fixed requests. The binding tests
   reject repeated drop identities at the two
   stones. No successor was mounted.
+  [The q640 terminal](../work/v1.8.0-root-queue/records/W601.md#r1535-verify-both-guarded-stones-and-close-q640-at-the-mine-522-tin-inventory)
+  verified both natural stone pickups and
+  mine-521. Mine-522 stopped with 18 of 19 raw
+  tin. Neither shaft bottom was within the
+  three-block observation. There is no export.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
