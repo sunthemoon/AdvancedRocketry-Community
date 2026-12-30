@@ -641,7 +641,14 @@ in the linked task evidence, not additional owner-packet items.
   verified the actual transport and independent
   reader offline. [The q638 entry](../work/v1.8.0-root-queue/records/W601.md#r1526-check-the-q638-live-entry-and-reject-unbound-restart-operations)
   verified the original source and suit readbacks.
-  The full quarry and restart are not yet verified.
+  [The q638 terminal](../work/v1.8.0-root-queue/records/W601.md#r1527-close-q638-after-the-mine-485-stock-failure-and-locate-the-southern-floor)
+  verified separate natural pickups at 462 and
+  470, then stopped at mine-485 with 52 of 53
+  cobblestone in slot 17. The observed item lay
+  south of the pickup box. Its provenance and
+  readiness are unknown. The 272 later inventory
+  projections are offline only. No export or
+  restart is available.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
