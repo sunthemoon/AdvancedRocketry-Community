@@ -707,7 +707,9 @@ in the linked task evidence, not additional owner-packet items.
   before login. The disconnect cause remains open.
   [A new private entry](../work/v1.8.0-root-queue/records/W601.md#r1543-verify-the-mine-588-original-click-and-qualify-the-new-stack-guard-for-q642) passed the original
   dig without a move. The q642 full input is
-  qualified offline. It still needs a native parent.
+  qualified offline. [The live entry](../work/v1.8.0-root-queue/records/W601.md#r1544-verify-q642-entry-and-enforce-the-new-stack-evidence-before-restart)
+  passed through mine-35. The restart still
+  requires a complete parent.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
