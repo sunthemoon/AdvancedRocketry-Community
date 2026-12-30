@@ -686,10 +686,10 @@ in the linked task evidence, not additional owner-packet items.
   [The private mine-300 checks](../work/v1.8.0-root-queue/records/W601.md#r1483-verify-the-mine-300-west-pickup-and-the-original-dig-in-separate-copies) verified
   the western pickup and natural dig separately. Neither
   supplies the full parent, r17 or successors.
-  [The new mine-300 projection](../work/v1.8.0-root-queue/records/W601.md#r1484-project-the-mine-300-split-and-both-diagnostics-onto-the-full-schedule) passed
-  15 offline tests. It preserves both stock diagnostics
-  and requires the lower tin and empty area before
-  credit. The full run remains open.
+  [The fresh q630 deployment](../work/v1.8.0-root-queue/records/W601.md#r1485-bind-the-verified-mine-300-split-to-a-fresh-complete-j14-input) passed
+  20 contract, 17 transport and 29 reader checks.
+  The parent now has 1,765 fixed requests. No
+  native completion or restart is established.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
