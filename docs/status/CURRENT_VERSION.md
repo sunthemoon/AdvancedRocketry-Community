@@ -679,6 +679,9 @@ in the linked task evidence, not additional owner-packet items.
   mine-521. Mine-522 stopped with 18 of 19 raw
   tin. Neither shaft bottom was within the
   three-block observation. There is no export.
+  [The private west stop](../work/v1.8.0-root-queue/records/W601.md#r1536-separate-the-mine-522-server-item-key-refusal-from-the-tin-inventory-stop)
+  preceded any movement. Two corrected controls
+  recognize the actual server item key offline.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
