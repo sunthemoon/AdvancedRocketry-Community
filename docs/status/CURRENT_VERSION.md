@@ -619,24 +619,16 @@ in the linked task evidence, not additional owner-packet items.
   verified both rutile breaks and the intact stone
   floor with a 0.82 s vertical hold. A complete
   quarry result is still required.
-  [The offline rutile comparison](../work/v1.8.0-root-queue/records/W601.md#r1517-project-the-guarded-rutile-click-and-preserve-stock-failure-diagnostics)
-  checked the single hold change, both required
-  stone checks and the original stock diagnostics.
-  It supplies no world or terminal.
-  [The q636 deployment](../work/v1.8.0-root-queue/records/W601.md#r1518-verify-the-q636-rutile-deployment-and-unchanged-original-restart)
-  verified the two passive checks and revised click
-  offline. The 16 later sessions are unbound.
   [The q636 login timeout](../work/v1.8.0-root-queue/records/W601.md#r1519-separate-the-q636-login-timeout-from-an-independent-successful-entry)
-  preceded all gameplay. The isolated check joined
-  with the original timing. The cause is open.
-  Neither copy supplies a restart.
-  [The fresh q637 interval](../work/v1.8.0-root-queue/records/W601.md#r1520-verify-a-fresh-q637-interval-without-changing-the-fixed-schedules)
-  preserves the fixed requests and refusal rules.
-  The isolated login supplied only release time.
-  [The q637 entry](../work/v1.8.0-root-queue/records/W601.md#r1521-verify-the-q637-entry-and-reject-incomplete-rutile-or-restart-evidence)
-  verified the identity and suit sequence through
-  mine-35. All three successor actions refused an
-  incomplete chain.
+  remains unexplained. The separate login control
+  and q637 joined with the original timing.
+  [The q637 terminal](../work/v1.8.0-root-queue/records/W601.md#r1522-close-q637-at-the-mine-462-stock-check-and-locate-the-west-passage)
+  verified 975 fixed requests. At mine-462 one
+  cobblestone was beyond pickup range and slot 17
+  held 29/30. Its origin and readiness are unknown.
+  No restart was exported.
+  The unchanged 16-session successor schedule is
+  unbound. A live prefix cannot authorize r17.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
