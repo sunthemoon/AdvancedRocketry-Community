@@ -730,6 +730,10 @@ in the linked task evidence, not additional owner-packet items.
   verified the south movement in a fresh copy and
   the original dig in place. The earlier entry
   timeout remains unexplained.
+  [The full offline comparison](../work/v1.8.0-root-queue/records/W601.md#r1505-test-separate-mine-454-and-mine-470-credit-in-the-full-offline-schedule)
+  verified separate inventory checks and group
+  credit for 454 and 470. Neither has been
+  confirmed in a continuous run with these rules.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
