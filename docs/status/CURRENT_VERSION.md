@@ -718,13 +718,11 @@ in the linked task evidence, not additional owner-packet items.
   [The offline comparison](../work/v1.8.0-root-queue/records/W601.md#r1499-replay-the-guarded-mine-470-split-on-the-full-schedule-offline) preserved
   the authored scenario, refusal and diagnostics
   with 1,769 fixed requests. No queue was started.
-  [The q633 input](../work/v1.8.0-root-queue/records/W601.md#r1500-admit-the-guarded-mine-470-comparison-on-a-fresh-q633-input) matches the
-  projection. Contracts, simulated transport and
-  independent reader checks passed. No later
-  session is mounted.
-  [The q633 entry](../work/v1.8.0-root-queue/records/W601.md#r1501-check-q633-entry-and-require-the-mine-470-outcome-before-binding) verified
-  the suit and mine-35. All three successor
-  entry points refused without a complete chain.
+  [The q633 terminal](../work/v1.8.0-root-queue/records/W601.md#r1502-verify-the-floor-response-and-isolate-the-mine-454-stock-stop) verified
+  the west floor response at 375 and stopped at
+  mine-454 with 22/23 cobblestone. The temporary
+  cleanup warning preceded verified removal.
+  Mine-470 was not reached and no restart exists.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
