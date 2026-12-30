@@ -726,6 +726,10 @@ in the linked task evidence, not additional owner-packet items.
   [The private m454a entry](../work/v1.8.0-root-queue/records/W601.md#r1503-separate-the-m454a-entry-timeout-from-the-unplayed-south-pickup) failed before any control action.
   The server recorded a disconnect; the cause
   remains open.
+  [The separate mine-454 controls](../work/v1.8.0-root-queue/records/W601.md#r1504-confirm-one-south-pickup-and-one-unmodified-mine-454-dig-separately)
+  verified the south movement in a fresh copy and
+  the original dig in place. The earlier entry
+  timeout remains unexplained.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
