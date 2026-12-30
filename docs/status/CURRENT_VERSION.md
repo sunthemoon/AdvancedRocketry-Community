@@ -667,6 +667,9 @@ in the linked task evidence, not additional owner-packet items.
   reached 52 with one guarded stance change.
   It verifies a player drop, not a continuous
   dig or restart.
+  [The q640 deployment](../work/v1.8.0-root-queue/records/W601.md#r1533-deploy-the-optional-mine-484-south-stance-without-changing-either-fixed-wire)
+  retains the west option and checks a separate
+  south stance. Both fixed wires are unchanged.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
