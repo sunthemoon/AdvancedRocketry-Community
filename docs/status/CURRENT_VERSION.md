@@ -708,6 +708,9 @@ in the linked task evidence, not additional owner-packet items.
   [The original upper dig](../work/v1.8.0-root-queue/records/W601.md#r1494-keep-natural-mine-375-stock-ahead-of-all-conditional-movement) verified
   13 cobblestone naturally. The narrow selection
   has only offline coverage.
+  [The q632 input](../work/v1.8.0-root-queue/records/W601.md#r1495-bind-the-narrow-rim-decision-to-the-unchanged-q632-quarry-and-restart) keeps both
+  original schedules. It has offline qualification
+  only. The 16 successors remain unmounted.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
