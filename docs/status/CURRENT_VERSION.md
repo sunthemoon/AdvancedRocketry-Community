@@ -701,6 +701,10 @@ in the linked task evidence, not additional owner-packet items.
   The first 778 fixed requests passed. Mine-375
   stopped at 12/13 cobblestone on the upper edge.
   No mine-376, export or restart followed.
+  [The west pickup](../work/v1.8.0-root-queue/records/W601.md#r1493-measure-west-collection-of-a-grounded-item-on-the-upper-rim) verified a grounded
+  item on the same overhang in a private copy.
+  It did not exercise the narrow interval or
+  supply a restart.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
