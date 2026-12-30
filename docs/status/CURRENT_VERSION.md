@@ -729,8 +729,11 @@ in the linked task evidence, not additional owner-packet items.
   or r17 exists. [The private controls](../work/v1.8.0-root-queue/records/W601.md#r1553-verify-the-southern-mine-614-control-and-the-separate-original-click)
   reached 24 separately. [The q644 input](../work/v1.8.0-root-queue/records/W601.md#r1554-deploy-the-two-cell-south-guard-for-q644-and-qualify-the-exact-dispatch)
   is qualified offline. [Entry](../work/v1.8.0-root-queue/records/W601.md#r1555-verify-q644-entry-and-require-the-southern-pickup-evidence-before-binding) passed
-  through mine-35. A continuous mine-614 check
-  is still required.
+  through mine-35. [The q644 terminal](../work/v1.8.0-root-queue/records/W601.md#r1556-close-q644-at-the-supported-upper-rim-of-mine-588)
+  stopped at mine-588 after 1,300 passing fixed
+  requests. A ready item remained on the upper
+  rim, not on the earlier west floor. Mine-614
+  still needs continuous evidence.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
