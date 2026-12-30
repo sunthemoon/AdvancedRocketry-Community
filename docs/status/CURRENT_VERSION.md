@@ -750,6 +750,10 @@ in the linked task evidence, not additional owner-packet items.
   verified a single west-ledge pickup and a
   natural cut. Neither replaces the stopped
   continuous result.
+  [The combined projection](../work/v1.8.0-root-queue/records/W601.md#r1510-verify-independent-credit-for-mine-411-and-both-later-pickups-offline)
+  verified separate group credit for 411, 454
+  and 470 offline. Continuous verification is
+  still open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
