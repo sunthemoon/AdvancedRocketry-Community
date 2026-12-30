@@ -741,6 +741,10 @@ in the linked task evidence, not additional owner-packet items.
   [The q635 deployment](../work/v1.8.0-root-queue/records/W601.md#r1511-deploy-the-west-ledge-option-and-verify-all-three-q635-stock-splits)
   verified the combined schedule offline. The
   continuous checks for 411, 454 and 470 are open.
+  [The q635 entry](../work/v1.8.0-root-queue/records/W601.md#r1512-verify-the-q635-entry-and-require-separate-stock-records-before-restart)
+  verified the source and the prefix through
+  mine-35. The restart checks passed without
+  admitting a continuation.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
