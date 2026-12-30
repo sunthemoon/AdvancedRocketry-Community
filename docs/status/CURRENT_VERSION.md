@@ -715,6 +715,9 @@ in the linked task evidence, not additional owner-packet items.
   [The separate controls](../work/v1.8.0-root-queue/records/W601.md#r1498-separate-a-grounded-west-pickup-from-the-natural-mine-470-dig) verified a grounded
   west pickup and natural collection in place.
   Neither provides a continuous result or restart.
+  [The offline comparison](../work/v1.8.0-root-queue/records/W601.md#r1499-replay-the-guarded-mine-470-split-on-the-full-schedule-offline) preserved
+  the authored scenario, refusal and diagnostics
+  with 1,769 fixed requests. No queue was started.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
