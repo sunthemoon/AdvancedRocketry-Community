@@ -709,7 +709,9 @@ in the linked task evidence, not additional owner-packet items.
   dig without a move. The q642 full input is
   qualified offline. [The live entry](../work/v1.8.0-root-queue/records/W601.md#r1544-verify-q642-entry-and-enforce-the-new-stack-evidence-before-restart)
   passed through mine-35. The restart still
-  requires a complete parent.
+  requires a complete parent. [The r17 furnace inputs](../work/v1.8.0-root-queue/records/W601.md#r1545-balance-the-r17-furnace-clicks-from-the-aluminum-stock-to-the-wafer-inventory)
+  balance offline. Native processing
+  and the actual observation budget remain open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
