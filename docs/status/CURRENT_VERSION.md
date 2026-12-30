@@ -734,6 +734,10 @@ in the linked task evidence, not additional owner-packet items.
   verified separate inventory checks and group
   credit for 454 and 470. Neither has been
   confirmed in a continuous run with these rules.
+  [The q634 input](../work/v1.8.0-root-queue/records/W601.md#r1506-admit-the-south-pickup-and-retain-the-later-west-check-in-q634)
+  preserved all 848 authored groups and 607
+  restart requests. The offline controls and
+  unmounted calendar do not establish a live run.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
