@@ -690,6 +690,10 @@ in the linked task evidence, not additional owner-packet items.
   reached 19 tin without movement. The q641
   input keeps 848 groups and 1,791 fixed
   requests. Its restart wire is unchanged.
+  [The q641 entry](../work/v1.8.0-root-queue/records/W601.md#r1539-verify-the-q641-entry-and-distinguish-tin-from-its-support-at-restart)
+  verified 86 fixed requests. A single UUID
+  cannot credit both mine-521 and mine-522.
+  The restart still needs a complete parent.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
