@@ -657,7 +657,12 @@ in the linked task evidence, not additional owner-packet items.
   preserves six distinct stock checks and the
   original r17. [The q639 entry](../work/v1.8.0-root-queue/records/W601.md#r1530-verify-the-q639-entry-and-refuse-incomplete-restart-bindings)
   verified the source, suit and first 86 fixed
-  requests. No complete pair has been verified.
+  requests. [The q639 terminal](../work/v1.8.0-root-queue/records/W601.md#r1531-close-q639-at-the-mine-484-stock-check-with-the-lower-stone-intact)
+  stopped at mine-484 with 51 of 52 in slot 17.
+  A grounded item was south of the retained
+  lower stone. The west rule did not move the
+  actor. Mine-485 was not reached. No export
+  or restart is available.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
