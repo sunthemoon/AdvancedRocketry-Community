@@ -700,6 +700,9 @@ in the linked task evidence, not additional owner-packet items.
   separate southern option on the unchanged 1,765
   parent and 607 restart requests. This is an
   offline result only.
+  [The q631 entry](../work/v1.8.0-root-queue/records/W601.md#r1491-verify-q631-entry-and-require-the-deployed-southern-option-before-binding) verified identity and
+  86 fixed requests. The 65 binding checks did not
+  supply a restart.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
