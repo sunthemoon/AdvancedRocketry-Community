@@ -723,6 +723,9 @@ in the linked task evidence, not additional owner-packet items.
   mine-454 with 22/23 cobblestone. The temporary
   cleanup warning preceded verified removal.
   Mine-470 was not reached and no restart exists.
+  [The private m454a entry](../work/v1.8.0-root-queue/records/W601.md#r1503-separate-the-m454a-entry-timeout-from-the-unplayed-south-pickup) failed before any control action.
+  The server recorded a disconnect; the cause
+  remains open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
