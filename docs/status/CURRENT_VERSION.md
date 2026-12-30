@@ -702,6 +702,9 @@ in the linked task evidence, not additional owner-packet items.
   mine-588 the required new stack in slot 21
   was absent. A cobblestone was observed west
   of the target. No world was exported.
+  [The private west pickup](../work/v1.8.0-root-queue/records/W601.md#r1542-verify-the-west-pickup-and-separate-the-mine-588-login-refusal-from-the-dig)
+  succeeded. The first natural attempt stopped
+  before login. The disconnect cause remains open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
