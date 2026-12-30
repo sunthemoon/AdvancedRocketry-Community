@@ -670,6 +670,10 @@ in the linked task evidence, not additional owner-packet items.
   [The q640 deployment](../work/v1.8.0-root-queue/records/W601.md#r1533-deploy-the-optional-mine-484-south-stance-without-changing-either-fixed-wire)
   retains the west option and checks a separate
   south stance. Both fixed wires are unchanged.
+  [The q640 entry](../work/v1.8.0-root-queue/records/W601.md#r1534-verify-the-q640-entry-and-keep-the-two-southern-stock-receipts-separate)
+  verified 86 fixed requests. The binding tests
+  reject repeated drop identities at the two
+  stones. No successor was mounted.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
