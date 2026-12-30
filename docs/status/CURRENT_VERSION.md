@@ -693,6 +693,10 @@ in the linked task evidence, not additional owner-packet items.
   [The q641 entry](../work/v1.8.0-root-queue/records/W601.md#r1539-verify-the-q641-entry-and-distinguish-tin-from-its-support-at-restart)
   verified 86 fixed requests. A single UUID
   cannot credit both mine-521 and mine-522.
+  [The continuous q641 prefix](../work/v1.8.0-root-queue/records/W601.md#r1540-verify-the-continuous-q641-tin-and-rutile-stocks-through-mine-563)
+  verified 1,244 fixed requests through the
+  lower stone at mine-563. All three earlier
+  inventory stops passed in this parent.
   The restart still needs a complete parent.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
