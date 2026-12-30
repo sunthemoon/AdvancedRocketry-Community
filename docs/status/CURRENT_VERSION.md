@@ -690,6 +690,10 @@ in the linked task evidence, not additional owner-packet items.
   20 contract, 17 transport and 29 reader checks.
   The parent now has 1,765 fixed requests. No
   native completion or restart is established.
+  [The q630 entry](../work/v1.8.0-root-queue/records/W601.md#r1486-verify-the-q630-entry-and-bind-the-restart-checks-to-the-actual-mine-300-policy) verified the original
+  identity, suit sequence and 86 requests through
+  mine-35. The 61 binding checks passed. The full
+  parent and r17 remain open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
