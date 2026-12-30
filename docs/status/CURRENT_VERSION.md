@@ -686,14 +686,11 @@ in the linked task evidence, not additional owner-packet items.
   [The private mine-300 checks](../work/v1.8.0-root-queue/records/W601.md#r1483-verify-the-mine-300-west-pickup-and-the-original-dig-in-separate-copies) verified
   the western pickup and natural dig separately. Neither
   supplies the full parent, r17 or successors.
-  [The fresh q630 deployment](../work/v1.8.0-root-queue/records/W601.md#r1485-bind-the-verified-mine-300-split-to-a-fresh-complete-j14-input) passed
-  20 contract, 17 transport and 29 reader checks.
-  The parent now has 1,765 fixed requests. No
-  native completion or restart is established.
-  [The q630 entry](../work/v1.8.0-root-queue/records/W601.md#r1486-verify-the-q630-entry-and-bind-the-restart-checks-to-the-actual-mine-300-policy) verified the original
-  identity, suit sequence and 86 requests through
-  mine-35. The 61 binding checks passed. The full
-  parent and r17 remain open.
+  [The q630 comparison](../work/v1.8.0-root-queue/records/W601.md#r1487-verify-the-continuous-mine-300-pickup-and-close-q630-at-the-southern-x-crossing) verified mine-300
+  naturally and mine-375 with one shelf movement.
+  The first 781 fixed requests passed. Mine-376
+  stopped with 13/14 cobblestone south of the earlier
+  X-boundary control. No restart was supplied.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
