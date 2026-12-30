@@ -718,6 +718,10 @@ in the linked task evidence, not additional owner-packet items.
   [The offline comparison](../work/v1.8.0-root-queue/records/W601.md#r1499-replay-the-guarded-mine-470-split-on-the-full-schedule-offline) preserved
   the authored scenario, refusal and diagnostics
   with 1,769 fixed requests. No queue was started.
+  [The q633 input](../work/v1.8.0-root-queue/records/W601.md#r1500-admit-the-guarded-mine-470-comparison-on-a-fresh-q633-input) matches the
+  projection. Contracts, simulated transport and
+  independent reader checks passed. No later
+  session is mounted.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
