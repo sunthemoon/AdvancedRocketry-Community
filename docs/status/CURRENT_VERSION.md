@@ -634,6 +634,10 @@ in the linked task evidence, not additional owner-packet items.
   original cut. These results do not establish a
   continuous inventory or identify the original
   dropped item.
+  [The mine-462 projection](../work/v1.8.0-root-queue/records/W601.md#r1524-project-the-mine-462-stock-split-without-transferring-the-mine-470-guard)
+  preserved the original stock requirement and
+  confirmed that neither west guard can substitute
+  for the other. Full deployment remains open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
