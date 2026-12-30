@@ -663,6 +663,10 @@ in the linked task evidence, not additional owner-packet items.
   lower stone. The west rule did not move the
   actor. Mine-485 was not reached. No export
   or restart is available.
+  [The separate south control](../work/v1.8.0-root-queue/records/W601.md#r1532-verify-the-supported-south-pickup-around-the-intact-mine-484-lower-stone)
+  reached 52 with one guarded stance change.
+  It verifies a player drop, not a continuous
+  dig or restart.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
