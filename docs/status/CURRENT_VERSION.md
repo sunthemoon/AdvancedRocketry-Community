@@ -649,6 +649,10 @@ in the linked task evidence, not additional owner-packet items.
   readiness are unknown. The 272 later inventory
   projections are offline only. No export or
   restart is available.
+  [Two mine-485 controls](../work/v1.8.0-root-queue/records/W601.md#r1528-confirm-the-southern-mine-485-pickup-separately-from-the-original-dig)
+  verified the original stock requirement
+  separately with and without a move. Neither
+  control supplies a restart.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
