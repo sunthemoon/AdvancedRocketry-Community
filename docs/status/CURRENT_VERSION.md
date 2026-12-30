@@ -633,6 +633,10 @@ in the linked task evidence, not additional owner-packet items.
   [The fresh q637 interval](../work/v1.8.0-root-queue/records/W601.md#r1520-verify-a-fresh-q637-interval-without-changing-the-fixed-schedules)
   preserves the fixed requests and refusal rules.
   The isolated login supplied only release time.
+  [The q637 entry](../work/v1.8.0-root-queue/records/W601.md#r1521-verify-the-q637-entry-and-reject-incomplete-rutile-or-restart-evidence)
+  verified the identity and suit sequence through
+  mine-35. All three successor actions refused an
+  incomplete chain.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
