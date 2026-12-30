@@ -712,6 +712,9 @@ in the linked task evidence, not additional owner-packet items.
   requires a complete parent. [The r17 furnace inputs](../work/v1.8.0-root-queue/records/W601.md#r1545-balance-the-r17-furnace-clicks-from-the-aluminum-stock-to-the-wafer-inventory)
   balance offline. Native processing
   and the actual observation budget remain open.
+  [The q642 terminal](../work/v1.8.0-root-queue/records/W601.md#r1546-close-q642-at-mine-481-and-check-the-next-authored-stance-against-the-west-landing) stopped at mine-481
+  with 48 of 49 cobblestones. The new mine-588
+  rule was not reached. No restart is authorized.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
