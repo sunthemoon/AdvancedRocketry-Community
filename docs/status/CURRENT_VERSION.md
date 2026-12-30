@@ -732,8 +732,11 @@ in the linked task evidence, not additional owner-packet items.
   through mine-35. [The q644 terminal](../work/v1.8.0-root-queue/records/W601.md#r1556-close-q644-at-the-supported-upper-rim-of-mine-588)
   stopped at mine-588 after 1,300 passing fixed
   requests. A ready item remained on the upper
-  rim, not on the earlier west floor. Mine-614
-  still needs continuous evidence.
+  rim, not on the earlier west floor. [A private
+  control](../work/v1.8.0-root-queue/records/W601.md#r1557-recover-the-supported-rim-drop-privately-and-retire-the-contradictory-q645-check) recovered the upper drop.
+  The q645 comparison refused before dispatch.
+  Continuous mine-588 and mine-614 evidence
+  is still required.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
