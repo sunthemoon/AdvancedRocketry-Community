@@ -639,7 +639,9 @@ in the linked task evidence, not additional owner-packet items.
   confirmed that neither west guard can substitute
   for the other. [The q638 deployment](../work/v1.8.0-root-queue/records/W601.md#r1525-verify-the-deployed-q638-passage-and-independent-stock-credits)
   verified the actual transport and independent
-  reader offline. The continuous result is pending.
+  reader offline. [The q638 entry](../work/v1.8.0-root-queue/records/W601.md#r1526-check-the-q638-live-entry-and-reject-unbound-restart-operations)
+  verified the original source and suit readbacks.
+  The full quarry and restart are not yet verified.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
