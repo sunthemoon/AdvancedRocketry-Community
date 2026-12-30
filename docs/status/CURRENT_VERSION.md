@@ -696,13 +696,11 @@ in the linked task evidence, not additional owner-packet items.
   reached 14 without movement in a separate copy.
   Neither private control supplies the continuous
   parent or r17.
-  [The new comparison](../work/v1.8.0-root-queue/records/W601.md#r1490-qualify-the-separate-mine-376-south-option-on-both-intact-q631-schedules) qualified the
-  separate southern option on the unchanged 1,765
-  parent and 607 restart requests. This is an
-  offline result only.
-  [The q631 entry](../work/v1.8.0-root-queue/records/W601.md#r1491-verify-q631-entry-and-require-the-deployed-southern-option-before-binding) verified identity and
-  86 fixed requests. The 65 binding checks did not
-  supply a restart.
+  [The q631 terminal](../work/v1.8.0-root-queue/records/W601.md#r1492-verify-the-upper-detour-and-close-q631-at-the-mine-375-shelf-rim) verified the
+  mine-268 detour and natural mine-300 pickup.
+  The first 778 fixed requests passed. Mine-375
+  stopped at 12/13 cobblestone on the upper edge.
+  No mine-376, export or restart followed.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
