@@ -705,6 +705,9 @@ in the linked task evidence, not additional owner-packet items.
   item on the same overhang in a private copy.
   It did not exercise the narrow interval or
   supply a restart.
+  [The original upper dig](../work/v1.8.0-root-queue/records/W601.md#r1494-keep-natural-mine-375-stock-ahead-of-all-conditional-movement) verified
+  13 cobblestone naturally. The narrow selection
+  has only offline coverage.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
