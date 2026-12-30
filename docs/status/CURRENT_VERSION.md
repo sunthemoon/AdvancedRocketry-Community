@@ -571,180 +571,42 @@ in the linked task evidence, not additional owner-packet items.
   occurred. Cleanup reported an error before the input copy
   was removed. The [private west control](../work/v1.8.0-root-queue/records/W601.md#r1416-collect-one-controlled-item-west-of-the-retained-lower-stone)
   passed for a player drop. The [fresh natural cut](../work/v1.8.0-root-queue/records/W601.md#r1419-verify-the-original-cut-without-a-stance-change)
-  passed without movement. A natural west pickup was
-  not observed. [The new q622 input](../work/v1.8.0-root-queue/records/W601.md#r1421-qualify-the-upper-pickup-on-the-new-continuous-input)
-  passed offline verification only. [The full attempt](../work/v1.8.0-root-queue/records/W601.md#r1428-separate-the-q622-login-timeout-from-the-upper-cut)
-  timed out before login. No mining or r17 ran. The
-  cause of the missing Forge login receipts is open. The
-  [entry-only comparison](../work/v1.8.0-root-queue/records/W601.md#r1430-verify-a-fresh-entry-without-running-the-quarry)
-  completed the original identity request. It did not
-  run any gameplay or supply a world.
-  [The q623 comparison](../work/v1.8.0-root-queue/records/W601.md#r1436-preserve-the-mine-399-inventory-failure-and-southwest-item)
-  verified the suit sequence and both natural shelf
-  pickups. It stopped at mine-399 after 823 fixed
-  requests. Slot 16 held 35/36 cobblestone. No world
-  was exported. [The southwest control](../work/v1.8.0-root-queue/records/W601.md#r1437-collect-one-controlled-drop-in-the-southwest-pocket)
-  collected one controlled drop. The separate original
-  dig did not run: [entry timed out](../work/v1.8.0-root-queue/records/W601.md#r1438-separate-the-prejoin-timeout-from-the-original-dig)
-  with the same missing login receipts as q622.
-  [The fresh input](../work/v1.8.0-root-queue/records/W601.md#r1439-check-a-fresh-copy-of-the-unplayed-mine-399-input)
-  [completed the original dig](../work/v1.8.0-root-queue/records/W601.md#r1440-verify-the-original-mine-399-dig-in-a-fresh-session)
-  without movement. The login timeout remains open.
-  [The continuous comparison](../work/v1.8.0-root-queue/records/W601.md#r1441-prepare-the-continuous-quarry-with-a-guarded-southwest-pickup)
-  [stopped at mine-376](../work/v1.8.0-root-queue/records/W601.md#r1444-close-q624-at-the-mine-376-x-boundary)
-  after 777 passing requests. The item crossed X = 31.
-  Slot 16 held 13/14 cobblestone. Neither mine-399 nor
-  r17 ran. The first X control failed offline because
-  the starting stance could already reach the item.
-  [The controlled X pickup](../work/v1.8.0-root-queue/records/W601.md#r1446-collect-a-player-drop-across-the-x-boundary)
-  and [the original cut](../work/v1.8.0-root-queue/records/W601.md#r1448-verify-the-original-cut-with-a-west-cell-pickup)
-  both reached 14. The latter used the earlier west
-  cell. Natural recovery at X = 31 remains unobserved.
-  [The new input](../work/v1.8.0-root-queue/records/W601.md#r1449-preserve-both-fixed-wires-with-a-separate-x-observation)
-  and [reader](../work/v1.8.0-root-queue/records/W601.md#r1450-qualify-the-q625-controller-without-launching-it)
-  kept both fixed wires. [The q625 entry](../work/v1.8.0-root-queue/records/W601.md#r1451-verify-q625-entry-and-require-the-matching-restart-source)
-  verified the suit and mine-35. [The additional failure
-  diagnostics](../work/v1.8.0-root-queue/records/W601.md#r1452-compare-failure-only-sampling-at-166-unobserved-sites)
-  are offline only. They were not applied to q625.
-  [The q625 terminal](../work/v1.8.0-root-queue/records/W601.md#r1454-close-q625-at-the-second-aluminum-cut)
-  matched 1,119 passing fixed requests through the
-  upper aluminum cut. The lower cut failed the air
-  check before stock. The pose matched; the cause is
-  open. There is no export, r17 or restart source.
-  [The two-cut control](../work/v1.8.0-root-queue/records/W601.md#r1455-verify-the-two-vertical-aluminum-cuts-in-a-fresh-pocket)
-  verified both breaks and the intact stone floor with
-  a 0.82 s lower hold. Continuous verification is open.
-  [The q626 comparison](../work/v1.8.0-root-queue/records/W601.md#r1457-check-q626-dispatch-and-independent-readback-without-launch)
-  qualified offline with 1,723 fixed parent requests
-  and the original 607 child requests. Its successor
-  calendar does not supply a world.
-  [The q626 entry](../work/v1.8.0-root-queue/records/W601.md#r1458-verify-the-q626-entry-and-isolate-the-restart-reader)
-  matched the suit and mine-35. The separate restart
-  reader passed 37 tests, not a native restart.
-  [The q626 terminal](../work/v1.8.0-root-queue/records/W601.md#r1460-close-q626-at-the-mine-521-ledge)
-  verified movement at mine-505. Mine-521 stopped with
-  23/24 cobblestone on the high ledge. No r17 or export
-  exists. [Clock adjustments](../work/v1.8.0-root-queue/records/W601.md#r1467-reconcile-the-q626-wall-clock-gap-with-windows-time-steps)
-  explain the mine-438 timestamp gap. Actual elapsed
-  time is not independently available.
-  [The two ledge setups](../work/v1.8.0-root-queue/records/W601.md#r1462-verify-the-decimal-placement-before-checking-old-stock)
-  stopped before a pickup attempt. Correcting Z verified
-  the placement but not the prior inventory.
-  [The sampled Q drop](../work/v1.8.0-root-queue/records/W601.md#r1463-collect-a-single-controlled-drop-on-the-northern-tin-edge)
-  verified one northern ledge move and all 19 slots.
-  It cannot establish the earlier landing positions.
-  [The original dig](../work/v1.8.0-root-queue/records/W601.md#r1464-verify-the-original-mine-521-dig-with-the-new-ledge-check)
-  passed without a pickup move in a separate short.
-  Neither short supplies a continuation world.
-  [The q627 input](../work/v1.8.0-root-queue/records/W601.md#r1465-bind-the-ledge-control-to-the-unchanged-full-quarry-requests)
-  retains both fixed sequences and the restart code.
-  Its 22 contract tests and 18 reader tests are offline.
-  [The q627 entry](../work/v1.8.0-root-queue/records/W601.md#r1466-verify-the-q627-entry-and-the-deployed-ledge-reader)
-  confirmed all five suit checks and 86 requests through
-  mine-35. The 41 binding tests do not supply a world.
-  [The q627 terminal](../work/v1.8.0-root-queue/records/W601.md#r1468-close-q627-after-the-mine-437-west-ledge-drop)
-  verified 907 passing fixed requests and stopped at
-  mine-437 with 8/9 cobblestone. The western item was
-  outside pickup reach. No export or r17 exists.
-  [The two private checks](../work/v1.8.0-root-queue/records/W601.md#r1469-verify-the-mine-437-west-pickup-and-original-dig-separately)
-  verified the west ledge movement on a controlled drop
-  and a separate original dig without a move. Both
-  reached 9/9. Neither proves a full session.
-  [The q628 comparison](../work/v1.8.0-root-queue/records/W601.md#r1470-check-the-q628-stock-split-and-failure-capture-offline) passed
-  24 contract tests and seven transport tests offline.
-  [The in-window check](../work/v1.8.0-root-queue/records/W601.md#r1471-qualify-the-q628-controller-and-deployed-reader-without-starting-a-session) confirmed both
-  runtime sequences. The reader passed 22 tests and
-  the controller passed eight time cases.
-  [The q628 entry](../work/v1.8.0-root-queue/records/W601.md#r1472-verify-the-q628-entry-and-require-the-deployed-west-pickup-for-a-restart) matched identity,
-  the five suit markers and 86 fixed requests through
-  mine-35. The 46 restart binding checks did not
-  provide a continuation world.
-  [The q628 terminal](../work/v1.8.0-root-queue/records/W601.md#r1473-verify-the-continuous-lower-aluminum-cut-and-close-q628-at-mine-538) verified 1,129
-  fixed requests including the two vertical aluminum cuts.
-  Mine-538 stopped at the air check. There is no export
-  or r17.
-  [The private comparison](../work/v1.8.0-root-queue/records/W601.md#r1474-distinguish-aluminum-breaks-from-stone-follow-through-and-the-mine-548-stock-miss) failed
-  at the mine-548 stock check after six exact ore
-  breaks and six stone or support follow-throughs.
-  The missing stock component is unverified.
-  [The revised short](../work/v1.8.0-root-queue/records/W601.md#r1475-verify-the-mine-540-abort-on-the-original-aluminum-target) stopped with a
-  recorded mine-540 abort on the expected target.
-  The conditional pickup did not run.
-  [The feedback comparison](../work/v1.8.0-root-queue/records/W601.md#r1476-verify-the-bounded-release-on-fifteen-cuts-and-isolate-the-mine-551-stock-failure) verified
-  15 single-target breaks and failed at mine-551
-  stock. The new 548 step was not needed.
-  [The isolated final pickup](../work/v1.8.0-root-queue/records/W601.md#r1477-verify-the-isolated-final-aluminum-stock-without-another-dig-in-the-prefix) verified
-  13 raw aluminum without movement. The m538c
-  stock failure is unchanged.
-  [Controlled pickups](../work/v1.8.0-root-queue/records/W601.md#r1478-verify-both-pickup-policies-and-correct-the-half-block-offset-at-mine-551) verified
-  one 548 stance and both 551 stances, including
-  the decimal Z correction. The full quarry and
-  restart remain open.
-  [The q629 stop](../work/v1.8.0-root-queue/records/W601.md#r1482-close-q629-at-mine-300-and-separate-both-stock-observations) verified 619 fixed
-  requests and stopped at mine-300 with 8/9 cobblestone
-  in slot 15. The collector projection passed 12 tests.
-  [The private mine-300 checks](../work/v1.8.0-root-queue/records/W601.md#r1483-verify-the-mine-300-west-pickup-and-the-original-dig-in-separate-copies) verified
-  the western pickup and natural dig separately. Neither
-  supplies the full parent, r17 or successors.
-  [The q630 comparison](../work/v1.8.0-root-queue/records/W601.md#r1487-verify-the-continuous-mine-300-pickup-and-close-q630-at-the-southern-x-crossing) verified mine-300
-  naturally and mine-375 with one shelf movement.
-  The first 781 fixed requests passed. Mine-376
-  stopped with 13/14 cobblestone south of the earlier
-  X-boundary control. No restart was supplied.
-  [The controlled southern crossing](../work/v1.8.0-root-queue/records/W601.md#r1488-verify-the-separate-southern-x-pickup-with-a-controlled-player-drop)
-  verified one movement. [The original dig](../work/v1.8.0-root-queue/records/W601.md#r1489-verify-the-untouched-mine-376-dig-with-the-southern-option-available)
-  reached 14 without movement in a separate copy.
-  Neither private control supplies the continuous
-  parent or r17.
-  [The q631 terminal](../work/v1.8.0-root-queue/records/W601.md#r1492-verify-the-upper-detour-and-close-q631-at-the-mine-375-shelf-rim) verified the
-  mine-268 detour and natural mine-300 pickup.
-  The first 778 fixed requests passed. Mine-375
-  stopped at 12/13 cobblestone on the upper edge.
-  No mine-376, export or restart followed.
-  [The west pickup](../work/v1.8.0-root-queue/records/W601.md#r1493-measure-west-collection-of-a-grounded-item-on-the-upper-rim) verified a grounded
-  item on the same overhang in a private copy.
-  It did not exercise the narrow interval or
-  supply a restart.
-  [The original upper dig](../work/v1.8.0-root-queue/records/W601.md#r1494-keep-natural-mine-375-stock-ahead-of-all-conditional-movement) verified
-  13 cobblestone naturally. The narrow selection
-  has only offline coverage.
-  [The q632 terminal](../work/v1.8.0-root-queue/records/W601.md#r1497-verify-both-shelf-pickups-and-locate-the-missing-mine-470-stock) verified both
-  shelf pickups naturally and stopped at mine-470
-  with 37/38 after 983 fixed passes. A temporary
-  cleanup warning preceded verified removal.
-  [The separate controls](../work/v1.8.0-root-queue/records/W601.md#r1498-separate-a-grounded-west-pickup-from-the-natural-mine-470-dig) verified a grounded
-  west pickup and natural collection in place.
-  Neither provides a continuous result or restart.
-  [The offline comparison](../work/v1.8.0-root-queue/records/W601.md#r1499-replay-the-guarded-mine-470-split-on-the-full-schedule-offline) preserved
-  the authored scenario, refusal and diagnostics
-  with 1,769 fixed requests. No queue was started.
-  [The q633 terminal](../work/v1.8.0-root-queue/records/W601.md#r1502-verify-the-floor-response-and-isolate-the-mine-454-stock-stop) verified
-  the west floor response at 375 and stopped at
-  mine-454 with 22/23 cobblestone. The temporary
-  cleanup warning preceded verified removal.
-  Mine-470 was not reached and no restart exists.
-  [The private m454a entry](../work/v1.8.0-root-queue/records/W601.md#r1503-separate-the-m454a-entry-timeout-from-the-unplayed-south-pickup) failed before any control action.
-  The server recorded a disconnect; the cause
-  remains open.
-  [The separate mine-454 controls](../work/v1.8.0-root-queue/records/W601.md#r1504-confirm-one-south-pickup-and-one-unmodified-mine-454-dig-separately)
-  verified the south movement in a fresh copy and
-  the original dig in place. The earlier entry
-  timeout remains unexplained.
-  [The full offline comparison](../work/v1.8.0-root-queue/records/W601.md#r1505-test-separate-mine-454-and-mine-470-credit-in-the-full-offline-schedule)
-  verified separate inventory checks and group
-  credit for 454 and 470. Neither has been
-  confirmed in a continuous run with these rules.
-  [The q634 stop](../work/v1.8.0-root-queue/records/W601.md#r1508-close-q634-at-mine-411-and-locate-the-upper-west-ledge)
-  verified the west-cell approach at 376 but left
-  46/47 in slot 16 at mine-411. The separate
-  controlled and natural cuts each reached 47.
-  [The q635 deployment](../work/v1.8.0-root-queue/records/W601.md#r1511-deploy-the-west-ledge-option-and-verify-all-three-q635-stock-splits)
-  verified the combined schedule offline. The
-  continuous checks for 411, 454 and 470 are open.
+  passed without movement in that copy. The
+  [q633 floor response](../work/v1.8.0-root-queue/records/W601.md#r1502-verify-the-floor-response-and-isolate-the-mine-454-stock-stop)
+  later verified a west pickup at 375. The separate
+  [narrow rim selection](../work/v1.8.0-root-queue/records/W601.md#r1493-measure-west-collection-of-a-grounded-item-on-the-upper-rim)
+  still has offline coverage only. The
+  [q634 west-cell approach](../work/v1.8.0-root-queue/records/W601.md#r1508-close-q634-at-mine-411-and-locate-the-upper-west-ledge)
+  at 376 does not establish live recovery at the
+  [X boundary](../work/v1.8.0-root-queue/records/W601.md#r1446-collect-a-player-drop-across-the-x-boundary) or the
+  [southern control](../work/v1.8.0-root-queue/records/W601.md#r1488-verify-the-separate-southern-x-pickup-with-a-controlled-player-drop).
+  The [q628 terminal](../work/v1.8.0-root-queue/records/W601.md#r1473-verify-the-continuous-lower-aluminum-cut-and-close-q628-at-mine-538)
+  verified both vertical aluminum cuts, superseding
+  the open continuous mine-536 check. It failed the
+  air check at mine-538. The cause of the
+  [q625 lower air failure](../work/v1.8.0-root-queue/records/W601.md#r1454-close-q625-at-the-second-aluminum-cut)
+  remains unknown. The [private feedback test](../work/v1.8.0-root-queue/records/W601.md#r1476-verify-the-bounded-release-on-fifteen-cuts-and-isolate-the-mine-551-stock-failure)
+  verified 15 breaks but failed stock at 551.
+  [The controlled pickups](../work/v1.8.0-root-queue/records/W601.md#r1478-verify-both-pickup-policies-and-correct-the-half-block-offset-at-mine-551)
+  do not identify either that item or the missing
+  [earlier mine-548 stock](../work/v1.8.0-root-queue/records/W601.md#r1474-distinguish-aluminum-breaks-from-stone-follow-through-and-the-mine-548-stock-miss).
+  Earlier [ledge setup observations](../work/v1.8.0-root-queue/records/W601.md#r1462-verify-the-decimal-placement-before-checking-old-stock)
+  and the independent elapsed time across the
+  [mine-438 clock adjustment](../work/v1.8.0-root-queue/records/W601.md#r1467-reconcile-the-q626-wall-clock-gap-with-windows-time-steps)
+  remain unverified. The entry failures in
+  [q622](../work/v1.8.0-root-queue/records/W601.md#r1428-separate-the-q622-login-timeout-from-the-upper-cut),
+  [m399b](../work/v1.8.0-root-queue/records/W601.md#r1438-separate-the-prejoin-timeout-from-the-original-dig) and
+  [m454a](../work/v1.8.0-root-queue/records/W601.md#r1503-separate-the-m454a-entry-timeout-from-the-unplayed-south-pickup)
+  remain unexplained. The m454a server recorded
+  a disconnect. The [W601 record](../work/v1.8.0-root-queue/records/W601.md)
+  retains the original stops and separate private
+  controls. None of those stops supplies a world.
+  [The pocket comparison](../work/v1.8.0-root-queue/records/W601.md#r1513-compare-all-upper-stone-cuts-against-three-measured-neighborhoods)
+  found no duplicate of any of the three measured
+  neighborhoods among the upper stone cuts.
   [The q635 entry](../work/v1.8.0-root-queue/records/W601.md#r1512-verify-the-q635-entry-and-require-separate-stock-records-before-restart)
-  verified the source and the prefix through
-  mine-35. The restart checks passed without
-  admitting a continuation.
+  verified the source and mine-35 prefix. The
+  continuous checks at 411, 454 and 470 are open.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
