@@ -697,7 +697,11 @@ in the linked task evidence, not additional owner-packet items.
   verified 1,244 fixed requests through the
   lower stone at mine-563. All three earlier
   inventory stops passed in this parent.
-  The restart still needs a complete parent.
+  [The q641 stop](../work/v1.8.0-root-queue/records/W601.md#r1541-close-q641-at-the-new-mine-588-stack-and-locate-the-west-floor)
+  followed 1,293 passing fixed requests. At
+  mine-588 the required new stack in slot 21
+  was absent. A cobblestone was observed west
+  of the target. No world was exported.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
