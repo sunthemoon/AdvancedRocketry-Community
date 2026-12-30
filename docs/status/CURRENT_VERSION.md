@@ -722,8 +722,11 @@ in the linked task evidence, not additional owner-packet items.
   through mine-35. [The q643 prefix](../work/v1.8.0-root-queue/records/W601.md#r1551-verify-the-five-original-stock-stops-together-through-the-first-mine-588-stack) now
   verifies all five stock stops from q638–q642
   through mine-588. [Both late ore pairs](../work/v1.8.0-root-queue/records/W601.md#r1550-distinguish-the-two-late-dilithium-columns-and-the-floors-under-each-pair)
-  are modeled only. A complete parent and r17
-  are still required.
+  are modeled only. [The q643 terminal](../work/v1.8.0-root-queue/records/W601.md#r1552-close-q643-at-mine-614-and-check-both-cells-under-the-southern-cobblestone)
+  stopped at mine-614 after 1,353 passing fixed
+  requests. Slot 21 held 23 of 24 cobblestones.
+  The southern drop spans two cells. No export
+  or r17 exists.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
