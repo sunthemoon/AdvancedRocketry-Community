@@ -708,10 +708,12 @@ in the linked task evidence, not additional owner-packet items.
   [The original upper dig](../work/v1.8.0-root-queue/records/W601.md#r1494-keep-natural-mine-375-stock-ahead-of-all-conditional-movement) verified
   13 cobblestone naturally. The narrow selection
   has only offline coverage.
-  [The q632 comparison](../work/v1.8.0-root-queue/records/W601.md#r1496-check-q632-entry-and-require-both-deployed-pickup-decisions-before-binding) verified the
-  first 86 fixed requests and passed 71 binding
-  tests. The full parent, restart and 16 unmounted
-  successors remain open.
+  [The q632 terminal](../work/v1.8.0-root-queue/records/W601.md#r1497-verify-both-shelf-pickups-and-locate-the-missing-mine-470-stock) verified both
+  shelf pickups naturally. Mine-470 stopped at
+  37/38 cobblestone after 983 fixed passes. A
+  temporary cleanup warning preceded verified
+  removal. The west position is modeled only.
+  No export or restart followed.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
