@@ -727,7 +727,8 @@ in the linked task evidence, not additional owner-packet items.
   requests. Slot 21 held 23 of 24 cobblestones.
   The southern drop spans two cells. No export
   or r17 exists. [The private controls](../work/v1.8.0-root-queue/records/W601.md#r1553-verify-the-southern-mine-614-control-and-the-separate-original-click)
-  reached 24 separately. A continuous mine-614
+  reached 24 separately. [The q644 input](../work/v1.8.0-root-queue/records/W601.md#r1554-deploy-the-two-cell-south-guard-for-q644-and-qualify-the-exact-dispatch)
+  is qualified offline. A continuous mine-614
   check is still required.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
