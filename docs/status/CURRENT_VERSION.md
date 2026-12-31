@@ -137,9 +137,9 @@ in the linked task evidence, not additional owner-packet items.
   relocation review matches all four receipts and binds the 80-file export only to s2.
   A02 s2 completed both station legs and the mission claim. Its 84-file
   export is bound only to s3. Station steps 20–21 retain raw binding failures.
-  R1593 isolated kit use away from the rocket. Both K16 stations and the
-  kit remained. Chat partly covers the owner-limit feedback. This does
-  not test the exact one-station boundary.
+  R1593 retains partial chat overlap on the above-limit kit check.
+  R1596 separately observed the exact one-station boundary: a fresh actor
+  created one station, then saw the full refusal and retained the second kit.
   A02 s3–s7 now have consecutive restart observations without new flights.
   Preserve the initial s4 input failure, corrected fullscreen controls and
   truncated bilingual terminal notices. No export follows s7.
