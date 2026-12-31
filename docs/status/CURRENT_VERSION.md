@@ -133,8 +133,11 @@ in the linked task evidence, not additional owner-packet items.
   a 78-file export. A02 s1 completed the Moon return with a single saved rocket.
   Steps 15 and 19 retain raw cross-location comparison failures. The independent
   relocation review matches all four receipts and binds the 80-file export only to s2.
-  Of 21 outstanding sessions, 8 are independent roots and 13 are dependent,
-  including B06 s1 and A02 s2 with direct parents. Visual review remains open.
+  A02 s2 completed both station legs and the mission claim. Its 84-file
+  export is bound only to s3. Station steps 20–21 retain raw binding failures.
+  The separate kit refusal needs actual item use away from the rocket.
+  Of 20 outstanding sessions, 8 are independent roots and 12 are dependent,
+  including B06 s1 and A02 s3 with direct parents. Visual review remains open.
   E01 s0 completed both research claims, the Mars return and two
   reboardings. The Venus launch was accepted after the eighth state sample;
   no countdown receipt, landing or usable export. Preserve the earlier
