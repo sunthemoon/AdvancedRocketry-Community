@@ -5,6 +5,29 @@ isolated official runtimes in launch mode. In attach mode the owner starts and
 signs in to each client; the driver never reads a launcher, account file or
 process command line, and never starts or terminates an attached client.
 
+## Independent Moon HUD observations
+
+Generate offline requests in a new directory outside the checkout. Pick only the
+behaviour under observation; `layout` captures a single prepared frame, while
+`f3`, `f1` and `reload` request separate before/after sequences.
+
+```text
+python -B -m scripts.campaign_client.hud_scene D:/campaign/moon-zh4 --name zh4 --language zh_cn --scale 4 --width 1920 --height 1080 --observe layout
+```
+
+This does not start the game. The output is a single authored case, its ordered
+requests (including post-travel load checks), and the required server settings.
+Use a fresh isolated K16/v2 copy, a qualified baseline, the ordinary offline test
+player and the reserved native launch workflow. Never send the setup to an
+attached client or a player's world: it clears the disposable player's inventory.
+A prepared server must apply and read back the settings before Java starts.
+Check the plan and session with `check_plan` and `session`; retain original
+request receipts and native F2 images. Compare each visible value with the
+bracketing readings from `measure`, and verify language, effective scale,
+visibility and layout on the actual images. The launcher only accepts scales
+1–4; do not count a clamped setting as another scale. This scene does not test
+production, normal damage, default tank capacity or restart continuity.
+
 ## Session setup
 
 Create a session JSON outside Git. Paths are absolute or relative to that JSON.
