@@ -37,7 +37,7 @@ completion_plan: docs/status/COMPLETION-PLAN.md
 development_log: docs/work/v1.8.0-implementation-log.md
 accepted_development_baseline: 55da6a58842762c382edce0a5a842d06bb76ff6e
 runtime_build: 1.20.1-1.8.0-dev
-latest_code_commit: b32a0cb14 (W463 merged, R665: the flight runner's opt-in settled disassembly protocol, with tests; before it W461, R664, the native runner's opt-in exact UNKNOWN expectation; every campaign preparation package is merged, K02 as partial under R667, and the checklists carry every package (W458, R669); scripts, tests and records only, `src/main` equals candidate C6 and stays frozen there, R600). Earlier entries are in the implementation log `docs/work/v1.8.0-implementation-log.md`, section "Commit and hosted regression history (moved 2026-11-10)".
+latest_code_commit: "9ae47fee3 (W623: independent Moon HUD requests and tests; no C6 product change). Earlier harness history, including b32a0cb14, is in docs/work/v1.8.0-implementation-log.md."
 latest_hosted_regression: run 45195645440 at 60ead06cf passed (W461's and W463's merges and R664, R665); governance run 45195645531 passed. Candidate C6's own run is 44770334930 at `c8fa16e16` (attempt 1). Earlier entries are in the implementation log `docs/work/v1.8.0-implementation-log.md`, section "Commit and hosted regression history (moved 2026-11-10)".
 latest_local_regression: 9a6091e25 on 2026-12-03; clean build, 6766 unit tests, clean runData diff, all 1886 GameTests and log checker passed. Local harness evidence, not a release approval.
 ledger_planned_units: 0

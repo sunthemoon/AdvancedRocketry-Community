@@ -17,3 +17,10 @@
 `D:/GitHub/ARCE-Task-Evidence/final-campaign/c8fa16e16/phase2/w623*`
 内的新脚本、副本与独立证据。其余输入只读。不得修改候选、历史封包、
 玩家世界或生产开关，不为 W601 生成父档，不改变版本、Gate 或发布批准。
+
+**独立入口入库。** 首例完成后的工具切片基线为 `2266c119b`，专用工作树
+`D:/GitHub/arce-v180-w623`，分支 `codex/v1.8.0-w623-observations`。
+该工作树的 `write_scope` 仅为 `scripts/campaign_client/hud_scene.py`、
+同目录 README 和 `tests/test_campaign_client_hud_scene.py`。生成的请求须能
+与首例原始发送内容核对，能独立指定显示组合并拒绝非法状态和父档。
+只运行离线单元测试及原始请求比对；实机仍用原协议和外部预约。
