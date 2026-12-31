@@ -744,6 +744,7 @@ in the linked task evidence, not additional owner-packet items.
   seam pickup](../work/v1.8.0-root-queue/records/W601.md#r1561-recover-the-controlled-mine-411-seam-and-retire-the-unlaunched-q647-calendar) reached 47. The q647
   interval expired without launch. [The q648
   deployment](../work/v1.8.0-root-queue/records/W601.md#r1562-carry-the-q647-checks-into-the-noon-q648-calendar-without-rerunning-them) retains both fixed wires.
+  [The entry](../work/v1.8.0-root-queue/records/W601.md#r1563-check-q648-entry-and-require-distinct-ledge-and-seam-evidence-before-restart) passed through mine-35.
   Continuous evidence through mine-614 is
   still required.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
