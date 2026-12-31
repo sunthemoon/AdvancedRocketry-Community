@@ -129,11 +129,12 @@ in the linked task evidence, not additional owner-packet items.
   B06 s0 now completes the two actual flights and the return-site check.
   The 83-file export is bound only for s1. Test-body identity and English
   refusal clipping remain open on C6. A02 s0 restored the room and produced
-  a 78-file export. Of 25 outstanding sessions, 11 are independent roots and
-  14 are dependent, including B06 s1 and A02 s1 with direct parents.
-  A02 s1 stopped after landing on the Moon. A stationary control reproduced the
-  cross-dimension selector error; use scoped checks and both rocket counts.
-  E01 s0 stopped during casing crafting before flight. Neither exported a parent.
+  a 78-file export. A02 s1 completed the Moon return with a single saved rocket.
+  Steps 15 and 19 retain raw cross-location comparison failures. The independent
+  relocation review matches all four receipts and binds the 80-file export only to s2.
+  Of 24 outstanding sessions, 11 are independent roots and 13 are dependent,
+  including B06 s1 and A02 s2 with direct parents. Visual review remains open.
+  E01 s0 stopped during casing crafting before flight, without a usable export.
   A separate 15-click grid completed with exact debit and two casings. The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
