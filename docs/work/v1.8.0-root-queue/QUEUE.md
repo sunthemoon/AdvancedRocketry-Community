@@ -6,8 +6,12 @@ assignment of each task. Root updates it when it dispatches, merges or re-plans 
 
 ## Priorities
 
-The active priority is candidate C6 campaign work: qualify small native reproductions for stopped
-rows, review the remaining visual evidence and then resume the relevant rows. See W600 below.
+[W623](TASK-W623-INDEPENDENT-OBSERVATIONS.md) takes priority for C6 client observations.
+Start at the first action being tested. The [independent J14 run](records/W623.md)
+already covers F3, F1 and a resource reload on the English scale-3 Moon fixture.
+Review W598 original session receipts before scheduling independent work.
+W601 is paused for repeated stock failures; its continuous world and restart
+requirements still apply to that test, not to independent displays.
 The original machine-kernel implementation priorities were:
 
 1. The critical path is the machine kernel, which unblocks the seven C16b and C16c
