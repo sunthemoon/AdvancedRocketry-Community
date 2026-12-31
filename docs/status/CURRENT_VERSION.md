@@ -753,8 +753,10 @@ in the linked task evidence, not additional owner-packet items.
   [Two offline attempts](../work/v1.8.0-root-queue/records/W601.md#r1566-retire-the-two-offline-comparisons-at-the-support-split-and-the-shifted-rutile-guard) refused before
   launch. [The q651 dispatch](../work/v1.8.0-root-queue/records/W601.md#r1567-qualify-q651-at-the-unique-rutile-cut-after-the-mine-381-support-split) verifies the
   shifted mine-563 triplet. [The q651 entry](../work/v1.8.0-root-queue/records/W601.md#r1568-verify-the-q651-entry-and-bind-the-supported-pickup-separately-at-restart)
-  passed through mine-35. Continuous evidence
-  through mine-614 is missing.
+  passed through mine-35. [The q651 parent](../work/v1.8.0-root-queue/records/W601.md#r1569-pass-both-mine-381-and-mine-411-stocks-in-the-continuous-q651-parent)
+  then passed the mine-381 and mine-411 stock
+  checks without moving. Continuous evidence
+  through mine-614 is still missing.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
   remain unbound. The q621 binder is ineligible.
   See
