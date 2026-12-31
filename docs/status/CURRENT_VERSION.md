@@ -135,7 +135,9 @@ in the linked task evidence, not additional owner-packet items.
   relocation review matches all four receipts and binds the 80-file export only to s2.
   A02 s2 completed both station legs and the mission claim. Its 84-file
   export is bound only to s3. Station steps 20–21 retain raw binding failures.
-  The separate kit refusal needs actual item use away from the rocket.
+  R1593 isolated kit use away from the rocket. Both K16 stations and the
+  kit remained. Chat partly covers the owner-limit feedback. This does
+  not test the exact one-station boundary.
   Of 20 outstanding sessions, 8 are independent roots and 12 are dependent,
   including B06 s1 and A02 s3 with direct parents. Visual review remains open.
   E01 s0 completed both research claims, the Mars return and two
