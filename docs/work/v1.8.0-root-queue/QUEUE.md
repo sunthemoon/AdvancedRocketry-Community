@@ -18,8 +18,9 @@ identifier / clipped English refusal findings. Use the W623 return review
 instead of repeating flights for display-only comparisons.
 Use R1582's routing list and relocation review for A02 s2. Keep the original
 cross-location comparison failures. R1584 checked E01 boarding separately.
-R1585 reached Mars but video capture failed. Check the recorder before
-another continuous travel attempt. Do not use the interrupted export.
+R1585 reached Mars but video capture failed. R1587 qualified the bounded
+recorder offline. Check it on an independent flight before continuous travel.
+Use the corrected station launcher. Do not use the interrupted export.
 W601 is paused for repeated stock failures; its continuous world and restart
 requirements still apply to that test, not to independent displays.
 The original machine-kernel implementation priorities were:
