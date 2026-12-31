@@ -10,6 +10,8 @@ assignment of each task. Root updates it when it dispatches, merges or re-plans 
 Start at the first action being tested. The [independent J14 run](records/W623.md)
 covers English F3, F1 and reload at scale 3 and Chinese reload, fullscreen
 and window resize at effective scales 3 and 4 (two panels).
+I06 visor installation, exchange, restoration and the Venus/Space pairs
+also have independent receipts. Preserve production and restart cases separately.
 Use the [W598 disposition](records/W623.md) before any independent dispatch:
 skip I07 flat-r13 and flat-r14; retain their separate visual follow-up.
 W601 is paused for repeated stock failures; its continuous world and restart

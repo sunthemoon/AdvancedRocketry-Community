@@ -116,7 +116,8 @@ in the linked task evidence, not additional owner-packet items.
   resource reload have separate GPU and server receipts for English scale 3
   with W571 scene settings. Chinese layout, reload and resize observations
   also cover the environment and oxygen panels at effective scales 3 and 4.
-  They do not qualify a restart parent or Gate.
+  The I06 workstation swaps and matched Venus/Space visor views have
+  separate C6 evidence. They do not qualify a restart parent or Gate.
 - **Latest campaign execution.** Round 23 is sealed with stopped rows, not
   passed. [W597](../work/v1.8.0-root-queue/records/W597.md) records seven native
   attempts and 102 selected sessions not run. J14 and I08 stopped at their
