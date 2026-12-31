@@ -138,13 +138,17 @@ in the linked task evidence, not additional owner-packet items.
   R1593 isolated kit use away from the rocket. Both K16 stations and the
   kit remained. Chat partly covers the owner-limit feedback. This does
   not test the exact one-station boundary.
-  Of 20 outstanding sessions, 8 are independent roots and 12 are dependent,
-  including B06 s1 and A02 s3 with direct parents. Visual review remains open.
+  A02 s3–s7 now have consecutive restart observations without new flights.
+  Preserve the initial s4 input failure, corrected fullscreen controls and
+  truncated bilingual terminal notices. No export follows s7.
+  Of 15 outstanding sessions, 8 are independent roots and 7 are dependent.
+  Only B06 s1 has a direct parent. Visual review remains open.
   E01 s0 completed both research claims, the Mars return and two
   reboardings. The Venus launch was accepted after the eighth state sample;
   no countdown receipt, landing or usable export. Preserve the earlier
   boarding, recording, stopped-mission and hash failures. Verify sampling
-  independently within the original budget. R1588 verified the queued recorder
+  independently; R1594 found less than 89 ms left in the nominal budget.
+  R1588 verified the queued recorder
   on the independent station creation and flight (56 requests, 350 frames).
   Preserve the raw content comparison and the two-origin review.
   The separate
