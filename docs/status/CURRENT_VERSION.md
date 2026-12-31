@@ -146,13 +146,14 @@ in the linked task evidence, not additional owner-packet items.
   A02 s3–s7 now have consecutive restart observations without new flights.
   Preserve the initial s4 input failure, corrected fullscreen controls and
   truncated bilingual terminal notices. No export follows s7.
-  Eight sessions still need execution: B06 s1–s5 and E01 s0–s2.
-  Only B06 s1 has a direct parent. Visual review remains open.
-  E01 s0 completed both research claims, the Mars return and two
-  reboardings. The Venus launch was accepted after the eighth state sample;
-  no countdown receipt, landing or usable export. Preserve the earlier
-  boarding, recording, stopped-mission and hash failures. Verify sampling
-  independently; R1594 found less than 89 ms left in the nominal budget.
+  Only B06 s1–s5 still need execution; s1 has a direct parent.
+  R1598 completed both E01 research claims, four legs and two restarts.
+  Keeping the occupied Mars column loaded through the transfer allowed the
+  original countdown checks to observe the Venus launch. The mark was
+  removed before saving. Retain R1590's unloaded interruption and the
+  earlier boarding, recording, stopped-mission and cross-location failures.
+  Relocation and four paid legs were independently checked; 94 fuel remains.
+  The final restart has no export. Visual review remains open.
   R1588 verified the queued recorder
   on the independent station creation and flight (56 requests, 350 frames).
   Preserve the raw content comparison and the two-origin review.
