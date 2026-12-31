@@ -136,8 +136,8 @@ in the linked task evidence, not additional owner-packet items.
   including B06 s1 and A02 s2 with direct parents. Visual review remains open.
   E01 s0 completed the casing transaction, both research claims and the Mars
   flight. The boarding stance intersected ferric sand; no usable export.
-  Preserve the stopped-mission and hash failures. R1583's revised boarding
-  inputs still need an isolated native test. The separate
+  Preserve the stopped-mission and hash failures. The revised boarding
+  controls worked on an isolated Earth landing. The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.

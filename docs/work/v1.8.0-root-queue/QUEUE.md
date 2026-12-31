@@ -17,8 +17,8 @@ skip I07 flat-r13, flat-r14, flat-r16, B06 s0 and A02 s0–s1. Retain I07 flat-r
 identifier / clipped English refusal findings. Use the W623 return review
 instead of repeating flights for display-only comparisons.
 Use R1582's routing list and relocation review for A02 s2. Keep the original
-cross-location comparison failures. E01 reached Mars. Use R1583's boarding
-inputs on a separate landed fixture before another continuous travel attempt.
+cross-location comparison failures. R1584 checked the E01 boarding inputs
+on an isolated landed rocket. Use R1583's changes for continuous travel.
 W601 is paused for repeated stock failures; its continuous world and restart
 requirements still apply to that test, not to independent displays.
 The original machine-kernel implementation priorities were:
