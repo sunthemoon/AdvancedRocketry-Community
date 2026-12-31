@@ -130,7 +130,8 @@ in the linked task evidence, not additional owner-packet items.
   The 83-file export is bound only for s1. Test-body identity and English
   refusal clipping remain open on C6. A02 s0 restored the room and produced
   a 78-file export. Of 26 outstanding sessions, 12 are independent roots and
-  14 are dependent, including B06 s1 and A02 s1 with direct parents. The separate
+  14 are dependent, including B06 s1 and A02 s1 with direct parents.
+  E01 s0 stopped during case crafting before flight and exported nothing. The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.
