@@ -133,16 +133,17 @@ in the linked task evidence, not additional owner-packet items.
   a 78-file export. A02 s1 completed the Moon return with a single saved rocket.
   Steps 15 and 19 retain raw cross-location comparison failures. The independent
   relocation review matches all four receipts and binds the 80-file export only to s2.
-  Of 23 outstanding sessions, 10 are independent roots and 13 are dependent,
+  Of 22 outstanding sessions, 9 are independent roots and 13 are dependent,
   including B06 s1 and A02 s2 with direct parents. Visual review remains open.
   E01 s0 completed the casing transaction, both research claims and the Mars
   flight. The boarding stance intersected ferric sand; no usable export.
   Preserve the stopped-mission and hash failures. The revised boarding
   controls worked on an isolated Earth landing. The next continuous run
   stopped at the Mars arrival recording (one gap of 245.9287 ms).
-  No return boarding or restart credit. R1587 qualified queued recording
-  offline. The independent station run stopped at startup; a new copy
-  restores the missing dispatcher dependency. The separate
+  No return boarding or restart credit. R1588 verified the queued recorder
+  on the independent station creation and flight (56 requests, 350 frames).
+  Preserve the raw content comparison and the two-origin review.
+  The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.
