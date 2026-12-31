@@ -126,8 +126,10 @@ in the linked task evidence, not additional owner-packet items.
   offline-qualified replay inputs for 30 original B06, A02, E01
   and I07 sessions. [W623](../work/v1.8.0-root-queue/records/W623.md)
   reuses I07 flat-r13 and completes flat-r14 with partial view obstruction.
-  Fourteen independent roots and fourteen dependent sessions remain.
-  The separate
+  B06 s0 now completes the two actual flights and the return-site check.
+  The 83-file export is bound only for s1. Test-body identity and English
+  refusal clipping remain open on C6. Of 27 outstanding sessions, 13 are
+  independent roots and 14 are dependent, including s1. The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.
