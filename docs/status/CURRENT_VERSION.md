@@ -135,12 +135,11 @@ in the linked task evidence, not additional owner-packet items.
   relocation review matches all four receipts and binds the 80-file export only to s2.
   Of 22 outstanding sessions, 9 are independent roots and 13 are dependent,
   including B06 s1 and A02 s2 with direct parents. Visual review remains open.
-  E01 s0 completed the casing transaction, both research claims and the Mars
-  flight. The boarding stance intersected ferric sand; no usable export.
-  Preserve the stopped-mission and hash failures. The revised boarding
-  controls worked on an isolated Earth landing. The next continuous run
-  stopped at the Mars arrival recording (one gap of 245.9287 ms).
-  No return boarding or restart credit. R1588 verified the queued recorder
+  E01 s0 completed both research claims, the Mars return and two
+  reboardings. The Venus launch was accepted after the eighth state sample;
+  no countdown receipt, landing or usable export. Preserve the earlier
+  boarding, recording, stopped-mission and hash failures. Verify sampling
+  independently within the original budget. R1588 verified the queued recorder
   on the independent station creation and flight (56 requests, 350 frames).
   Preserve the raw content comparison and the two-origin review.
   The separate
