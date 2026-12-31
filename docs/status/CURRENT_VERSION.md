@@ -128,8 +128,9 @@ in the linked task evidence, not additional owner-packet items.
   reuses I07 flat-r13 and completes flat-r14 with partial view obstruction.
   B06 s0 now completes the two actual flights and the return-site check.
   The 83-file export is bound only for s1. Test-body identity and English
-  refusal clipping remain open on C6. Of 27 outstanding sessions, 13 are
-  independent roots and 14 are dependent, including s1. The separate
+  refusal clipping remain open on C6. A02 s0 restored the room and produced
+  a 78-file export. Of 26 outstanding sessions, 12 are independent roots and
+  14 are dependent, including B06 s1 and A02 s1 with direct parents. The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.
