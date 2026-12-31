@@ -750,8 +750,10 @@ in the linked task evidence, not additional owner-packet items.
   saw one item after failure but did not prove
   its origin or grounding. [Both private controls](../work/v1.8.0-root-queue/records/W601.md#r1565-verify-the-mine-381-support-and-stock-with-and-without-a-northwest-move)
   reached 18. Only the Q drop needed a move.
-  Continuous evidence through mine-614 is still
-  required.
+  [Two offline attempts](../work/v1.8.0-root-queue/records/W601.md#r1566-retire-the-two-offline-comparisons-at-the-support-split-and-the-shifted-rutile-guard) refused before
+  launch. The shifted rutile check still needs
+  dispatch verification. Continuous evidence
+  through mine-614 is missing.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
   remain unbound. The q621 binder is ineligible.
   See
