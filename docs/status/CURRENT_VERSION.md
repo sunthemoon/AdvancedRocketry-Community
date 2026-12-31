@@ -748,9 +748,10 @@ in the linked task evidence, not additional owner-packet items.
   [The terminal](../work/v1.8.0-root-queue/records/W601.md#r1564-close-q648-at-the-first-missing-stock-after-the-mine-381-support-placement) stopped at mine-381 with
   17 of 18 cobblestones. The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   saw one item after failure but did not prove
-  its origin or grounding. The northwest stance
-  needs private testing. Continuous evidence
-  through mine-614 is still required.
+  its origin or grounding. [Both private controls](../work/v1.8.0-root-queue/records/W601.md#r1565-verify-the-mine-381-support-and-stock-with-and-without-a-northwest-move)
+  reached 18. Only the Q drop needed a move.
+  Continuous evidence through mine-614 is still
+  required.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
   remain unbound. The q621 binder is ineligible.
   See
