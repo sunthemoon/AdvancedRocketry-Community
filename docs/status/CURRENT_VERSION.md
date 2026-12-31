@@ -121,7 +121,10 @@ in the linked task evidence, not additional owner-packet items.
   Moon prerequisite; I06 stopped at generator placement. Round 22's input
   overlays ([W598](../work/v1.8.0-root-queue/records/W598.md)) now have
   offline-qualified replay inputs for 30 original B06, A02, E01
-  and I07 sessions. Those full replays have not started. The separate
+  and I07 sessions. [W623](../work/v1.8.0-root-queue/records/W623.md)
+  reuses I07 flat-r13 and completes flat-r14 with partial view obstruction.
+  Fourteen independent roots and fourteen dependent sessions remain.
+  The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.
