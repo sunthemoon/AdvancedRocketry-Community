@@ -132,9 +132,11 @@ in the linked task evidence, not additional owner-packet items.
   and rmooth-r18. Retain the flat assembly and smooth pickup interruptions;
   separate display fixtures do not prove acquisition. Some chat overlaps
   held-item, frame and particle views. Visual approval remains open.
-  B06 s0 now completes the two actual flights and the return-site check.
-  The 83-file export is bound only for s1. Test-body identity and English
-  refusal clipping remain open on C6. A02 s0 restored the room and produced
+  B06 s0–s5 have six actual Moon round trips and twelve paid legs.
+  Retain the initial s1 aim failure. Centering the loader restored the
+  required fuel state. An extra loader cycle in s5 left 296 after return.
+  Retain the internal labels and English clipping. No export follows s5.
+  A02 s0 restored the room and produced
   a 78-file export. A02 s1 completed the Moon return with a single saved rocket.
   Steps 15 and 19 retain raw cross-location comparison failures. The independent
   relocation review matches all four receipts and binds the 80-file export only to s2.
@@ -146,7 +148,8 @@ in the linked task evidence, not additional owner-packet items.
   A02 s3–s7 now have consecutive restart observations without new flights.
   Preserve the initial s4 input failure, corrected fullscreen controls and
   truncated bilingual terminal notices. No export follows s7.
-  Only B06 s1–s5 still need execution; s1 has a direct parent.
+  R1599 indexes all 30 W598 entries; none is queued for replay.
+  This is an execution index, not approval of the original sessions.
   R1598 completed both E01 research claims, four legs and two restarts.
   Keeping the occupied Mars column loaded through the transfer allowed the
   original countdown checks to observe the Venus launch. The mark was
