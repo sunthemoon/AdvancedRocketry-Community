@@ -128,7 +128,10 @@ in the linked task evidence, not additional owner-packet items.
   reuses I07 flat-r13. Flat-r14 has partial obstruction; flat-r15 through flat-r17
   each have six views without chat. The four smooth-lighting motor scenes
   (rmooth-r14–r17) now have both lighting records and six views apiece.
-  I07 still needs flat-r18, rmooth-r13 and rmooth-r18.
+  R1597 maps all 287 screenshot targets and six clips for flat-r18, rmooth-r13
+  and rmooth-r18. Retain the flat assembly and smooth pickup interruptions;
+  separate display fixtures do not prove acquisition. Some chat overlaps
+  held-item, frame and particle views. Visual approval remains open.
   B06 s0 now completes the two actual flights and the return-site check.
   The 83-file export is bound only for s1. Test-body identity and English
   refusal clipping remain open on C6. A02 s0 restored the room and produced
@@ -143,7 +146,7 @@ in the linked task evidence, not additional owner-packet items.
   A02 s3–s7 now have consecutive restart observations without new flights.
   Preserve the initial s4 input failure, corrected fullscreen controls and
   truncated bilingual terminal notices. No export follows s7.
-  Of 11 outstanding sessions, 4 are independent roots and 7 are dependent.
+  Eight sessions still need execution: B06 s1–s5 and E01 s0–s2.
   Only B06 s1 has a direct parent. Visual review remains open.
   E01 s0 completed both research claims, the Mars return and two
   reboardings. The Venus launch was accepted after the eighth state sample;
