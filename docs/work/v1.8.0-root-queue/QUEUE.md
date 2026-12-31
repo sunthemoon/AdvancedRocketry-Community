@@ -8,7 +8,8 @@ assignment of each task. Root updates it when it dispatches, merges or re-plans 
 
 [W623](TASK-W623-INDEPENDENT-OBSERVATIONS.md) takes priority for C6 client observations.
 Start at the first action being tested. The [independent J14 run](records/W623.md)
-already covers F3, F1 and a resource reload on the English scale-3 Moon fixture.
+covers English F3, F1 and reload at scale 3 and Chinese reload, fullscreen
+and window resize at effective scales 3 and 4 (two panels).
 Use the [W598 disposition](records/W623.md) before any independent dispatch:
 skip I07 flat-r13 and flat-r14; retain their separate visual follow-up.
 W601 is paused for repeated stock failures; its continuous world and restart

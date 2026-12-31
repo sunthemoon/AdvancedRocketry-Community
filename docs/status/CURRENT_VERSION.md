@@ -114,7 +114,9 @@ in the linked task evidence, not additional owner-packet items.
 - **Independent client checks.** [W623](../work/v1.8.0-root-queue/records/W623.md)
   reached the Moon HUD from a clean K16/v2 copy in 68.870 seconds. F3, F1 and
   resource reload have separate GPU and server receipts for English scale 3
-  with W571 scene settings. They do not qualify a restart parent or Gate.
+  with W571 scene settings. Chinese layout, reload and resize observations
+  also cover the environment and oxygen panels at effective scales 3 and 4.
+  They do not qualify a restart parent or Gate.
 - **Latest campaign execution.** Round 23 is sealed with stopped rows, not
   passed. [W597](../work/v1.8.0-root-queue/records/W597.md) records seven native
   attempts and 102 selected sessions not run. J14 and I08 stopped at their
