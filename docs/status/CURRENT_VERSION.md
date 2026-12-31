@@ -125,14 +125,15 @@ in the linked task evidence, not additional owner-packet items.
   overlays ([W598](../work/v1.8.0-root-queue/records/W598.md)) now have
   offline-qualified replay inputs for 30 original B06, A02, E01
   and I07 sessions. [W623](../work/v1.8.0-root-queue/records/W623.md)
-  reuses I07 flat-r13. Flat-r14 has partial obstruction; flat-r16 has six views without chat.
+  reuses I07 flat-r13. Flat-r14 has partial obstruction; flat-r15 and flat-r16
+  each have six views without chat.
   B06 s0 now completes the two actual flights and the return-site check.
   The 83-file export is bound only for s1. Test-body identity and English
   refusal clipping remain open on C6. A02 s0 restored the room and produced
   a 78-file export. A02 s1 completed the Moon return with a single saved rocket.
   Steps 15 and 19 retain raw cross-location comparison failures. The independent
   relocation review matches all four receipts and binds the 80-file export only to s2.
-  Of 24 outstanding sessions, 11 are independent roots and 13 are dependent,
+  Of 23 outstanding sessions, 10 are independent roots and 13 are dependent,
   including B06 s1 and A02 s2 with direct parents. Visual review remains open.
   E01 s0 completed the casing transaction, both research claims and the Mars
   flight. The boarding stance intersected ferric sand; no usable export.
