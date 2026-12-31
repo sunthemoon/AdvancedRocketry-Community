@@ -125,13 +125,14 @@ in the linked task evidence, not additional owner-packet items.
   overlays ([W598](../work/v1.8.0-root-queue/records/W598.md)) now have
   offline-qualified replay inputs for 30 original B06, A02, E01
   and I07 sessions. [W623](../work/v1.8.0-root-queue/records/W623.md)
-  reuses I07 flat-r13 and completes flat-r14 with partial view obstruction.
+  reuses I07 flat-r13. Flat-r14 has partial obstruction; flat-r16 has six views without chat.
   B06 s0 now completes the two actual flights and the return-site check.
   The 83-file export is bound only for s1. Test-body identity and English
   refusal clipping remain open on C6. A02 s0 restored the room and produced
-  a 78-file export. Of 26 outstanding sessions, 12 are independent roots and
+  a 78-file export. Of 25 outstanding sessions, 11 are independent roots and
   14 are dependent, including B06 s1 and A02 s1 with direct parents.
-  A02 s1 restarted and landed on the Moon, then stopped at the Earth entity check.
+  A02 s1 stopped after landing on the Moon. A stationary control reproduced the
+  cross-dimension selector error; use scoped checks and both rocket counts.
   E01 s0 stopped during casing crafting before flight. Neither exported a parent.
   A separate 15-click grid completed with exact debit and two casings. The separate
   G06 observation passes its original stock checks in all 29 assigned
