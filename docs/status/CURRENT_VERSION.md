@@ -740,9 +740,10 @@ in the linked task evidence, not additional owner-packet items.
   passed through mine-35. Identify the run by
   admission and launch, not the inherited q644
   caption. [The q646 stop](../work/v1.8.0-root-queue/records/W601.md#r1560-close-q646-at-the-mine-411-seam-between-two-supported-stones) at mine-411
-  held 46 of 47 cobblestones across the ledge
-  seam. Continuous evidence through mine-588
-  and mine-614 is still required.
+  held 46 of 47 cobblestones. [The controlled
+  seam pickup](../work/v1.8.0-root-queue/records/W601.md#r1561-recover-the-controlled-mine-411-seam-and-retire-the-unlaunched-q647-calendar) reached 47. The q647
+  interval expired without launch. Continuous
+  evidence through mine-614 is still required.
   The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
   is an offline option only.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
