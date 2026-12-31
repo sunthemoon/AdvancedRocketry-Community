@@ -16,7 +16,7 @@ Use the [W598 disposition](records/W623.md) before any independent dispatch:
 skip I07 flat-r13, flat-r14, B06 s0 and A02 s0. Retain I07 occlusion and B06 raw
 identifier / clipped English refusal findings. Use the W623 return review
 instead of repeating flights for display-only comparisons.
-Hold E01 s0 at its casing input failure; diagnose the table separately.
+E01's 15-click grid passed a separate full-stock check; it is not a flight or research receipt.
 Hold A02 s1 after Moon arrival until the source selector is checked.
 W601 is paused for repeated stock failures; its continuous world and restart
 requirements still apply to that test, not to independent displays.

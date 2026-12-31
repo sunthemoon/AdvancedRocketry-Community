@@ -132,7 +132,8 @@ in the linked task evidence, not additional owner-packet items.
   a 78-file export. Of 26 outstanding sessions, 12 are independent roots and
   14 are dependent, including B06 s1 and A02 s1 with direct parents.
   A02 s1 restarted and landed on the Moon, then stopped at the Earth entity check.
-  E01 s0 stopped during casing crafting before flight. Neither exported a parent. The separate
+  E01 s0 stopped during casing crafting before flight. Neither exported a parent.
+  A separate 15-click grid completed with exact debit and two casings. The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.
