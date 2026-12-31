@@ -137,7 +137,9 @@ in the linked task evidence, not additional owner-packet items.
   E01 s0 completed the casing transaction, both research claims and the Mars
   flight. The boarding stance intersected ferric sand; no usable export.
   Preserve the stopped-mission and hash failures. The revised boarding
-  controls worked on an isolated Earth landing. The separate
+  controls worked on an isolated Earth landing. The next continuous run
+  stopped at the Mars arrival recording (one gap of 245.9287 ms).
+  No return boarding or restart credit. The separate
   G06 observation passes its original stock checks in all 29 assigned
   groups after an encoding-only launcher retry. The complete capture
   does not score the full G06 root or explain the historical stock stop.
