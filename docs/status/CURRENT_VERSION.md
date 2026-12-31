@@ -745,10 +745,12 @@ in the linked task evidence, not additional owner-packet items.
   interval expired without launch. [The q648
   deployment](../work/v1.8.0-root-queue/records/W601.md#r1562-carry-the-q647-checks-into-the-noon-q648-calendar-without-rerunning-them) retains both fixed wires.
   [The entry](../work/v1.8.0-root-queue/records/W601.md#r1563-check-q648-entry-and-require-distinct-ledge-and-seam-evidence-before-restart) passed through mine-35.
-  Continuous evidence through mine-614 is
-  still required.
-  The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
-  is an offline option only.
+  [The terminal](../work/v1.8.0-root-queue/records/W601.md#r1564-close-q648-at-the-first-missing-stock-after-the-mine-381-support-placement) stopped at mine-381 with
+  17 of 18 cobblestones. The [support observer](../work/v1.8.0-root-queue/records/W601.md#r1389-qualify-an-offline-stock-observer-for-support-placements)
+  saw one item after failure but did not prove
+  its origin or grounding. The northwest stance
+  needs private testing. Continuous evidence
+  through mine-614 is still required.
   The [16 later J14 sessions](../work/v1.8.0-root-queue/records/W601.md#r1406-prepare-the-evening-continuation-without-mounting-a-world)
   remain unbound. The q621 binder is ineligible.
   See
